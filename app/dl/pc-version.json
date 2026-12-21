@@ -2,12 +2,12 @@
  "version": "2.0.0",
  "runtime": "1.5.7",
  "asar": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.0.0/app.asar",
- "asar_sha256": "5bce57b3c731af6a03879aac6f8cb7b6085524a51421ef16aaaec05ea9498b6d",
- "asar_size": 4080098,
+ "asar_sha256": "919af79ba8f6f0f583c7b3958530c87d4b2832bc44e0094d4b4d5a34e45e086b",
+ "asar_size": 4080180,
  "zip": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.0.0/ABO-AMER-STORE-2.0.0.zip",
  "zip_backup": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.0.0/ABO-AMER-STORE-2.0.0.zip",
- "sha256": "f3a1a7a8b3138ac655e052f1667029589a7332047be004308abd861eef1def1e",
- "size": 103547743,
+ "sha256": "b010dbeeb8cfc72cb40a214cc564aa2e592357a86cf2794e5387e388fef70f05",
+ "size": 103547754,
  "notes": "2.0.0: الواجهة من جوه البرنامج دايماً (نفس الـorigin عشان الدخول والفايرستور)، مفيش اعتماد على أي استضافة، مفيش تحديث تلقائي بيغيّر الواجهة.",
  "updated": "2026-12-21T08:32:00Z"
 }
