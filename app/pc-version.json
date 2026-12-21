@@ -1,0 +1,13 @@
+{
+ "version": "2.1.0",
+ "runtime": "1.5.7",
+ "asar": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.0/app.asar",
+ "asar_sha256": "c64c576ea5b7532d75c20bbe7f3a66390e2f15bbe0ec60e412b8a8f7e59e2910",
+ "asar_size": 4450037,
+ "zip": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.0/ABO-AMER-STORE-2.1.0.zip",
+ "zip_backup": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.0/ABO-AMER-STORE-2.1.0.zip",
+ "sha256": "5babe22bad48ff32a120f42c211e5b40044f9cfb7c440cbd8aa75c6c0af01c76",
+ "size": 103689879,
+ "notes": "2.1.0: فتح أسرع، لوجو المحل جوه البرنامج، تحديث البرنامج في الشريط العلوي بلوجو جديد، شيل زرار الإعدادات من فوق وشيل تحديث البرنامج من الشريط الجانبي.",
+ "updated": "2026-12-21T17:32:00Z"
+}
