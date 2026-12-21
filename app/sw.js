@@ -1,4 +1,4 @@
-var C='debts-shell-v1004',A=['./','index.html','app.js?v=1001','cairo-ar-700.woff2','cairo-ar-800.woff2','cairo-la-700.woff2','cairo-la-800.woff2','app-9f3k2x7q.webmanifest','i-abo2-192.png','i-abo2-512.png','i-abo2-180.png','favicon-32.png'];
+var C='debts-shell-v1005',A=['./','index.html','app.js?v=1001','cairo-ar-700.woff2','cairo-ar-800.woff2','cairo-la-700.woff2','cairo-la-800.woff2','app-9f3k2x7q.webmanifest','i-abo2-192.png','i-abo2-512.png','i-abo2-180.png','favicon-32.png'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return Promise.all(A.map(function(u){return fetch(u,{cache:'reload'}).then(function(r){if(r&&r.ok)c.put(u,r)}).catch(function(){})}))}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}))});
 /* v997: cache-first للأصول الثابتة + تحديث في الخلفية (stale-while-revalidate) لتقليل سحب الكوتة */
