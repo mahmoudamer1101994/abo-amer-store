@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحديث برنامج ABO AMER STORE</title>
+<style>
+:root{--teal:#0f766e;--teal2:#14b8a6;--ink:#0f172a;--muted:#64748b}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#0b1220,#111c33 40%,#f1f5f9 40%);font-family:Cairo,system-ui,"Segoe UI",Tahoma,sans-serif;color:var(--ink);min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:26px 16px 60px}
+.card{background:#fff;border-radius:20px;box-shadow:0 16px 40px rgba(15,23,42,.18);padding:22px}
+h1{margin:0 0 4px;font-size:24px;font-weight:900}
+.sub{color:var(--muted);font-size:14px;font-weight:700;margin-bottom:16px}
+.ver{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.pill{background:#f0fdfa;border:1px solid #99f6e4;color:var(--teal);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:900}
+.pill.gray{background:#f8fafc;border-color:#e2e8f0;color:#475569}
+.btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(180deg,var(--teal2),var(--teal));color:#fff;font-size:20px;font-weight:900;padding:18px;border-radius:16px;box-shadow:0 6px 0 #0b5f58;margin:6px 0 6px}
+.btn:active{transform:translateY(2px);box-shadow:0 4px 0 #0b5f58}
+.small{text-align:center;color:var(--muted);font-size:12.5px;font-weight:700;margin-bottom:18px}
+.warn{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:14px;padding:12px 14px;font-size:14.5px;font-weight:900;margin:0 0 16px}
+ol{margin:0;padding:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;position:relative;padding:12px 54px 12px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;margin-bottom:10px;font-size:15px;font-weight:800;line-height:1.7}
+ol li:before{content:counter(s);position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+ol li span{display:block;color:var(--muted);font-size:13px;font-weight:700;margin-top:2px}
+.foot{margin-top:16px;color:#475569;font-size:13px;font-weight:700;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>تحديث برنامج ABO AMER STORE</h1>
+    <div class="sub">نزّل النسخة الجديدة وسطّبها في ٣ خطوات</div>
+    <div class="ver">
+      <div class="pill" id="v">النسخة: …</div>
+      <div class="pill gray" id="d">التاريخ: …</div>
+      <div class="pill gray" id="sz">الحجم: …</div>
+    </div>
+    <a class="btn" id="dl" href="https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v1.4.7/ABO-AMER-STORE.zip">⬇️ نزّل النسخة</a>
+    <div class="small">الملف واحد دايمًا — نفس اللينك، وبينزّل آخر نسخة منشورة.</div>
+    <div class="warn">⚠️ اقفل البرنامج قبل التسطيب. لو كان مفتوح، التسطيب هيفشل ويقول لك «مش قادر أشيل النسخة القديمة».</div>
+    <ol>
+      <li>فك ضغط الملف<span>كليك يمين على الملف اللي نزّلته ← Extract All ← افتح الفولدر اللي طلع.</span></li>
+      <li>شغّل INSTALL.bat والبرنامج مقفول<span>دبل كليك على INSTALL.bat. لو ظهر تحذير أزرق من ويندوز: More info ← Run anyway.</span></li>
+      <li>افتح البرنامج من أيقونة الديسكتوب<span>وبص على «البرنامج» ← «نسخة البرنامج» عشان تتأكد إن الرقم اتغيّر.</span></li>
+    </ol>
+    <div class="foot">بياناتك (الديون والفواتير) محفوظة على السحابة — التسطيب مش بيمسحها.</div>
+  </div>
+</div>
+<script>
+(function(){
+  function get(u){ return fetch(u + '?_=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.json(); }); }
+  get('dl/pc-version.json').then(function(m){
+    var v = document.getElementById('v'), d = document.getElementById('d'), sz = document.getElementById('sz');
+    v.textContent = 'النسخة المنشورة: ' + (m.version || '—');
+    try {
+      var dt = m.updated ? new Date(m.updated) : null;
+      d.textContent = 'التاريخ: ' + (dt ? (String(dt.getDate()).padStart(2,'0') + '/' + String(dt.getMonth()+1).padStart(2,'0') + '/' + dt.getFullYear()) : '—');
+    } catch(e) { d.textContent = 'التاريخ: —'; }
+    if (m.size) sz.textContent = 'الحجم: ' + Math.round(Number(m.size)/1048576) + ' ميجا';
+    if (m.zip) document.getElementById('dl').setAttribute('href', m.zip);
+  }).catch(function(){
+    document.getElementById('v').textContent = 'النسخة: مش قادر أقرا المعلومة';
+  });
+})();
+</script>
+</body>
+</html>

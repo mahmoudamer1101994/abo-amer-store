@@ -1,0 +1,13 @@
+{
+ "version": "1.5.9",
+ "runtime": "1.5.1",
+ "asar": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v1.5.9/app.asar",
+ "asar_sha256": "9997f7f1473721a79f4707bd197a4b2bb819618b9f96271accc1b71f86124228",
+ "asar_size": 79123,
+ "zip": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v1.5.9/ABO-AMER-STORE-1.5.9.zip",
+ "zip_backup": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v1.5.9/ABO-AMER-STORE-1.5.9.zip",
+ "sha256": "84ea3411361812cde3969b272d53fc1a003f8130f9e986127232bf22cb2ce41b",
+ "size": 104510464,
+ "notes": "Desktop 1.5.9: النسخة الاحتياطية الجوانية (resources/web) بتتحدّث لوحدها في الخلفية بعد الفتح من غير أي reload، + الواجهة v996 (هيدر الموبايل تحت شريط الحالة، اللوجوهات الأربعة ثابتة مش أزرار).",
+ "updated": "2026-12-20T20:54:00Z"
+}

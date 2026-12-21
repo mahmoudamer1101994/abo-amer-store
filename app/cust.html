@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شاشة العميل — ABO AMER STORE</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#04241f;color:#eafcf7;font-family:"Cairo",Tahoma,Arial,sans-serif}
+.wrap{height:100%;display:flex;flex-direction:column;padding:18px 22px;gap:12px}
+.hd{display:flex;align-items:center;gap:14px}
+.hd img{width:64px;height:64px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.hd b{font-size:26px;letter-spacing:1px}
+.hd span{font-size:15px;color:#8ceada}
+.list{flex:1 1 auto;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(140,234,218,.18);border-radius:14px;padding:12px 16px;font-size:20px}
+.row b{font-weight:800}
+.row .q{color:#8ceada;font-size:16px;margin-inline-start:8px}
+.tot{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,#0f766e,#0b5f59);border-radius:18px;padding:16px 20px;font-size:24px;font-weight:900}
+.tot b{font-size:38px}
+.empty{flex:1;display:flex;align-items:center;justify-content:center;font-size:26px;color:#7fd8c8;text-align:center;line-height:1.7}
+.foot{text-align:center;color:#6fbfae;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd"><img src="/i-abo2-192.png" alt=""><div><b>ABO AMER STORE</b><br><span id="cust">أهلاً بيك</span></div></div>
+  <div class="list" id="list"><div class="empty">الشاشة جاهزة — الأصناف هتظهر هنا أول ما تبدأ الفاتورة</div></div>
+  <div class="tot"><span>الإجمالي</span><b id="tot">0 ج</b></div>
+  <div class="foot">شكراً لتعاملكم مع أبو عامر ستور · أجهزة وكهرباء</div>
+</div>
+<script>
+(function(){
+  var list=document.getElementById('list'), tot=document.getElementById('tot'), cust=document.getElementById('cust');
+  function fmt(n){ return Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2}); }
+  function paint(st){
+    if(!st) return;
+    if(st.cust) cust.textContent='أهلاً ' + st.cust;
+    var lines=st.lines||[];
+    if(!lines.length){ list.innerHTML='<div class="empty">الشاشة جاهزة — الأصناف هتظهر هنا أول ما تبدأ الفاتورة</div>'; }
+    else {
+      list.innerHTML=lines.map(function(l){
+        return '<div class="row"><span><b>'+String(l.n||'')+'</b><span class="q">× '+l.q+'</span></span><span><b>'+fmt((Number(l.p)||0)*(Number(l.q)||0))+' ج</b></span></div>';
+      }).join('');
+    }
+    tot.textContent=fmt(st.total)+' ج';
+  }
+  window.__custPaint=paint;
+  try{ var s=localStorage.getItem('abm_cust'); if(s) paint(JSON.parse(s)); }catch(e){}
+  try{ var ch=new BroadcastChannel('abm-cust'); ch.onmessage=function(e){ paint(e.data); }; }catch(e){}
+  window.addEventListener('storage',function(e){ if(e.key==='abm_cust'&&e.newValue){ try{ paint(JSON.parse(e.newValue)); }catch(x){} } });
+})();
+</script>
+</body>
+</html>

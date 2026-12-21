@@ -1,0 +1,33 @@
+// ABO AMER STORE — رفع نسخة البرنامج على Google Drive
+// 1) غيّر السطر اللي تحت ده لكلمة سر تختارها بنفسك (وسجّلها في البرنامج زي ما هي)
+// 2) Deploy > New deployment > Web app > Execute as: Me > Who has access: Anyone
+// 3) انسخ رابط /exec وحطه في البرنامج
+
+var SECRET = 'ABO-AMER-2026';        // كلمة السر
+var FOLDER = 'ABO AMER BACKUPS';     // اسم الفولدر في الدريف
+var KEEP = 30;                       // عدد النسخ اللي تتحفظ
+
+function doPost(e) {
+  try {
+    var b = JSON.parse(e.postData.contents);
+    if (SECRET && String(b.k || '') !== String(SECRET)) {
+      return out({ ok: false, msg: 'secret' });
+    }
+    var name = String(b.name || ('backup-' + Date.now() + '.json'));
+    var it = DriveApp.getFoldersByName(FOLDER);
+    var folder = it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER);
+    folder.createFile(name, String(b.json || ''), 'application/json');
+    var files = folder.getFiles();
+    var arr = [];
+    while (files.hasNext()) { var f = files.next(); arr.push({ f: f, t: f.getDateCreated().getTime() }); }
+    arr.sort(function (x, y) { return y.t - x.t; });
+    for (var i = KEEP; i < arr.length; i++) { try { arr[i].f.setTrashed(true); } catch (err) {} }
+    return out({ ok: true, name: name });
+  } catch (err) {
+    return out({ ok: false, msg: String(err) });
+  }
+}
+
+function out(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
