@@ -2201,3 +2201,13 @@ xlsx/xlsx.mjs:
   [400,1200,2600,5000].forEach(function(t){setTimeout(big,t)});
   setInterval(big,3000);
 })();
+/* ===== v1030: تسريع شاشة الأصناف — رسم الكروت الظاهرة بس ===== */
+(function(){
+  try{
+    var st=document.createElement('style'); st.id='itmfastcss';
+    st.textContent='#itm .itmcard{content-visibility:auto!important;contain-intrinsic-size:auto 210px!important}'
+      +'#itm .itmb{will-change:auto!important}'
+      +'#itm .itmcard input{contain:layout style!important}';
+    document.head.appendChild(st);
+  }catch(e){}
+})();
