@@ -2151,3 +2151,73 @@ xlsx/xlsx.mjs:
 xlsx/xlsx.mjs:
   (*! sheetjs (C) 2013-present SheetJS -- http://sheetjs.com *)
 */
+/* ===== 2.2.8-A: قائمة الكمبيوتر (#aprlist) تدخل بدون سكرول على أي ارتفاع ===== */
+(function(){
+  function P(el,k,v){try{el.style.setProperty(k,v,'important')}catch(e){}}
+  function fit(){
+    try{
+      if(window.innerWidth<=760) return;
+      var rail=document.getElementById('aprail'), list=document.getElementById('aprlist');
+      if(!rail||!list||!rail.clientHeight) return;
+      var items=[].slice.call(list.querySelectorAll('.apri'));
+      if(items.length<3) return;
+      P(list,'overflow-y','hidden'); P(list,'overscroll-behavior','contain'); P(list,'gap','2px');
+      var outside=0;
+      [].slice.call(rail.children).forEach(function(ch){ if(ch!==list){ var h=ch.getBoundingClientRect().height; if(h>0) outside+=h+2; } });
+      var avail=rail.clientHeight-outside-4;
+      var heads=[].slice.call(list.querySelectorAll('.aprgh'));
+      var headH=0; heads.forEach(function(x){ headH+=x.getBoundingClientRect().height||14; });
+      var n=items.length, gap=2;
+      var h=Math.floor((avail-headH-gap*(n+heads.length))/n);
+      if(!isFinite(h)||h<22) h=22; if(h>44) h=44;
+      var fs=Math.max(13,Math.min(16.5,Math.round(h*0.56)));
+      function apply(hh,ff){
+        items.forEach(function(it){
+          P(it,'height',hh+'px'); P(it,'min-height',hh+'px'); P(it,'max-height',hh+'px');
+          P(it,'padding','0 10px'); P(it,'font-size',ff+'px'); P(it,'flex','0 0 auto');
+          var sp=it.querySelector('span'); if(sp) P(sp,'font-size',(ff+3)+'px');
+        });
+        heads.forEach(function(x){ P(x,'margin','2px 6px 0'); P(x,'font-size',Math.max(9,ff-4)+'px'); P(x,'line-height','1.1'); });
+      }
+      apply(h,fs);
+      var g=0;
+      while(list.scrollHeight>list.clientHeight+1 && h>22 && g<40){ g++; h-=1; if(fs>13&&h<28) fs=Math.max(13,fs-0.5); apply(h,fs); }
+      window.__aprFit={n:n,sh:list.scrollHeight,ch:list.clientHeight,bar:list.offsetWidth-list.clientWidth,
+        h:h,fs:fs,guard:g,outside:Math.round(outside),railH:rail.clientHeight};
+    }catch(e){}
+  }
+  window.__aprFitRun=fit;
+  try{ window.aprFit = fit; }catch(e){}
+  [250,700,1400,2500,4000,7000].forEach(function(t){setTimeout(fit,t)});
+  setInterval(fit,2500);
+  window.addEventListener('resize',function(){setTimeout(fit,80)});
+  try{new MutationObserver(function(){fit()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+})();
+/* ===== 2.2.8-B: تكبير وتنسيق بلاطات قسم المنتجات (ستايل مباشر — يتغلب على أي CSS) ===== */
+(function(){
+  var NAMES=['الأصناف والأسعار','الجرد','حركة الأصناف','نواقص المخزون','رصيد أول المدة','تالف'];
+  function P(el,k,v){try{el.style.setProperty(k,v,'important')}catch(e){}}
+  function mark(){
+    try{
+      if(window.innerWidth<=760) return;
+      [].slice.call(document.querySelectorAll('.cvg')).forEach(function(g){
+        var t=(g.textContent||'');
+        var hit=NAMES.filter(function(n){return t.indexOf(n)>=0}).length>=4;
+        if(!hit) return;
+        P(g,'display','grid'); P(g,'grid-template-columns','repeat(auto-fill,minmax(210px,1fr))');
+        P(g,'gap','14px'); P(g,'align-content','start'); P(g,'justify-items','stretch');
+        [].slice.call(g.querySelectorAll('.cvt')).forEach(function(b){
+          P(b,'min-height','124px'); P(b,'height','124px'); P(b,'border-radius','18px');
+          P(b,'padding','14px 10px'); P(b,'gap','10px'); P(b,'display','flex');
+          P(b,'flex-direction','column'); P(b,'align-items','center'); P(b,'justify-content','center');
+          P(b,'box-shadow','0 2px 0 rgba(0,0,0,.10),0 6px 16px rgba(15,23,42,.12)');
+          var i=b.querySelector('i'); if(i){ P(i,'font-size','40px'); P(i,'line-height','1'); }
+          var sp=b.querySelector('span'); if(sp){ P(sp,'font-size','17px'); P(sp,'font-weight','800'); P(sp,'line-height','1.25'); P(sp,'text-align','center'); }
+        });
+      });
+    }catch(e){}
+  }
+  window.__abmMarkProd=mark;
+  [400,1000,2000,3500,6000].forEach(function(t){setTimeout(mark,t)});
+  setInterval(mark,2500);
+})();
