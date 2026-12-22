@@ -2151,3 +2151,37 @@ xlsx/xlsx.mjs:
 xlsx/xlsx.mjs:
   (*! sheetjs (C) 2013-present SheetJS -- http://sheetjs.com *)
 */
+/* ===== 2.3.3: قياس زمن الفتح فقط — مفيش أي لمس للشريط الجانبي ولا للصفوف ===== */
+(function(){
+  function chip(host,txt){
+    try{
+      var h=host&&host.querySelector('.itmh'); if(!h) return;
+      var b=h.querySelector('#abmperf');
+      if(!b){ b=document.createElement('span'); b.id='abmperf';
+        b.style.cssText='margin-inline-start:auto;margin-inline-end:8px;font-size:12px;font-weight:900;background:#0f766e;color:#fff;border-radius:10px;padding:4px 9px;white-space:nowrap';
+        var x=h.querySelector('.itmx'); if(x) h.insertBefore(b,x); else h.appendChild(b); }
+      b.textContent=txt;
+    }catch(e){}
+  }
+  function wrap(name,hostId){
+    try{
+      var orig=window[name]; if(!orig||orig.__abmW) return;
+      var f=function(){
+        var t0=performance.now(), r;
+        r=orig.apply(this,arguments);
+        var t1=performance.now();
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){
+          var t2=performance.now(), host=document.getElementById(hostId);
+          var n=host?host.querySelectorAll('.orow,.itmcard').length:0;
+          chip(host,'اتفتحت في '+Math.round(t2-t0)+' مللي');
+          try{ window.__abmPerf=window.__abmPerf||{}; window.__abmPerf[hostId]={build:Math.round(t1-t0),paint:Math.round(t2-t0),rows:n}; }catch(e){}
+          try{ console.log('[abm] '+name+': '+Math.round(t1-t0)+' / '+Math.round(t2-t0)+' ms · rows '+n); }catch(e){}
+        });});
+        return r;
+      };
+      f.__abmW=true; window[name]=f;
+    }catch(e){}
+  }
+  function boot(){ wrap('openOpen','opnm'); wrap('itemsMenu','itm'); }
+  boot(); [300,1200,3000,6000].forEach(function(t){setTimeout(boot,t)});
+})();
