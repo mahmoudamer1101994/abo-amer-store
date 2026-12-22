@@ -2211,3 +2211,146 @@ xlsx/xlsx.mjs:
     document.head.appendChild(st);
   }catch(e){}
 })();
+/* ===== v1031: ملاءمة قائمة الكمبيوتر على أي ارتفاع — bottom-up مع إيجاد الحاوية اللي بتسكرول ===== */
+(function(){
+  var S=function(el,k,v){try{el.style.setProperty(k,v,'important')}catch(e){}};
+  function scrollerOf(rail){
+    var n=rail;
+    for(var i=0;i<4&&n;i++){
+      if(n.scrollHeight>n.clientHeight+1) return n;
+      n=n.parentElement;
+    }
+    return null;
+  }
+  function fit(){
+    try{
+      if(window.innerWidth<=760) return;
+      var rail=document.getElementById('aprail'); if(!rail) return;
+      var items=[].slice.call(rail.querySelectorAll('.apri')); if(!items.length) return;
+      /* إعادة الضبط ثم التصغير تدريجيًا */
+      items.forEach(function(it){S(it,'height','');S(it,'min-height','');S(it,'padding','');S(it,'font-size','');});
+      S(rail,'overflow-y','hidden'); S(rail,'overscroll-behavior','contain');
+      var h=34, f=13, g=0, host=null;
+      while(g<16){
+        host=scrollerOf(rail)||((rail.scrollHeight>rail.clientHeight+1)?rail:null);
+        if(!host) break;
+        g++;
+        if(h>24){h-=1;} else if(f>13){f-=0.5;} else break;
+        items.forEach(function(it){S(it,'height',h+'px');S(it,'min-height',h+'px');S(it,'padding','0 8px');S(it,'font-size',Math.max(13,f)+'px');S(it,'gap','7px');});
+        S(rail,'gap','3px');
+        [].slice.call(rail.querySelectorAll('.apsep')).forEach(function(s){S(s,'margin','2px 4px');});
+      }
+      window.__railFit={h:h,f:Math.max(13,f),host:host?(host.id||host.className||'parent'):'none',sh:(host||rail).scrollHeight,ch:(host||rail).clientHeight,n:items.length,guard:g};
+    }catch(e){}
+  }
+  window.__abmFitRail=fit;
+  [300,700,1400,2600,5000,8000].forEach(function(t){setTimeout(fit,t)});
+  setInterval(fit,2500);
+  window.addEventListener('resize',function(){setTimeout(fit,120)});
+  try{new MutationObserver(function(){fit()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+})();
+/* ===== v1032: القائمة اليمين تتقسم على ارتفاع الشاشة بالظبط (flex) — مفيش سكرول خالص ===== */
+(function(){
+  var S=function(el,k,v){try{el.style.setProperty(k,v,'important')}catch(e){}};
+  function fit(){
+    try{
+      if(window.innerWidth<=760) return;
+      var rail=document.getElementById('aprail'); if(!rail) return;
+      var items=[].slice.call(rail.querySelectorAll('.apri')); if(!items.length) return;
+      /* 1) ارتفاع القائمة = الباقي من الشاشة بعد مكانها */
+      var top=rail.getBoundingClientRect().top+window.scrollY;
+      if(top<0) top=0;
+      var avail=Math.max(220,Math.round(window.innerHeight-top-6));
+      S(rail,'height',avail+'px'); S(rail,'max-height',avail+'px');
+      S(rail,'display','flex'); S(rail,'flex-direction','column');
+      S(rail,'overflow-y','hidden'); S(rail,'overflow-x','hidden');
+      S(rail,'gap','3px'); S(rail,'padding-top','4px'); S(rail,'padding-bottom','4px');
+      /* 2) كل حاجة جوه القائمة تقدر تنكمش، والبنود تاكل المساحة الباقية */
+      [].slice.call(rail.children).forEach(function(c){
+        S(c,'flex','0 1 auto'); S(c,'min-height','0'); S(c,'overflow','hidden');
+      });
+      items.forEach(function(it){
+        S(it,'flex','1 1 0'); S(it,'min-height','0'); S(it,'overflow','hidden');
+        S(it,'padding','0 8px'); S(it,'gap','7px');
+        var f=parseFloat(getComputedStyle(it).fontSize)||16; if(f>16) S(it,'font-size','16px');
+      });
+      /* 3) لو لسه فاضل زيادة، صغّر الخط تدريجيًا لحد 13px */
+      var host=rail.parentElement, guard=0;
+      while(guard<10 && (rail.scrollHeight>rail.clientHeight+1 || (host&&host.scrollHeight>host.clientHeight+1))){
+        guard++;
+        var cur=parseFloat(getComputedStyle(items[0]).fontSize)||16;
+        if(cur<=13) break;
+        items.forEach(function(it){S(it,'font-size',Math.max(13,cur-0.5)+'px');});
+      }
+      /* 4) الحاوية الأم متسكرولش بزيادة القائمة */
+      if(host&&host.scrollHeight>host.clientHeight+1){ S(rail,'max-height',(avail-8)+'px'); }
+      var last=items[items.length-1].getBoundingClientRect(), rb=rail.getBoundingClientRect();
+      window.__railFit={avail:avail,railSH:rail.scrollHeight,railCH:rail.clientHeight,
+        hostSH:host?host.scrollHeight:0,hostCH:host?host.clientHeight:0,
+        lastBottom:Math.round(last.bottom),railBottom:Math.round(rb.bottom),
+        allVisible:last.bottom<=rb.bottom+1,n:items.length,guard:guard,
+        docOverflow:document.documentElement.scrollHeight-window.innerHeight};
+    }catch(e){}
+  }
+  window.__abmFitRail=fit;
+  [200,600,1200,2200,4000,7000].forEach(function(t){setTimeout(fit,t)});
+  setInterval(fit,2000);
+  window.addEventListener('resize',function(){setTimeout(fit,80)});
+  try{new MutationObserver(function(){fit()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+})();
+/* ===== v1033: قفل سكرول الصفحة نهائيًا على الكمبيوتر + تمرير داخلي للمحتوى بس ===== */
+(function(){
+  var S=function(el,k,v){try{el.style.setProperty(k,v,'important')}catch(e){}};
+  function lock(){
+    try{
+      if(window.innerWidth<=760) return;
+      var app=document.getElementById('cvapp'); if(!app) return;
+      var top=app.getBoundingClientRect().top+window.scrollY; if(top<0)top=0;
+      var avail=Math.max(240,Math.round(window.innerHeight-top));
+      S(app,'height',avail+'px'); S(app,'max-height',avail+'px'); S(app,'overflow','hidden');
+      var body=document.getElementById('cvbody');
+      if(body){ S(body,'max-height',avail+'px'); S(body,'overflow-y','auto'); S(body,'overflow-x','hidden');
+        S(body,'scrollbar-width','none'); S(body,'-ms-overflow-style','none'); }
+      var p=app.parentElement; if(p){ S(p,'overflow','hidden'); S(p,'height',avail+'px'); S(p,'max-height',avail+'px'); }
+      S(document.documentElement,'overflow','hidden'); S(document.body,'overflow','hidden');
+      if(window.__abmFitRail) window.__abmFitRail();
+      window.__pageLock={avail:avail,docOverflow:document.documentElement.scrollHeight-window.innerHeight,
+        bodyOverflow:document.body.scrollHeight-window.innerHeight};
+    }catch(e){}
+  }
+  window.__abmLockPage=lock;
+  [400,900,1600,3000,6000].forEach(function(t){setTimeout(lock,t)});
+  setInterval(lock,3000);
+  window.addEventListener('resize',function(){setTimeout(lock,60)});
+})();
+/* ===== v1034: (1) إلغاء content-visibility اللي كان بيخلي كروت الأصناف تطلع فاضية مع السكرول
+   (2) تكبير وتنسيق تبويبات قسم المنتجات ===== */
+(function(){
+  try{
+    var st=document.createElement('style'); st.id='abm1034';
+    st.textContent='#itm .itmcard,#itm .itmcard *{content-visibility:visible!important;contain:none!important;contain-intrinsic-size:auto!important}'
+      +'.apri.abmbig{min-height:44px!important;font-size:17px!important;font-weight:800!important;border-radius:14px!important;'
+      +'background:linear-gradient(180deg,#ffffff,#eef6f4)!important;border:1px solid #cfe3de!important;'
+      +'box-shadow:0 1px 0 #fff inset,0 1px 3px rgba(15,118,110,.10)!important;margin:2px 0!important;'
+      +'display:flex!important;align-items:center!important;gap:10px!important;padding:0 12px!important;letter-spacing:0!important}'
+      +'.apri.abmbig>span{font-size:21px!important;line-height:1!important;width:26px!important;text-align:center!important}'
+      +'.apri.abmbig.on{background:linear-gradient(180deg,#0f766e,#0b5f59)!important;color:#fff!important;border-color:#0b5f59!important}';
+    document.head.appendChild(st);
+  }catch(e){}
+  var NAMES=['الأصناف والأسعار','الجرد','حركة الأصناف','نواقص المخزون','رصيد أول المدة','تالف','الأسعار','حركة الصنف'];
+  function mark(){
+    try{
+      if(window.innerWidth<=760) return;
+      var rail=document.getElementById('aprail'); if(!rail) return;
+      [].slice.call(rail.querySelectorAll('.apri')).forEach(function(b){
+        var t=(b.textContent||'').trim();
+        var hit=NAMES.some(function(n){return t.indexOf(n)>=0});
+        if(hit&&!b.classList.contains('abmbig')){ b.classList.add('abmbig'); }
+        else if(!hit&&b.classList.contains('abmbig')){ b.classList.remove('abmbig'); }
+      });
+    }catch(e){}
+  }
+  window.__abmMarkBig=mark;
+  [300,900,1800,3200,6000].forEach(function(t){setTimeout(mark,t)});
+  setInterval(mark,2500);
+})();

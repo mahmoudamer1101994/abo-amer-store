@@ -1,9 +1,9 @@
 {
- "version": "2.2.4",
+ "version": "2.2.5",
  "runtime": "2.1.0",
  "asar": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.3/app.asar",
- "asar_sha256": "99f5995b53529be2cb4f36b860438e79070006f25cd3a1bcd55e29a28b11f30f",
- "asar_size": 4477080,
+ "asar_sha256": "3846501daa6b41622689bd101f7a747e162da4ce84d3b2c4126546d20232c142",
+ "asar_size": 4485649,
  "zip": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.3/ABO-AMER-STORE-2.2.1.zip",
  "zip_backup": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.3/ABO-AMER-STORE-2.2.1.zip",
  "sha256": "f89ee2b14487cad82d96d6e6d4031559465cb9ce5b0abf8b31ef8e198e4813bc",
