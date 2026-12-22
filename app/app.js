@@ -2261,3 +2261,91 @@ xlsx/xlsx.mjs:
   hook();
   [300,1000,2500,5000].forEach(function(t){setTimeout(hook,t)});
 })();
+/* ===== 2.3.0: رصيد أول المدة — قياس داخلي + رسم على دفعات ===== */
+(function(){
+  var FIRST=30, STEP=60;
+  function chip(host, txt){
+    try{
+      var h=host&&host.querySelector('.itmh'); if(!h) return;
+      var b=h.querySelector('#abmperf');
+      if(!b){ b=document.createElement('span'); b.id='abmperf';
+        b.style.cssText='margin-inline-start:auto;margin-inline-end:8px;font-size:12px;font-weight:900;background:#0f766e;color:#fff;border-radius:10px;padding:4px 9px;white-space:nowrap';
+        var x=h.querySelector('.itmx'); if(x) h.insertBefore(b,x); else h.appendChild(b);
+      }
+      b.textContent=txt;
+    }catch(e){}
+  }
+  function wrap(name, hostId){
+    try{
+      var orig=window[name]; if(!orig||orig.__abmW) return;
+      var f=function(){
+        var t0=performance.now(), r;
+        r=orig.apply(this,arguments);
+        var t1=performance.now();
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){
+          var t2=performance.now();
+          var host=document.getElementById(hostId);
+          var n=host?host.querySelectorAll('.orow').length:0;
+          chip(host,'اتفتحت في '+Math.round(t2-t0)+' مللي');
+          try{ window.__abmPerf=window.__abmPerf||{}; window.__abmPerf[hostId]={build:Math.round(t1-t0),paint:Math.round(t2-t0),rows:n}; }catch(e){}
+          try{ console.log('[abm] '+name+': بناء '+Math.round(t1-t0)+' مللي · رسم '+Math.round(t2-t0)+' مللي · صفوف '+n); }catch(e){}
+        });});
+        return r;
+      };
+      f.__abmW=true; window[name]=f;
+    }catch(e){}
+  }
+  function pageify(){
+    try{
+      var m=document.getElementById('opnm'); if(!m||m.__abmP) return;
+      var list=m.querySelector('#olist'); if(!list) return;
+      var rows=[].slice.call(list.querySelectorAll('.orow'));
+      if(rows.length<=FIRST+5) return;
+      m.__abmP=true;
+      var frag=document.createDocumentFragment();
+      rows.slice(FIRST).forEach(function(r){ frag.appendChild(r); });
+      m.__abmFrag=frag;
+      var b=document.createElement('button'); b.type='button'; b.id='abmmoreop'; b.className='itms';
+      b.style.cssText='display:block;width:100%;margin:10px 0 14px;padding:12px;border-radius:12px;font-weight:900;font-size:15px';
+      b.textContent='المزيد ('+frag.childNodes.length+' صنف)';
+      b.onclick=function(ev){ ev.preventDefault(); more(); };
+      list.appendChild(b);
+    }catch(e){}
+  }
+  function more(){
+    try{
+      var m=document.getElementById('opnm'); if(!m||!m.__abmFrag) return;
+      var list=m.querySelector('#olist'), b=m.querySelector('#abmmoreop'), n=0;
+      while(m.__abmFrag.firstChild && n<STEP){ list.insertBefore(m.__abmFrag.firstChild,b); n++; }
+      var left=m.__abmFrag.childNodes.length;
+      if(left){ b.textContent='المزيد ('+left+' صنف)'; } else { b.remove(); }
+    }catch(e){}
+  }
+  function restore(){
+    try{
+      var m=document.getElementById('opnm'); if(!m||!m.__abmFrag) return;
+      var list=m.querySelector('#olist'), b=m.querySelector('#abmmoreop');
+      while(m.__abmFrag.firstChild){ list.insertBefore(m.__abmFrag.firstChild,b||null); }
+      if(b) b.remove();
+    }catch(e){}
+  }
+  window.__abmRestoreOpen=restore;
+  document.addEventListener('click', function(e){
+    try{
+      var t=e.target; if(!t||!t.closest) return;
+      if(!document.getElementById('opnm')) return;
+      if(t.closest('#abmmoreop')) return;
+      if(t.closest('#ops')||t.closest('#opx')) restore();
+    }catch(_){}
+  }, true);
+  document.addEventListener('input', function(e){
+    try{
+      var t=e.target; if(!t||!t.closest) return;
+      if(!document.getElementById('opnm')||!t.closest('#opnm')) return;
+      if(t.id==='oscan'||t.id==='onamenew') restore();
+    }catch(_){}
+  }, true);
+  function boot(){ wrap('openOpen','opnm'); wrap('itemsMenu','itm'); }
+  boot(); [300,1200,3000,6000].forEach(function(t){setTimeout(boot,t)});
+  setInterval(pageify,600);
+})();
