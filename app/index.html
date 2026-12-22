@@ -2310,7 +2310,7 @@ html body #csp .cdok,html body #csp .cdclr{height:40px;font-size:14.5px;border-r
 .cqind{font-size:12px;font-weight:800;color:#0f766e;margin-right:auto}
 html body .apxov{z-index:100000!important}
 html body .apxov .apxc{box-shadow:0 18px 44px rgba(0,0,0,.55)!important}
-</style><script src="app.js?v=1007"></script>
+</style><script src="app.js?v=1008"></script>
 <script>/* v691: زر X لإغلاق قايمة سداد مديونيات على الموبايل */
 (function(){
   function want(){ try { return window.matchMedia('(max-width:760px)').matches; } catch(e){ return false; } }
@@ -5444,4 +5444,8 @@ html body #setv #setm{max-height:none!important;overflow:visible!important}
 html body #setv .sxfoot{position:sticky!important;bottom:8px!important;background:#eef2f7!important;border-top:1px solid #dbe3ea!important;padding:10px 12px 12px!important;margin:0!important;border-radius:0 0 16px 16px!important}
 html body #setv .sxc .seti,html body #setv .sxc .sxf{min-height:46px!important;padding:8px 10px!important}
 html body #setv .sxc .sxtl,html body #setv .sxc .sl{font-size:14.5px!important}
+</style>
+
+<style id="v1007">/* v1007/v1008: الموبايل بس — الآلة الحاسبة شاشة كاملة وأزرار كبيرة، وزرار التحديث في الهيدر يبقى «تحديث الصفحة» بدون نقطة */
+@media(max-width:760px){html body #cv .calcpage{position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;height:auto!important;margin:0!important;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px calc(env(safe-area-inset-bottom,0px) + 12px)!important;box-sizing:border-box!important;background:#eef2f7!important;z-index:9600!important;display:flex!important;flex-direction:column!important;gap:9px!important;overflow:hidden!important}html body #cv .calcdisp{flex:0 0 auto!important;min-height:108px!important;padding:12px 16px!important;border-radius:18px!important}html body #cv .calcres{font-size:46px!important}html body #cv .calcexpr{font-size:16px!important}html body #cv .calckeys{flex:1 1 auto!important;min-height:0!important;gap:9px!important}html body #cv .ck{font-size:30px!important;border-radius:16px!important;min-height:0!important;height:auto!important}html body #cv .ck.fn{font-size:25px!important}html body #ics #updb.hasupd:after{display:none!important}}
 </style>
