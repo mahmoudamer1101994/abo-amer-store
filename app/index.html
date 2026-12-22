@@ -2310,7 +2310,7 @@ html body #csp .cdok,html body #csp .cdclr{height:40px;font-size:14.5px;border-r
 .cqind{font-size:12px;font-weight:800;color:#0f766e;margin-right:auto}
 html body .apxov{z-index:100000!important}
 html body .apxov .apxc{box-shadow:0 18px 44px rgba(0,0,0,.55)!important}
-</style><script src="app.js?v=1011"></script>
+</style><script src="app.js?v=1015"></script>
 <script>/* v691: زر X لإغلاق قايمة سداد مديونيات على الموبايل */
 (function(){
   function want(){ try { return window.matchMedia('(max-width:760px)').matches; } catch(e){ return false; } }
@@ -5448,4 +5448,33 @@ html body #setv .sxc .sxtl,html body #setv .sxc .sl{font-size:14.5px!important}
 
 <style id="v1007">/* v1007/v1008: الموبايل بس — الآلة الحاسبة شاشة كاملة وأزرار كبيرة، وزرار التحديث في الهيدر يبقى «تحديث الصفحة» بدون نقطة */
 @media(max-width:760px){html body #cv .calcpage{position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;height:auto!important;margin:0!important;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px calc(env(safe-area-inset-bottom,0px) + 12px)!important;box-sizing:border-box!important;background:#eef2f7!important;z-index:9600!important;display:flex!important;flex-direction:column!important;gap:9px!important;overflow:hidden!important}html body #cv .calcdisp{flex:0 0 auto!important;min-height:108px!important;padding:12px 16px!important;border-radius:18px!important}html body #cv .calcres{font-size:46px!important}html body #cv .calcexpr{font-size:16px!important}html body #cv .calckeys{flex:1 1 auto!important;min-height:0!important;gap:9px!important}html body #cv .ck{font-size:30px!important;border-radius:16px!important;min-height:0!important;height:auto!important}html body #cv .ck.fn{font-size:25px!important}html body #ics #updb.hasupd:after{display:none!important}}
+</style>
+<style id="v1012">/* v1012: هيدر الكمبيوتر — كبسولات 3D مرتبة في صف واحد بدون تراكب + قائمة جانبية من غير سكرول */
+@media(min-width:761px){
+html body #hd #grp{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:nowrap!important;min-width:0!important}
+html body #hd #grp .brand{min-width:0!important}
+html body #hd #db{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:9px!important;flex:0 0 auto!important;min-width:0!important;max-width:100%!important;overflow:visible!important}
+html body #hd #db > .dbg{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;flex:0 0 auto!important;overflow:hidden!important;
+background-image:linear-gradient(180deg,#1d2f52 0%,#12203a 100%)!important;background-color:#12203a!important;border:1px solid rgba(163,196,246,.26)!important;border-radius:14px!important;
+padding:6px 11px!important;box-shadow:0 3px 0 rgba(6,14,40,.5),0 7px 16px rgba(6,14,40,.28),inset 0 1px 0 rgba(255,255,255,.13)!important}
+html body #hd #db .dbi{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;display:flex!important;align-items:center!important;gap:7px!important;min-width:0!important;overflow:hidden!important}
+html body #hd #db .dbi svg{width:18px!important;height:18px!important;opacity:.85!important;color:#a8c6f5!important;flex:0 0 auto!important}
+html body #hd #db .dbg span,html body #hd #db .dbg div,html body #hd #db .dbg b{font-size:13px!important;font-weight:800!important;color:#cfe0fb!important;line-height:1.1!important;white-space:nowrap!important;letter-spacing:0!important}
+html body #hd #db .dbg b{font-size:17.5px!important;font-weight:900!important;color:#fff!important;font-variant-numeric:tabular-nums!important}
+html body #hd #dbd{font-size:13.5px!important;font-weight:800!important;color:#cfe0fb!important}
+html body #hd #dbt{font-size:17px!important;font-weight:900!important;color:#fff!important;font-family:ui-monospace,Consolas,'Courier New',monospace!important;letter-spacing:.4px!important}
+html body #hd #hst{font-size:17.5px!important;font-weight:900!important;color:#fff!important}
+html body #hd #hsc{font-size:17.5px!important;font-weight:900!important;color:#fff!important;background:none!important;border:0!important;padding:0!important}
+html body #hd #dbn{font-size:13px!important;color:#cfe0fb!important;background:none!important;padding:0!important}
+html body #hd #hsgt{font-size:13px!important;color:#cfe0fb!important}
+html body #hd #hsl1{font-size:13px!important;color:#cfe0fb!important}
+html body #hd #db > .dbg > .hsi,html body #hd #db > .dbg > .dbi{flex:0 0 auto!important}
+html body #hd #db #dbg,html body #hd #db #dbg *{min-width:0!important}
+html body #aprail{display:flex!important;flex-direction:column!important;gap:3px!important;padding:8px 7px calc(8px + env(safe-area-inset-bottom,0px))!important;overflow:hidden!important}
+html body #aprail .apri{height:33px!important;min-height:33px!important;padding:0 9px!important;font-size:13.5px!important;gap:8px!important;border-radius:10px!important;line-height:1!important}
+html body #aprail .apri span{font-size:16px!important}
+html body #aprail .apsep{margin:3px 4px!important}
+html body #aprail .apsw{padding:0 2px!important}
+html body #aprail .apswb{height:24px!important;font-size:10.5px!important}
+}
 </style>
