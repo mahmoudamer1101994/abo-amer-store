@@ -2221,3 +2221,43 @@ xlsx/xlsx.mjs:
   [400,1000,2000,3500,6000].forEach(function(t){setTimeout(mark,t)});
   setInterval(mark,2500);
 })();
+/* ===== 2.2.9: قياس داخلي لزمن فتح شاشة الأصناف ===== */
+(function(){
+  function chip(txt){
+    try{
+      var m=document.getElementById('itm'); if(!m) return;
+      var h=m.querySelector('.itmh'); if(!h) return;
+      var b=document.getElementById('abmperf');
+      if(!b){ b=document.createElement('span'); b.id='abmperf';
+        b.style.cssText='margin-inline-start:auto;margin-inline-end:8px;font-size:12px;font-weight:900;background:#0f766e;color:#fff;border-radius:10px;padding:4px 9px;white-space:nowrap';
+        h.insertBefore(b, h.firstChild? h.children[1]||null : null);
+      }
+      b.textContent=txt;
+    }catch(e){}
+  }
+  function hook(){
+    try{
+      var orig=window.itemsMenu;
+      if(!orig||orig.__abmWrapped) return;
+      var wrapped=function(){
+        var t0=performance.now(), res;
+        res=orig.apply(this,arguments);
+        var t1=performance.now();
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){
+          var t2=performance.now();
+          var cards=document.querySelectorAll('#itm .itmcard').length;
+          var build=Math.round(t1-t0), paint=Math.round(t2-t0);
+          chip('اتفتحت في '+paint+' مللي');
+          try{ window.__abmItemsPerf={build:build,paint:paint,cards:cards,at:Date.now()}; }catch(e){}
+          try{ console.log('[abm] فتح الأصناف: بناء '+build+' مللي · رسم '+paint+' مللي · كروت '+cards); }catch(e){}
+        });});
+        return res;
+      };
+      wrapped.__abmWrapped=true;
+      window.itemsMenu=wrapped;
+      if(window.openItems) window.openItems=function(){ return window.itemsMenu(); };
+    }catch(e){}
+  }
+  hook();
+  [300,1000,2500,5000].forEach(function(t){setTimeout(hook,t)});
+})();
