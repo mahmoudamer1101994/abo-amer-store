@@ -2347,3 +2347,23 @@ xlsx/xlsx.mjs:
   [300,800,1500,2500,4000,7000].forEach(function(t){setTimeout(clean,t)});
   setInterval(clean,1500);
 })();
+/* ===== 2.3.7: دفتر اليومية — «مبيعات بضاعة» بدون أي أصناف (مبلغ ووصف حر بس) ===== */
+(function(){
+  function kill(){
+    try{
+      var p=document.getElementById('jpre');
+      if(!p) return;
+      var t=p.textContent||'';
+      /* بطاقة مبيعات البضاعة بتعرض سعر «جنيه للواحدة» — لو ظهر يبقى إحنا في وضع البضاعة */
+      if(t.indexOf('للواحدة')>=0 || t.indexOf('جنيه للواحدة')>=0){
+        p.style.setProperty('display','none','important');
+        p.innerHTML='';
+        p.setAttribute('data-abm-off','1');
+      }
+    }catch(e){}
+  }
+  window.__abmJournalNoItems=kill;
+  [300,900,1800,3000,5000].forEach(function(t){setTimeout(kill,t)});
+  setInterval(kill,600);
+  try{ new MutationObserver(kill).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();

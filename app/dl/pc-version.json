@@ -1,13 +1,13 @@
 {
- "version": "2.3.6",
+ "version": "2.3.7",
  "runtime": "2.1.0",
  "asar": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.3/app.asar",
- "asar_sha256": "7a36e1cf5c7d852222d472fe5ca2cd1632db41ca122bbe565c4b8927ec0bb660",
- "asar_size": 4489342,
- "zip": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.3/ABO-AMER-STORE-2.3.6.zip",
- "zip_backup": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.3/ABO-AMER-STORE-2.3.6.zip",
- "sha256": "c0cc028a580a3b7a7acfb67f93328e49dcd8191c07b5de656ca6530a84097b70",
- "size": 124556003,
- "notes": "2.3.6: الواجهة محلية بالكامل من داخل البرنامج (مفيش تحميل واجهة من النت)، وتحديث side-by-side في مجلد المستخدم بدون صلاحيات، وسطر «الواجهة: محلية — نسخة X» في شاشة التحديثات.",
- "updated": "2026-12-22T17:34:00Z"
+ "asar_sha256": "b0defbdc6df03330f42a158fe4ef0d71fc6b03466316d8b152f0ce7437762815",
+ "asar_size": 4490249,
+ "zip": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.3/ABO-AMER-STORE-2.3.7.zip",
+ "zip_backup": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.3/ABO-AMER-STORE-2.3.7.zip",
+ "sha256": "6afe84d38b09463b482fc733930c73f18067b76dbed5eb8abe404091d045c654",
+ "size": 124556327,
+ "notes": "2.3.7: بطاقة «مبيعات بضاعة» في دفتر اليومية بقت مبلغ ووصف حر بس — مفيش أي أصناف أو اقتراحات. الأصناف في فاتورة المبيعات (الكاشير) زي ما هي.",
+ "updated": "2026-12-23T11:33:00Z"
 }
