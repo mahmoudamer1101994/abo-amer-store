@@ -2470,3 +2470,28 @@ xlsx/xlsx.mjs:
   setInterval(fix,700);
   try{ new MutationObserver(function(){fix()}).observe(document.body,{childList:true,subtree:true}); }catch(e){}
 })();
+/* ===== in-app update: settings row -> native installer ===== */
+(function(){
+  try{
+    if(window.__abmUpdHook) return;
+    var armed=function(){ try{ return !!(window.ABMNative && window.ABMNative.checkUpdate); }catch(e){ return false; } };
+    document.addEventListener('click', function(ev){
+      try{
+        if(!armed()) return;
+        var el=ev.target;
+        while(el && el!==document.body){
+          if(el.classList && el.classList.contains('seti')){
+            var t=el.textContent||'';
+            if(t.indexOf('\u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u062A\u062D\u062F\u064A\u062B\u0627\u062A')>=0){
+              ev.preventDefault(); ev.stopPropagation();
+              window.ABMNative.checkUpdate();
+            }
+            return;
+          }
+          el=el.parentElement;
+        }
+      }catch(e){}
+    }, true);
+    window.__abmUpdHook=1;
+  }catch(e){}
+})();
