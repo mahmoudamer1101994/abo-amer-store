@@ -2367,3 +2367,83 @@ xlsx/xlsx.mjs:
   setInterval(kill,600);
   try{ new MutationObserver(kill).observe(document.body,{childList:true,subtree:true}); }catch(e){}
 })();
+/* ===== 2.3.8: شاشة الإعدادات على الموبايل — عمود واحد، بدون قص، بدون تداخل (الكمبيوتر ما يتلمسش) ===== */
+(function(){
+  try{
+    var st=document.createElement('style'); st.id='abm238mob';
+    st.textContent='@media (max-width:760px){'
+      +'#setm{padding:0!important}'
+      +'#setm .setp{width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;margin:8px auto!important;border-radius:16px!important}'
+      +'#setm .seth{display:flex!important;align-items:center!important;gap:8px!important;padding:12px 14px!important;flex-wrap:wrap!important}'
+      +'#setm .seth b{font-size:17px!important}'
+      +'#setm .sxhsave{height:40px!important;padding:0 22px!important;font-size:14.5px!important;border-radius:12px!important;margin-inline-start:auto!important}'
+      +'#setm .setbody{display:block!important;padding:8px 12px 14px!important;max-height:none!important;overflow:visible!important}'
+      +'#setm .sxgrid{display:block!important;grid-template-columns:none!important;gap:0!important}'
+      +'#setm .sxgrid>section{display:block!important;width:auto!important;min-width:0!important;margin:0 0 14px!important;padding:0!important}'
+      +'#setm .setg{display:block!important;width:auto!important;margin:0 0 8px!important;padding:9px 12px!important;border-radius:12px!important;'
+        +'font-size:14px!important;font-weight:800!important;line-height:1.4!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}'
+      +'#setm .sxf,#setm .seti{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;'
+        +'width:auto!important;min-width:0!important;margin:0 0 8px!important;padding:10px 12px!important;border-radius:12px!important;'
+        +'min-height:0!important;height:auto!important;box-sizing:border-box!important;overflow:visible!important}'
+      +'#setm .sxf>span,#setm .seti .sl{flex:1 1 100%!important;min-width:0!important;white-space:normal!important;'
+        +'overflow:visible!important;text-overflow:clip!important;font-size:13.5px!important;line-height:1.4!important}'
+      +'#setm .sxf input,#setm .sxf select,#setm .sxs{flex:1 1 100%!important;width:100%!important;min-width:0!important;'
+        +'height:42px!important;font-size:14px!important;box-sizing:border-box!important}'
+      +'#setm .sxf input[type="checkbox"]{flex:0 0 auto!important;width:22px!important;height:22px!important}'
+      +'#setm .seti .sv{flex:0 0 auto!important;font-size:12.5px!important;white-space:nowrap!important}'
+      +'#setm .seti .si{flex:0 0 auto!important}'
+      +'#setm .seti .sc{flex:0 0 auto!important;margin-inline-start:auto!important}'
+      +'}';
+    document.head.appendChild(st);
+  }catch(e){}
+})();
+/* ===== 2.3.8b: تنسيق شاشة الإعدادات على الموبايل بـinline styles (يتغلب على أي CSS/ستايل محقون) ===== */
+(function(){
+  function P(el,k,v){try{el.style.setProperty(k,v,'important')}catch(e){}}
+  function fix(){
+    try{
+      if(window.innerWidth>760) return;
+      var m=document.getElementById('setm'); if(!m) return;
+      var p=m.querySelector('.setp');
+      if(p){ P(p,'width','calc(100vw - 12px)'); P(p,'max-width','calc(100vw - 12px)'); P(p,'margin','6px auto'); P(p,'left','auto'); P(p,'right','auto'); P(p,'transform','none'); }
+      var b=m.querySelector('.setbody');
+      if(b){ P(b,'display','block'); P(b,'padding','6px 10px 14px'); P(b,'max-height','none'); P(b,'overflow','visible'); }
+      [].slice.call(m.querySelectorAll('.sxgrid')).forEach(function(g){ P(g,'display','block'); P(g,'grid-template-columns','none'); });
+      [].slice.call(m.querySelectorAll('.sxgrid>section, .setbody>section')).forEach(function(s){
+        P(s,'display','block'); P(s,'width','auto'); P(s,'min-width','0'); P(s,'margin','0 0 14px'); P(s,'padding','0');
+        P(s,'position','static'); P(s,'left','auto'); P(s,'right','auto'); P(s,'transform','none'); P(s,'float','none');
+      });
+      [].slice.call(m.querySelectorAll('.setg')).forEach(function(g){
+        P(g,'display','block'); P(g,'width','auto'); P(g,'margin','0 0 8px'); P(g,'padding','9px 12px');
+        P(g,'border-radius','12px'); P(g,'font-size','14px'); P(g,'line-height','1.4');
+        P(g,'white-space','nowrap'); P(g,'overflow','visible'); P(g,'text-overflow','clip');
+        P(g,'min-width','100%'); P(g,'position','static'); P(g,'left','auto'); P(g,'right','auto'); P(g,'transform','none');
+      });
+      [].slice.call(m.querySelectorAll('.sxf, .seti')).forEach(function(r){
+        P(r,'display','flex'); P(r,'flex-wrap','wrap'); P(r,'align-items','center'); P(r,'gap','8px');
+        P(r,'width','auto'); P(r,'min-width','0'); P(r,'margin','0 0 8px'); P(r,'padding','10px 12px');
+        P(r,'border-radius','12px'); P(r,'min-height','0'); P(r,'height','auto'); P(r,'box-sizing','border-box');
+        P(r,'min-width','100%'); P(r,'flex-basis','100%'); P(r,'align-self','stretch');
+        P(r,'position','static'); P(r,'left','auto'); P(r,'right','auto'); P(r,'top','auto'); P(r,'bottom','auto');
+        P(r,'transform','none'); P(r,'float','none'); P(r,'max-width','100%'); P(r,'overflow','visible');
+      });
+      [].slice.call(m.querySelectorAll('.sxf>span, .seti .sl')).forEach(function(s){
+        P(s,'flex','1 1 100%'); P(s,'min-width','0'); P(s,'white-space','normal');
+        P(s,'overflow','visible'); P(s,'text-overflow','clip'); P(s,'font-size','13.5px'); P(s,'line-height','1.4');
+      });
+      [].slice.call(m.querySelectorAll('.sxf input, .sxf select, .sxs')).forEach(function(inp){
+        if(inp.type==='checkbox'){ P(inp,'flex','0 0 auto'); P(inp,'width','22px'); P(inp,'height','22px'); return; }
+        P(inp,'flex','1 1 100%'); P(inp,'width','100%'); P(inp,'min-width','0'); P(inp,'height','42px');
+        P(inp,'font-size','14px'); P(inp,'box-sizing','border-box');
+      });
+      [].slice.call(m.querySelectorAll('.seti .sv')).forEach(function(s){ P(s,'flex','0 0 auto'); P(s,'white-space','nowrap'); P(s,'font-size','12.5px'); });
+      [].slice.call(m.querySelectorAll('.seti .sc')).forEach(function(s){ P(s,'flex','0 0 auto'); P(s,'margin-inline-start','auto'); });
+      var sv=m.querySelector('.sxhsave'); if(sv){ P(sv,'height','40px'); P(sv,'padding','0 22px'); P(sv,'font-size','14.5px'); P(sv,'border-radius','12px'); }
+      window.__abmSetFix={w:window.innerWidth};
+    }catch(e){}
+  }
+  window.__abmSetFixRun=fix;
+  [200,600,1200,2200,3500,6000].forEach(function(t){setTimeout(fix,t)});
+  setInterval(fix,700);
+  try{ new MutationObserver(function(){fix()}).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
