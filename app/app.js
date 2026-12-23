@@ -2683,8 +2683,8 @@ xlsx/xlsx.mjs:
     if(document.getElementById('abmVmMob')) return;
     var st=document.createElement('style'); st.id='abmVmMob';
     st.textContent='@media (max-width:760px){'
-      +'html body #vm .sheet{padding:0 12px 14px!important;border-radius:20px!important;max-height:92vh!important;overflow:auto!important}'
-      +'html body #vm h2#vmt{font-size:18px!important;padding:15px 16px!important;margin:0 -12px 12px!important;color:#fff!important;background:linear-gradient(180deg,#c81e1e,#991b1b)!important;border-radius:20px 20px 0 0!important;text-align:center!important}'
+      +'html body #vm .sheet{padding:0 12px 14px!important;border-radius:20px!important}'
+      +'html body #vm h2#vmt{font-size:18px!important;height:auto!important;min-height:58px!important;line-height:1.45!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0 16px!important;box-sizing:border-box!important;margin:0 -12px 12px!important;color:#fff!important;background:linear-gradient(180deg,#c81e1e,#991b1b)!important;border-radius:20px 20px 0 0!important;text-align:center!important;overflow:visible!important}'
       +'html body #vm .tabs{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:0 0 12px!important;background:transparent!important;padding:0!important}'
       +'html body #vm .tabs button{height:54px!important;font-size:17px!important;font-weight:900!important;border-radius:14px!important;border:2px solid #e2e8f0!important;background:#f8fafc!important;color:#475569!important;box-shadow:none!important}'
       +'html body #vm .tabs button.on{color:#fff!important;border-color:transparent!important;box-shadow:0 4px 0 rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.3)!important}'
