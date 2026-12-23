@@ -2662,3 +2662,18 @@ xlsx/xlsx.mjs:
   setInterval(function(){ disarm(); kill(); },700);
   try{ new MutationObserver(function(){ kill(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
 })();
+/* ===== guarantee the operations tab label = «سجل العمليات» ===== */
+(function(){
+  var TXT='\u{1F4CB} \u0633\u062C\u0644 \u0627\u0644\u0639\u0645\u0644\u064A\u0627\u062A';
+  function fix(){
+    try{
+      var b=document.getElementById('v3'); if(!b) return;
+      var cur=(b.textContent||'').replace(/\s+/g,' ').trim();
+      if(cur!==TXT){ b.textContent=TXT; }
+    }catch(e){}
+  }
+  window.__abmTab3=fix;
+  [200,700,1500,3000,6000].forEach(function(t){setTimeout(fix,t)});
+  setInterval(fix,900);
+  try{ new MutationObserver(fix).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
