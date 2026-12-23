@@ -2495,3 +2495,95 @@ xlsx/xlsx.mjs:
     window.__abmUpdHook=1;
   }catch(e){}
 })();
+/* ===== opening balance (رصيد أول المدة) — mobile layout: full-width cards, no horizontal cut ===== */
+(function(){
+  try{
+    var st=document.createElement('style'); st.id='abmOpenMob';
+    st.textContent='@media (max-width:760px){'
+      +'#opnm .itmc.cashc{width:96vw!important;max-width:96vw!important;padding:0 8px 8px!important;border-radius:16px!important}'
+      +'#opnm .itmh{flex-wrap:wrap!important;gap:6px 8px!important;padding:10px 10px!important;margin:0 -8px 0!important}'
+      +'#opnm .itmh b{font-size:15.5px!important;line-height:1.3!important;white-space:normal!important}'
+      +'#opnm .itmh #abmperf{font-size:10.5px!important;padding:3px 7px!important;margin-inline-start:auto!important;order:3}'
+      +'#opnm .itmh .itmx{order:2!important;flex:0 0 auto!important}'
+      +'#opnm .repd{margin:6px 0 8px!important;font-size:12px!important;line-height:1.65!important;padding:8px 10px!important}'
+      +'#opnm .opadd5{grid-template-columns:1fr 1fr!important;gap:8px!important;margin:0 0 10px!important}'
+      +'#opnm .opadd5 .opcname{grid-column:1 / -1!important}'
+      +'#opnm .opadd5 .opgo{grid-column:1 / -1!important;height:46px!important;font-size:15.5px!important}'
+      +'#opnm .opadd5 .opc span{font-size:11.5px!important;white-space:normal!important;text-align:right!important;line-height:1.3!important}'
+      +'#opnm .opadd5 input{height:44px!important;font-size:16px!important;padding:0 8px!important}'
+      +'#opnm .csr{margin:0 0 8px!important}'
+      +'#opnm .csr input{height:42px!important;font-size:13px!important}'
+      +'#opnm .invtbl{padding:0!important}'
+      +'#opnm .invr.invrh{grid-template-columns:1fr 92px 72px!important;gap:8px!important;padding:9px 12px!important;font-size:12px!important;margin-bottom:6px!important}'
+      +'#opnm .invr.invrh span:nth-child(1),#opnm .invr.invrh span:nth-child(2){display:none!important}'
+      +'#opnm .invr.invrh span:nth-child(3){text-align:right!important}'
+      +'#opnm .invr.invrh span:nth-child(4){text-align:center!important}'
+      +'#opnm .invr.invrh span:nth-child(5){text-align:center!important}'
+      +'#opnm .orow{grid-template-columns:1fr 92px 72px!important;grid-template-areas:"nm qty ed" "bc bc bc"!important;gap:4px 8px!important;padding:9px 12px!important;min-height:0!important;align-items:center!important}'
+      +'#opnm .orow .invn{display:none!important}'
+      +'#opnm .orow .onm{grid-area:nm!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:15px!important;line-height:1.35!important;text-align:right!important}'
+      +'#opnm .orow .oqty{grid-area:qty!important;width:92px!important;max-width:92px!important;height:40px!important;font-size:15px!important;text-align:center!important;box-sizing:border-box!important}'
+      +'#opnm .orow .oedit{grid-area:ed!important;width:72px!important;height:34px!important;padding:0!important;font-size:12.5px!important;justify-self:end!important}'
+      +'#opnm .orow .invbc{grid-area:bc!important;direction:ltr!important;text-align:right!important;font-size:11.5px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;letter-spacing:.2px!important}'
+      +'#opnm .ogroup{margin:2px 0!important;font-size:13px!important}'
+      +'#opnm .itmf{margin:6px 0 0!important}'
+      +'}';
+    (document.head||document.documentElement).appendChild(st);
+  }catch(e){}
+  function label(){
+    try{
+      var h=document.querySelector('#opnm .invr.invrh');
+      if(!h) return;
+      var sp=h.querySelectorAll('span');
+      if(sp.length>4 && !sp[4].textContent.replace(/\s/g,'')) sp[4].textContent='تعديل';
+    }catch(e){}
+  }
+  [300,900,1800,3000].forEach(function(t){setTimeout(label,t)});
+  try{ new MutationObserver(label).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
+/* ===== opening balance — inline enforcement (wins over any injected stylesheet) ===== */
+(function(){
+  function P(el,k,v){try{el.style.setProperty(k,v,'important')}catch(e){}}
+  function fix(){
+    try{
+      if(window.innerWidth>760) return;
+      var m=document.getElementById('opnm'); if(!m) return;
+      var card=m.querySelector('.itmc'); if(card){ P(card,'width','96vw'); P(card,'max-width','96vw'); P(card,'padding','0 8px 8px'); }
+      var h=m.querySelector('.itmh'); if(h){ P(h,'flex-wrap','wrap'); P(h,'gap','6px 8px'); P(h,'padding','10px'); P(h,'margin','0 -8px 0'); }
+      var hb=h?h.querySelector('b'):null; if(hb){ P(hb,'font-size','15.5px'); P(hb,'white-space','normal'); P(hb,'line-height','1.3'); }
+      var perf=h?h.querySelector('#abmperf'):null; if(perf){ P(perf,'font-size','10.5px'); P(perf,'padding','3px 7px'); P(perf,'order','3'); }
+      var hx=h?h.querySelector('.itmx'):null; if(hx){ P(hx,'order','2'); P(hx,'flex','0 0 auto'); }
+      var add=m.querySelector('.opadd5');
+      if(add){ P(add,'display','grid'); P(add,'grid-template-columns','1fr 1fr'); P(add,'gap','8px'); P(add,'margin','0 0 10px');
+        var nm=add.querySelector('.opcname'); if(nm){ P(nm,'grid-column','1 / -1'); }
+        var go=add.querySelector('.opgo'); if(go){ P(go,'grid-column','1 / -1'); P(go,'height','46px'); P(go,'font-size','15.5px'); }
+        [].slice.call(add.querySelectorAll('.opc span')).forEach(function(sp){ P(sp,'font-size','11.5px'); P(sp,'white-space','normal'); P(sp,'text-align','right'); });
+        [].slice.call(add.querySelectorAll('input')).forEach(function(inp){ P(inp,'height','44px'); P(inp,'font-size','16px'); P(inp,'width','100%'); P(inp,'box-sizing','border-box'); });
+      }
+      var head=m.querySelector('.invr.invrh');
+      if(head){ var sp=[].slice.call(head.querySelectorAll('span'));
+        P(head,'display','grid'); P(head,'grid-template-columns','1fr 92px 72px'); P(head,'gap','8px'); P(head,'padding','9px 12px'); P(head,'font-size','12px');
+        sp.forEach(function(x,ix){ if(ix<2){ P(x,'display','none'); } else { P(x,'display','block'); P(x,'white-space','normal'); } });
+        if(sp[2]) P(sp[2],'text-align','right');
+        if(sp[3]) P(sp[3],'text-align','center');
+        if(sp[4] && !(sp[4].textContent||'').replace(/\s/g,'')) sp[4].textContent='\u062A\u0639\u062F\u064A\u0644';
+        if(sp[4]) P(sp[4],'text-align','center');
+      }
+      var ol=m.querySelector('.olist'); if(ol){ P(ol,'overflow-x','hidden'); }
+      [].slice.call(m.querySelectorAll('.orow')).forEach(function(r){
+        P(r,'display','grid'); P(r,'grid-template-columns','1fr 92px 72px'); P(r,'grid-template-areas','"nm qty ed" "bc bc bc"');
+        P(r,'gap','4px 8px'); P(r,'padding','9px 12px'); P(r,'align-items','center'); P(r,'box-sizing','border-box'); P(r,'min-width','0'); P(r,'overflow','hidden');
+        var n=r.querySelector('.invn'); if(n) P(n,'display','none');
+        var nm2=r.querySelector('.onm'); if(nm2){ P(nm2,'grid-area','nm'); P(nm2,'white-space','normal'); P(nm2,'overflow','visible'); P(nm2,'text-overflow','clip'); P(nm2,'font-size','15px'); P(nm2,'line-height','1.35'); P(nm2,'text-align','right'); P(nm2,'min-width','0'); }
+        var q=r.querySelector('.oqty'); if(q){ P(q,'grid-area','qty'); P(q,'width','92px'); P(q,'max-width','92px'); P(q,'height','40px'); P(q,'font-size','15px'); P(q,'text-align','center'); P(q,'box-sizing','border-box'); }
+        var ed=r.querySelector('.oedit'); if(ed){ P(ed,'grid-area','ed'); P(ed,'width','72px'); P(ed,'height','34px'); P(ed,'padding','0'); P(ed,'font-size','12.5px'); P(ed,'justify-self','end'); }
+        var bc=r.querySelector('.invbc'); if(bc){ P(bc,'grid-area','bc'); P(bc,'direction','ltr'); P(bc,'text-align','right'); P(bc,'font-size','11.5px'); P(bc,'white-space','nowrap'); P(bc,'overflow','hidden'); P(bc,'text-overflow','ellipsis'); P(bc,'min-width','0'); }
+      });
+      var f=m.querySelector('.itmf'); if(f){ P(f,'margin','6px 0 0'); }
+    }catch(e){}
+  }
+  window.__abmOpenFix=fix;
+  [250,600,1200,2500,4000,7000].forEach(function(t){setTimeout(fix,t)});
+  setInterval(fix,700);
+  try{ new MutationObserver(fix).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
