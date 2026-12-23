@@ -2367,6 +2367,26 @@ xlsx/xlsx.mjs:
   setInterval(kill,600);
   try{ new MutationObserver(kill).observe(document.body,{childList:true,subtree:true}); }catch(e){}
 })();
+/* ===== journal goods: no item grid — amount + free description only ===== */
+(function(){
+  function kill(){
+    try{
+      var m=document.getElementById('jm'); if(!m) return;
+      var t=((document.getElementById('jmt')||{}).textContent)||'';
+      var ji=document.getElementById('ji');
+      var ph=ji?ji.getAttribute('placeholder'):'';
+      var goods=(t.indexOf('\u0645\u0628\u064A\u0639\u0627\u062A \u0628\u0636\u0627\u0639\u0629')>=0)||ph==='\u0627\u0644\u0635\u0646\u0641';
+      if(!goods) return;
+      var p=document.getElementById('jpre');
+      if(p){ p.style.setProperty('display','none','important'); if(p.innerHTML) p.innerHTML=''; p.setAttribute('data-abm-off','1'); }
+      if(ji&&ph==='\u0627\u0644\u0635\u0646\u0641'){ ji.setAttribute('placeholder','\u0648\u0635\u0641 \u062D\u0631 (\u0627\u062E\u062A\u064A\u0627\u0631\u064A)'); }
+    }catch(e){}
+  }
+  window.__abmJNoGrid=kill;
+  [200,600,1200,2500,4000,7000].forEach(function(t){setTimeout(kill,t)});
+  setInterval(kill,500);
+  try{ new MutationObserver(kill).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
 /* ===== 2.3.8: شاشة الإعدادات على الموبايل — عمود واحد، بدون قص، بدون تداخل (الكمبيوتر ما يتلمسش) ===== */
 (function(){
   try{
