@@ -2474,7 +2474,7 @@ xlsx/xlsx.mjs:
 (function(){
   try{
     if(window.__abmUpdHook) return;
-    var armed=function(){ try{ return !!(window.ABMNative && window.ABMNative.checkUpdate); }catch(e){ return false; } };
+    var armed=function(){ try{ return !!((window.ABMNative && window.ABMNative.checkUpdate)||(window.abmBridge && window.abmBridge.checkUpdates)); }catch(e){ return false; } };
     document.addEventListener('click', function(ev){
       try{
         if(!armed()) return;
@@ -2484,7 +2484,8 @@ xlsx/xlsx.mjs:
             var t=el.textContent||'';
             if(t.indexOf('\u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u062A\u062D\u062F\u064A\u062B\u0627\u062A')>=0){
               ev.preventDefault(); ev.stopPropagation();
-              window.ABMNative.checkUpdate();
+              try{ if(window.ABMNative && window.ABMNative.checkUpdate){ window.ABMNative.checkUpdate(); return; } }catch(e){}
+              try{ if(window.abmBridge && window.abmBridge.checkUpdates){ window.abmBridge.checkUpdates(); return; } }catch(e){}
             }
             return;
           }
@@ -2638,4 +2639,26 @@ xlsx/xlsx.mjs:
   [300,900,1800,3000,5000,8000].forEach(function(t){setTimeout(add,t)});
   setInterval(add,800);
   try{ new MutationObserver(add).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
+/* ===== remove the «سريع» quick-entry bar (vqbar) from the Vodafone Cash screen — all versions ===== */
+(function(){
+  function kill(){
+    try{
+      var b=document.getElementById('vqbar');
+      if(b && b.parentNode) b.parentNode.removeChild(b);
+      var host=document.getElementById('vm');
+      if(host){ host.style.removeProperty('padding-top'); }
+    }catch(e){}
+  }
+  function disarm(){
+    try{
+      if(window.g && typeof window.g.vqBar==='function'){ window.g.vqBar=function(){}; }
+      if(typeof window.vqBar==='function'){ window.vqBar=function(){}; }
+    }catch(e){}
+  }
+  window.__abmVqKill=function(){ disarm(); kill(); };
+  disarm(); kill();
+  [200,600,1200,2500,4000,7000].forEach(function(t){setTimeout(function(){disarm();kill();},t)});
+  setInterval(function(){ disarm(); kill(); },700);
+  try{ new MutationObserver(function(){ kill(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
 })();
