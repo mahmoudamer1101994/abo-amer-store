@@ -2330,9 +2330,6 @@ xlsx/xlsx.mjs:
         P(card,'position','relative'); P(card,'display','block'); P(card,'width','100%'); P(card,'max-width','100%'); P(card,'height','100%'); P(card,'max-height','100%'); P(card,'margin','0'); P(card,'padding','0'); P(card,'box-sizing','border-box'); P(card,'overflow','hidden');
         var repd=card.querySelector('.repd'); if(repd){ P(repd,'display','none'); }
         var hasRows=!!(olx&&olx.querySelector('.orow'));
-        [].slice.call(card.children).forEach(function(e){
-          if(e.classList && e.classList.contains('ccempty')){ P(e,'display', hasRows?'none':'flex'); }
-        });
         var hdr=card.querySelector('.itmh');
         if(hdr){ P(hdr,'position','absolute'); P(hdr,'left','0'); P(hdr,'right','0'); P(hdr,'top','0'); P(hdr,'width','100%'); P(hdr,'box-sizing','border-box'); P(hdr,'z-index','5'); }
         var add=card.querySelector('.opadd5');
@@ -2358,6 +2355,15 @@ xlsx/xlsx.mjs:
         var footH = itmf ? Math.round(itmf.getBoundingClientRect().height) : 72;
         if(itmf){ P(itmf,'position','absolute'); P(itmf,'left','0'); P(itmf,'right','0'); P(itmf,'bottom','0'); P(itmf,'width','100%'); P(itmf,'box-sizing','border-box'); P(itmf,'margin','0'); P(itmf,'z-index','5'); }
         P(tbl,'position','absolute'); P(tbl,'left','0'); P(tbl,'right','0'); P(tbl,'top',(scanTop+scanH+6)+'px'); P(tbl,'bottom',(footH+8)+'px'); P(tbl,'height','auto'); P(tbl,'max-height','none'); P(tbl,'width','100%'); P(tbl,'display','flex'); P(tbl,'flex-direction','column'); P(tbl,'min-height','0'); P(tbl,'overflow','hidden'); P(tbl,'box-sizing','border-box'); P(tbl,'padding','0 14px');
+        var tblTop = null;
+        [].slice.call(card.children).forEach(function(e){
+          if(!(e.classList && e.classList.contains('ccempty'))) return;
+          if(hasRows){ P(e,'display','none'); return; }
+          P(e,'display','flex'); P(e,'position','absolute'); P(e,'left','14px'); P(e,'right','14px');
+          P(e,'top',(scanTop+scanH+14)+'px'); P(e,'bottom',(footH+14)+'px');
+          P(e,'align-items','center'); P(e,'justify-content','center'); P(e,'text-align','center');
+          P(e,'margin','0'); P(e,'padding','0 20px'); P(e,'box-sizing','border-box'); P(e,'z-index','3'); P(e,'width','auto');
+        });
       }
       if(olx){ P(olx,'flex','1 1 auto'); P(olx,'min-height','0'); P(olx,'max-height','none'); P(olx,'height','auto'); P(olx,'overflow-y','auto'); P(olx,'overflow-x','hidden'); }
       var hd=m.querySelector('.invr.invrh'); if(hd){ P(hd,'display','grid'); P(hd,'grid-template-columns',COLS); P(hd,'gap','8px'); }
