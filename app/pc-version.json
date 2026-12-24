@@ -1,5 +1,5 @@
 {
- "version": "2.3.10",
+ "version": "2.3.11",
  "runtime": "2.1.0",
  "asar": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.3/app-1064.asar",
  "asar_sha256": "f52f0ac970afc5b721ecb53f2c57c14f30f40c9c61fde8c3a791f9b34b0a0930",
@@ -9,8 +9,11 @@
  "sha256": "99d004a05d00bf835b8547cf7f8c8972d8a55b8d189a301285aa3135bc7c5687",
  "size": 124564631,
  "notes": "2.1.0: فتح أسرع، لوجو المحل جوه البرنامج، تحديث البرنامج في الشريط العلوي بلوجو جديد، شيل زرار الإعدادات من فوق وشيل تحديث البرنامج من الشريط الجانبي.",
- "updated": "2026-12-24T17:27:44Z",
- "setup": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.3/ABO-AMER-STORE-Setup-2.3.10.exe",
- "setup_sha256": "a61c819d0cf8674454d9818c52a2a7d968df8220ae68b5d0bae69ab84492b9c7",
- "setup_size": 102581405
+ "updated": "2026-12-24T17:48:21Z",
+ "setup": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.3/ABO-AMER-STORE-Setup-2.3.11.exe",
+ "setup_sha256": "43c2ffb86effcddfbc0720fa3719aafe51fb2322737a36fc716395aee44ff3d1",
+ "setup_size": 102581903,
+ "portable": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.3/ABO-AMER-STORE-Portable-2.3.11.exe",
+ "portable_sha256": "68c73fd4b85167498865a45732b817fdace0d31b15802e4bad1af438cb611e48",
+ "portable_size": 102491037
 }
