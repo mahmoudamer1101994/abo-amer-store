@@ -2354,7 +2354,21 @@ xlsx/xlsx.mjs:
         var itmf=card.querySelector('.itmf');
         var footH = itmf ? Math.round(itmf.getBoundingClientRect().height) : 72;
         if(itmf){ P(itmf,'position','absolute'); P(itmf,'left','0'); P(itmf,'right','0'); P(itmf,'bottom','0'); P(itmf,'width','100%'); P(itmf,'box-sizing','border-box'); P(itmf,'margin','0'); P(itmf,'z-index','5'); }
-        P(tbl,'position','absolute'); P(tbl,'left','0'); P(tbl,'right','0'); P(tbl,'top',(scanTop+scanH+6)+'px'); P(tbl,'bottom',(footH+8)+'px'); P(tbl,'height','auto'); P(tbl,'max-height','none'); P(tbl,'width','100%'); P(tbl,'display','flex'); P(tbl,'flex-direction','column'); P(tbl,'min-height','0'); P(tbl,'overflow','hidden'); P(tbl,'box-sizing','border-box'); P(tbl,'padding','0 14px');
+        var topPx2=scanTop+scanH+6, botPx2=footH+8;
+        P(tbl,'position','absolute'); P(tbl,'left','0'); P(tbl,'right','0'); P(tbl,'top',topPx2+'px'); P(tbl,'bottom',botPx2+'px'); P(tbl,'height','auto'); P(tbl,'max-height','none'); P(tbl,'width','100%'); P(tbl,'display','block'); P(tbl,'min-height','0'); P(tbl,'overflow','visible'); P(tbl,'box-sizing','border-box'); P(tbl,'padding','0 14px');
+        /* حاوية أسكرول خاصة بينا — مستقلة عن أي ستايل خارجي */
+        var hdrRow=tbl.querySelector('.invr.invrh');
+        var hdrBottom = hdrRow ? (hdrRow.getBoundingClientRect().bottom - cr.top) : (topPx2+35);
+        var wrap=document.getElementById('abmOpenScroll');
+        if(!wrap){ wrap=document.createElement('div'); wrap.id='abmOpenScroll'; card.appendChild(wrap); }
+        if(olx && olx.parentNode!==wrap){ wrap.appendChild(olx); }
+        P(wrap,'position','absolute'); P(wrap,'left','14px'); P(wrap,'right','14px');
+        P(wrap,'top',Math.round(hdrBottom)+'px'); P(wrap,'bottom',botPx2+'px');
+        P(wrap,'width','auto'); P(wrap,'height','auto'); P(wrap,'max-height','none');
+        P(wrap,'overflow-y','auto'); P(wrap,'overflow-x','hidden'); P(wrap,'display','block');
+        P(wrap,'box-sizing','border-box'); P(wrap,'z-index','4'); P(wrap,'background','#fff'); P(wrap,'min-height','60px');
+        P(wrap,'overscroll-behavior','contain'); P(wrap,'-webkit-overflow-scrolling','touch');
+        if(olx){ P(olx,'display','block'); P(olx,'height','auto'); P(olx,'max-height','none'); P(olx,'min-height','0'); P(olx,'overflow','visible'); P(olx,'width','100%'); }
         var tblTop = null;
         [].slice.call(card.children).forEach(function(e){
           if(!(e.classList && e.classList.contains('ccempty'))) return;
