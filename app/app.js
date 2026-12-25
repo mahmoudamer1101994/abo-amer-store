@@ -3198,8 +3198,44 @@ xlsx/xlsx.mjs:
       }
     }catch(e){}
   }
-  var iv=setInterval(sync,1500);
-  try{ new MutationObserver(sync).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  function fitList(){
+    try{
+      var m=document.getElementById('opnm'); if(!m) return;
+      var l=m.querySelector('.olist'); if(!l) return;
+      var foot=m.querySelector('.itmf');
+      var lr=l.getBoundingClientRect(), fr=foot?foot.getBoundingClientRect():null;
+      var bottom=fr?fr.top:window.innerHeight;
+      var h=Math.round(bottom-lr.top-10);
+      if(h<120) h=120;
+      l.style.setProperty('height',h+'px','important');
+      l.style.setProperty('max-height',h+'px','important');
+      l.style.setProperty('min-height','0','important');
+      l.style.setProperty('overflow-y','scroll','important');
+    }catch(e){}
+  }
+  var t1=0;
+  function onResize(){ clearTimeout(t1); t1=setTimeout(function(){ sync(); fitList(); },120); }
+  window.addEventListener('resize',onResize);
+  function attach(){
+    try{
+      var m=document.getElementById('opnm'); if(!m) return false;
+      if(!m.__abmFit){
+        m.__abmFit=1;
+        var l=m.querySelector('.olist');
+        if(l){ try{ new MutationObserver(function(){ sync(); fitList(); }).observe(l,{childList:true,subtree:true}); }catch(e){} }
+        m.addEventListener('input',function(){ sync(); },true);
+      }
+      sync(); fitList();
+      setTimeout(fitList,300); setTimeout(fitList,1200);
+      return true;
+    }catch(e){ return false; }
+  }
+  var tries=0;
+  (function waitOpen(){
+    if(attach()) return;
+    if(++tries>600) return;
+    setTimeout(waitOpen,100);
+  })();
 })();
 
 /* ABM 1082: تحديث الواجهة لوحده عند فتح البرنامج + مفيش كارت فشل تاني */
@@ -3232,7 +3268,7 @@ xlsx/xlsx.mjs:
     }catch(e){}
   }
   hideMenus(); hideUpdDialogs();
-  setInterval(function(){ hideMenus(); hideUpdDialogs(); },600);
+  [500,1500,3000,6000].forEach(function(ms){ setTimeout(function(){ hideMenus(); hideUpdDialogs(); }, ms); });
   try{ new MutationObserver(hideMenus).observe(document.body,{childList:true,subtree:true}); }catch(e){}
   function localV(){
     try{
