@@ -3695,3 +3695,36 @@ xlsx/xlsx.mjs:
   try{ new MutationObserver(addRow).observe(document.body,{childList:true,subtree:true}); }catch(e){}
   setInterval(addRow,1500);
 })();
+
+/* ABM 1102: الإعدادات تبقى جوه مجموعة «البرنامج» تحت الآلة الحاسبة، والشريط مابيسكرولش */
+(function(){
+  function move(){
+    try{
+      var rail=document.getElementById('aprail'), list=document.getElementById('aprlist');
+      if(!rail||!list) return;
+      var set=rail.querySelector('.apri-set')||document.querySelector('.apri-set');
+      var items=[].slice.call(list.querySelectorAll('.apri'));
+      if(!set){
+        for(var i=0;i<items.length;i++){
+          var t=String(items[i].textContent||'');
+          if(t.indexOf('الإعدادات')>=0 && String(items[i].className||'').indexOf('apri-set')<0 && !items[i].querySelector('.apri')){ set=items[i]; break; }
+        }
+      }
+      if(!set) return;
+      var calc=null;
+      for(var j=0;j<items.length;j++){ if(String(items[j].textContent||'').indexOf('الآلة الحاسبة')>=0){ calc=items[j]; break; } }
+      if(calc && calc.nextElementSibling!==set){ calc.insertAdjacentElement('afterend', set); }
+      else if(!calc && set.parentNode!==list){ list.appendChild(set); }
+      if(set.classList && !set.classList.contains('apri')) set.classList.add('apri');
+      var S=function(k,v){ try{ set.style.setProperty(k,v,'important'); }catch(e){} };
+      S('background','transparent'); S('box-shadow','none'); S('border','0'); S('margin','0');
+      S('height','auto'); S('min-height','42px'); S('padding','9px 13px'); S('font-size','16.5px'); S('font-weight','800');
+      S('border-radius','13px'); S('position','static'); S('inset','auto'); S('width','auto');
+      try{ list.style.setProperty('overflow-y','hidden','important'); list.style.setProperty('overflow-x','hidden','important'); }catch(e){}
+      try{ rail.style.setProperty('overflow-y','hidden','important'); }catch(e){}
+    }catch(e){}
+  }
+  window.__abmSetInGroup=move;
+  [200,600,1200,2500,4000,7000].forEach(function(t){ setTimeout(move,t); });
+  setInterval(move,1500);
+})();
