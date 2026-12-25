@@ -620,6 +620,37 @@ end`};e.events.push(["putFont",function(s){(function(a){var o=a.font,c=a.out,l=a
   }
   guard(); setTimeout(guard,600); setInterval(guard,1500);
 })();
+
+/* ABM 1146: صفحة الإعدادات تملأ الشاشة بالظبط — مفيش سكرول للصفحة ولا رعاش */
+(function(){
+  function fit(){
+    try{
+      var m=document.getElementById('setm');
+      var open=m&&getComputedStyle(m).display!=='none'&&m.getBoundingClientRect().height>40;
+      if(!open){
+        document.documentElement.style.removeProperty('overflow');
+        document.body.style.removeProperty('overflow');
+        return;
+      }
+      var isShifts=!!m.querySelector('#shm');
+      var body=m.querySelector('.setbody');
+      var h=(window.innerHeight||768);
+      if(body&&!isShifts){
+        body.style.setProperty('max-height',(h-160)+'px','important');
+        body.style.setProperty('overflow-y','auto','important');
+        body.style.setProperty('overflow-x','hidden','important');
+        body.style.setProperty('overscroll-behavior','contain','important');
+      }
+      m.style.setProperty('max-height',(h-70)+'px','important');
+      m.style.setProperty('overflow','hidden','important');
+      document.documentElement.style.setProperty('overflow','hidden','important');
+      document.body.style.setProperty('overflow','hidden','important');
+      try{ document.body.style.setProperty('scrollbar-width','none','important'); }catch(e){}
+    }catch(e){}
+  }
+  try{ new MutationObserver(fit).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']}); }catch(e){}
+  setInterval(fit,700); setTimeout(fit,400); window.addEventListener('resize',fit);
+})();
 /* ABM 1120: جيب فاتورة قديمة للتعديل أو إلغاؤها — الإلغاء بيرجّع المخزون ويشيل سطر الفاتورة من درج الفلوس وسجل العمليات ويرجّع الكاش */
 
 g.openInvView=async(q)=>{try{
