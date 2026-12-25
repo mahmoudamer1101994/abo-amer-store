@@ -2886,7 +2886,8 @@ xlsx/xlsx.mjs:
       S(wrap,'display','flex'); S(wrap,'flex-direction','column'); S(wrap,'height',avail+'px'); S(wrap,'min-height',avail+'px');
       var m=cv.querySelector('.cvmainB');
       if(m){ S(m,'display','flex'); S(m,'flex-direction','column'); S(m,'flex','1 1 auto'); S(m,'min-height','0'); S(m,'height',(avail-20)+'px'); }
-      S(g,'display','grid'); S(g,'grid-template-columns','repeat(3,minmax(0,1fr))'); S(g,'grid-auto-rows','1fr');
+      var n=g.children.length, cols=(n<=6?3:(n<=8?4:(n<=10?5:6)));
+      S(g,'display','grid'); S(g,'grid-template-columns','repeat('+cols+',minmax(0,1fr))'); S(g,'grid-auto-rows','1fr');
       S(g,'gap','14px'); S(g,'align-content','stretch'); S(g,'padding','0'); S(g,'flex','1 1 auto');
       S(g,'min-height','0'); S(g,'height',(avail-20)+'px'); S(g,'background','transparent');
       [].slice.call(g.children).forEach(function(c){
