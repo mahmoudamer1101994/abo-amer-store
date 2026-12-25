@@ -2917,3 +2917,83 @@ xlsx/xlsx.mjs:
   try{ window.addEventListener('resize',fit); }catch(e){}
   fit();
 })();
+/* ABM SVG icons: بدل الإيموجي في كروت الشاشات — أيقونات مرسومة */
+(function(){
+  if(window.__abmSvgIcons) return; window.__abmSvgIcons = true;
+  var S = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
+  var ICONS = {
+    money:      '<svg '+S+'><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>',
+    transfer:   '<svg '+S+'><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>',
+    expense:    '<svg '+S+'><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 14.5l3 3 3-3"/></svg>',
+    upload:     '<svg '+S+'><path d="M12 16V4M8 8l4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>',
+    report:     '<svg '+S+'><path d="M4 20V6M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="9" width="3" height="8"/><rect x="17" y="5" width="3" height="12"/></svg>',
+    book:       '<svg '+S+'><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M17 8h2v12H8"/></svg>',
+    box:        '<svg '+S+'><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>',
+    receipt:    '<svg '+S+'><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg>',
+    doc:        '<svg '+S+'><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h5M9.5 16h5"/></svg>',
+    search:     '<svg '+S+'><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+    tag:        '<svg '+S+'><path d="M4 12.5V5a1 1 0 0 1 1-1h7.5L21 12.5 12.5 21 4 12.5z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg>',
+    list:       '<svg '+S+'><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+    warn:       '<svg '+S+'><path d="M12 3.5l9 16H3l9-16z"/><path d="M12 9v5M12 16.5v.01"/></svg>',
+    trash:      '<svg '+S+'><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>',
+    download:   '<svg '+S+'><path d="M12 4v12M8 12l4 4 4-4"/><path d="M4 20h16"/></svg>',
+    building:   '<svg '+S+'><path d="M4 21V8l7-4v17M11 21V11l9-3v13"/><path d="M7 10v.01M7 14v.01M15 12v.01M15 16v.01"/></svg>',
+    users:      '<svg '+S+'><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 5.6M17.5 14.6c2 .8 3.5 2.6 3.5 5.4"/></svg>',
+    user:       '<svg '+S+'><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>',
+    gear:       '<svg '+S+'><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M4.5 7.5l2.6 1.5M16.9 15l2.6 1.5M4.5 16.5l2.6-1.5M16.9 9l2.6-1.5"/></svg>',
+    save:       '<svg '+S+'><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h7V3M8 14h8v7H8z"/></svg>',
+    phone:      '<svg '+S+'><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3z"/></svg>',
+    printer:    '<svg '+S+'><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 16h10v5H7z"/></svg>',
+    calc:       '<svg '+S+'><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h4"/></svg>',
+    shield:     '<svg '+S+'><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z"/></svg>',
+    folder:     '<svg '+S+'><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>',
+    chat:       '<svg '+S+'><path d="M4 5h16v11H9l-5 4V5z"/></svg>',
+    cash:       '<svg '+S+'><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M2.5 10h19"/><circle cx="17" cy="14.5" r="1.2"/></svg>',
+    bank:       '<svg '+S+'><path d="M3 9l9-5 9 5M5 9v9M19 9v9M3 20h18M9 9v9M15 9v9"/></svg>',
+    chart:      '<svg '+S+'><path d="M4 19l5-6 4 3 6-8"/><path d="M4 21h16"/></svg>',
+    bell:       '<svg '+S+'><path d="M6 16V10a6 6 0 0 1 12 0v6l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>'
+  };
+  var MAP = {
+    '\uD83D\uDCB0':'money','\uD83D\uDCB5':'money','\uD83D\uDCB4':'money','\uD83D\uDCB8':'expense',
+    '\uD83D\uDD01':'transfer','\uD83D\uDD00':'transfer','\u21AA':'transfer','\u21A9':'transfer',
+    '\uD83D\uDCE4':'upload','\uD83D\uDCE5':'download','\uD83D\uDCE6':'box','\uD83E\uDDFE':'receipt',
+    '\uD83D\uDCDD':'doc','\uD83D\uDCC4':'doc','\uD83D\uDCCB':'list','\uD83D\uDCD2':'book',
+    '\uD83D\uDCD8':'book','\uD83D\uDCDA':'book','\uD83D\uDD0D':'search','\uD83C\uDFF7':'tag',
+    '\u26A0':'warn','\u26A0\uFE0F':'warn','\uD83D\uDDD1':'trash','\uD83D\uDDD1\uFE0F':'trash',
+    '\uD83C\uDFED':'building','\uD83D\uDC65':'users','\uD83D\uDC64':'user','\u2699':'gear',
+    '\u2699\uFE0F':'gear','\uD83D\uDCBE':'save','\u260E':'phone','\u260E\uFE0F':'phone',
+    '\uD83D\uDDA8':'printer','\uD83D\uDDA8\uFE0F':'printer','\uD83E\uDDEE':'calc','\uD83D\uDEE1':'shield',
+    '\uD83D\uDEE1\uFE0F':'shield','\uD83D\uDCAC':'chat','\uD83C\uDFE6':'bank','\uD83D\uDCCA':'report',
+    '\uD83D\uDCC8':'chart','\uD83D\uDD14':'bell','\uD83D\uDCB3':'money','\uD83D\uDCBC':'folder'
+  };
+  var BYLABEL = {'حركة الأصناف':'transfer','حركة الصنف':'transfer','الجرد':'list','رصيد أول المدة':'upload','نواقص المخزون':'warn','تالف':'trash','الأصناف والأسعار':'tag'};
+  function BylabelSafe(l){ try{ return BYLABEL[l]||''; }catch(e){ return ''; } }
+  function paint(root){
+    try{
+      var nodes=(root||document).querySelectorAll('.cvt i, .cvst i');
+      for(var i=0;i<nodes.length;i++){
+        var el=nodes[i];
+        if(el.getAttribute('data-abmsvg')) continue;
+        var t=(el.textContent||'').trim();
+        if(!t || t.length>4) continue;
+        var card=el.parentNode, lab='';
+        try{ var sp=card?card.querySelector('span'):null; lab=sp?(sp.textContent||'').trim():''; }catch(e){}
+        var key=BylabelSafe(lab)||MAP[t]||MAP[t.replace(/\uFE0F/g,'')];
+        if(!key) continue;
+        el.innerHTML=ICONS[key];
+        el.setAttribute('data-abmsvg','1');
+        el.style.setProperty('display','flex','important');
+        el.style.setProperty('align-items','center','important');
+        el.style.setProperty('justify-content','center','important');
+      }
+    }catch(e){}
+  }
+  try{
+    var st=document.createElement('style'); st.id='abmSvgCss';
+    st.textContent='.cvt i svg,.cvst i svg{width:clamp(52px,11vh,118px)!important;height:clamp(52px,11vh,118px)!important;display:block!important;flex:0 0 auto!important}.cvst i svg{width:26px!important;height:26px!important}';
+    document.head.appendChild(st);
+  }catch(e){}
+  setInterval(function(){ paint(document); }, 400);
+  try{ new MutationObserver(function(){ paint(document); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  paint(document);
+})();
