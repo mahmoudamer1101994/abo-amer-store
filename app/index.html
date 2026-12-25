@@ -2310,7 +2310,7 @@ html body #csp .cdok,html body #csp .cdclr{height:40px;font-size:14.5px;border-r
 .cqind{font-size:12px;font-weight:800;color:#0f766e;margin-right:auto}
 html body .apxov{z-index:100000!important}
 html body .apxov .apxc{box-shadow:0 18px 44px rgba(0,0,0,.55)!important}
-</style><script src="app.js?v=1119"></script>
+</style><script src="app.js?v=1120"></script>
 <script>/* v691: زر X لإغلاق قايمة سداد مديونيات على الموبايل */
 (function(){
   function want(){ try { return window.matchMedia('(max-width:760px)').matches; } catch(e){ return false; } }
@@ -2527,10 +2527,11 @@ html body .apxov .apxc{max-height:calc(100vh - 120px)!important}
     var bar=document.getElementById('abmbar'); if(!bar) return;
     var bk=bar.querySelector('[data-k="bak"]'); if(bk) bk.remove();
     var vc=bar.querySelector('[data-k="vcash"]'); if(vc) vc.remove();
-    var ord=['journal','debt','cash','rep','set','alerts','search','reload','prog'];
+    var ord=['journal','debt','cash','rep','set','alerts','search','prog'];
+    var __rl=bar.querySelector('[data-k="reload"]'); if(__rl) __rl.remove();
     var cur=Array.from(bar.children).map(function(e){return e.getAttribute('data-k')||'';}).filter(Boolean);
     if(cur.join(',')!==ord.join(',')){ ord.forEach(function(k){ var el=bar.querySelector('[data-k="'+k+'"]'); if(el) bar.appendChild(el); }); }
-    if(!bar.querySelector('[data-k="reload"]')){
+    if(false){
       var d=document.createElement('div'); d.className='abmb'; d.setAttribute('data-k','reload');
       d.innerHTML='<span>\uD83D\uDD04 \u062A\u062D\u062F\u064A\u062B \u0627\u0644\u0635\u0641\u062D\u0629</span>';
       bar.appendChild(d);

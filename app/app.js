@@ -293,6 +293,56 @@ end`};e.events.push(["putFont",function(s){(function(a){var o=a.font,c=a.out,l=a
   try{ new MutationObserver(wire).observe(document.body,{childList:true,subtree:true}); }catch(e){}
   setInterval(wire,900); setTimeout(wire,800);
 })();
+
+/* ABM 1130: شكل صفحة الورديات — كروت غامقة بارزة بدون سكرول للصفحة */
+(function(){
+  try{
+    if(document.getElementById('abmShCss')) return;
+    var s=document.createElement('style'); s.id='abmShCss';
+    s.textContent = [
+      '#setm .setbody{max-height:none!important;overflow:visible!important;padding-bottom:6px!important}',
+      '#setm .shwrap{display:flex;flex-direction:column;gap:8px}',
+      '#setm .shlist{display:flex;flex-direction:column;gap:9px}',
+      '#setm .shrow{background:linear-gradient(160deg,#111827,#0b1220)!important;color:#e5e7eb!important;border-radius:16px!important;padding:11px 13px!important;border:1px solid rgba(148,163,184,.20)!important;box-shadow:0 10px 22px rgba(2,6,23,.45),inset 0 1px 0 rgba(255,255,255,.06)!important}',
+      '#setm .shrow.on{background:linear-gradient(160deg,#052e2b,#0b1220)!important;border-color:rgba(16,185,129,.45)!important;box-shadow:0 12px 26px rgba(16,185,129,.22),inset 0 1px 0 rgba(255,255,255,.08)!important}',
+      '#setm .shrow .shr-t{color:#f8fafc!important;font-size:13.5px!important}',
+      '#setm .shrow .shr-a{color:#34d399!important;font-size:13.5px!important}',
+      '#setm .shrow .shr-n,#setm .shrow .shr-p{color:#94a3b8!important;font-size:11.5px!important}',
+      '#setm .shrow:active{transform:translateY(1px)}',
+      '#setm #shnew{background:linear-gradient(160deg,#0f766e,#0b5f59)!important;color:#fff!important;border-radius:14px!important;box-shadow:0 8px 18px rgba(15,118,110,.35)!important}'
+    ].join('\n');
+    (document.head||document.documentElement).appendChild(s);
+  }catch(e){}
+})();
+
+/* ABM 1131: كروت الورديات غامقة بارزة (ستايل مباشر على الصفوف) */
+(function(){
+  function paint(){
+    try{
+      document.querySelectorAll('#setm .shrow').forEach(function(r){
+        r.style.setProperty('background-image','none','important');
+        r.style.setProperty('background-color','#111827','important');
+        r.style.setProperty('color','#e5e7eb','important');
+        r.style.setProperty('border-radius','16px','important');
+        r.style.setProperty('padding','11px 13px','important');
+        r.style.setProperty('border','1px solid rgba(148,163,184,.22)','important');
+        r.style.setProperty('box-shadow','0 10px 22px rgba(2,6,23,.45), inset 0 1px 0 rgba(255,255,255,.06)','important');
+        if(r.classList.contains('on')){
+          r.style.setProperty('background-color','#052e2b','important');
+          r.style.setProperty('border-color','rgba(16,185,129,.5)','important');
+          r.style.setProperty('box-shadow','0 12px 26px rgba(16,185,129,.22), inset 0 1px 0 rgba(255,255,255,.08)','important');
+        }
+        r.querySelectorAll('.shr-t').forEach(function(x){x.style.setProperty('color','#f8fafc','important');x.style.setProperty('font-size','13.5px','important')});
+        r.querySelectorAll('.shr-a').forEach(function(x){x.style.setProperty('color','#34d399','important');x.style.setProperty('font-size','13.5px','important')});
+        r.querySelectorAll('.shr-n,.shr-p').forEach(function(x){x.style.setProperty('color','#94a3b8','important');x.style.setProperty('font-size','11.5px','important')});
+      });
+      var sh=document.querySelector('#setm .setbody');
+      if(sh){ sh.style.setProperty('max-height','none','important'); sh.style.setProperty('overflow','visible','important'); }
+    }catch(e){}
+  }
+  try{ new MutationObserver(paint).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  setInterval(paint,800); setTimeout(paint,700);
+})();
 /* ABM 1120: جيب فاتورة قديمة للتعديل أو إلغاؤها — الإلغاء بيرجّع المخزون ويشيل سطر الفاتورة من درج الفلوس وسجل العمليات ويرجّع الكاش */
 
 g.openInvView=async(q)=>{try{
@@ -3753,70 +3803,7 @@ xlsx/xlsx.mjs:
 })();
 
 
-/* ABM 1097: زرار «مسح كل الأصناف والأسعار» في الإعدادات — بنسخة احتياطية على الجهاز الأول، وبعدها مسح */
-(function(){
-  if(window.__abmWipeBtn) return; window.__abmWipeBtn=true;
-  function el(t,css,html){ var e=document.createElement(t); if(css) e.style.cssText=css; if(html!=null) e.innerHTML=html; return e; }
-  function modal(){ var b=document.getElementById('abmWipeModal'); if(b) b.remove();
-    b=el('div','position:fixed;inset:0;z-index:2147483600;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;direction:rtl;font-family:Cairo,system-ui,sans-serif');
-    b.id='abmWipeModal';
-    b.innerHTML='<div style="background:#fff;color:#0f172a;border-radius:16px;padding:20px;max-width:540px;width:94%;box-shadow:0 20px 60px rgba(0,0,0,.35)">'
-      +'<div id="abmWt" style="font-size:18px;font-weight:900;margin-bottom:8px">مسح كل الأصناف والأسعار</div>'
-      +'<div id="abmWm" style="font-size:15px;font-weight:800;line-height:1.9;color:#334155"></div>'
-      +'<div id="abmWa" style="margin-top:14px;display:flex;gap:10px;justify-content:flex-start"></div></div>';
-    document.body.appendChild(b); return b;
-  }
-  function say(t,m,buttons){
-    var b=modal(); b.querySelector('#abmWt').textContent=t; b.querySelector('#abmWm').innerHTML=m;
-    var a=b.querySelector('#abmWa'); a.innerHTML='';
-    (buttons||[]).forEach(function(x){
-      var btn=el('button',null,x.label);
-      btn.style.cssText='height:44px;min-width:130px;border:0;border-radius:10px;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit;background:'+(x.bg||'#e2e8f0')+';color:'+(x.fg||'#0f172a');
-      btn.onclick=x.on; a.appendChild(btn);
-    });
-  }
-  function close(){ var b=document.getElementById('abmWipeModal'); if(b) b.remove(); }
-  function peek(){ try{ return typeof window.__abmWipePeek==='function'?window.__abmWipePeek():0; }catch(e){ return 0; } }
-  function start(){
-    var n=peek();
-    if(!n){ say('مسح كل الأصناف والأسعار','مفيش أصناف محمّلة دلوقتي، فمفيش حاجة تتمسح. اقفل البرنامج وافتحه وجرّب تاني.',[{label:'تمام',bg:'#0f766e',fg:'#fff',on:close}]); return; }
-    say('مسح كل الأصناف والأسعار',
-      'هيتم مسح <b>'+n+'</b> صنف من «الأصناف والأسعار».<br><br>'
-      +'وهيتم كمان مسح <b>لقطة رصيد أول المدة القديمة</b> (الأسماء والكميات) عشان تبدأ من الأول.<br><br>'
-      +'<b>مش هيتم مس أي حاجة تانية:</b> العملاء، الديون، دفتر اليومية، حركات الخزنة، الحسابات، الإعدادات.<br><br>'
-      +'قبل المسح هتتعمل نسخة احتياطية كاملة على الجهاز (مجلد ABO AMER BACKUP في المستندات)، ولو النسخة ماحصلتش المسح مش هيحصل.',
-      [{label:'إلغاء',on:close},{label:'امسح بعد النسخة',bg:'#b91c1c',fg:'#fff',on:function(){ run(); }}]);
-  }
-  async function run(){
-    var bridge=window.abmBridge||{};
-    if(!bridge.backupNow){ say('مسح كل الأصناف والأسعار','النسخة الاحتياطية مش متاحة في النسخة دي، فممسحتش حاجة. حدّث البرنامج وجرّب تاني.',[{label:'تمام',on:close}]); return; }
-    say('مسح كل الأصناف والأسعار','باخد نسخة احتياطية على الجهاز…');
-    var bk=null;
-    try{ bk=await bridge.backupNow(); }catch(e){ bk={ok:false,err:String(e&&e.message||e)}; }
-    var inf=null; try{ inf=await bridge.backupInfo(); }catch(e){}
-    var fresh=!!(inf && Number(inf.last||0) && (Date.now()-Number(inf.last))<180000 && !inf.lastErr);
-    if(!bk||!bk.ok||!fresh){ say('مسح كل الأصناف والأسعار','النسخة الاحتياطية ماحصلتش، فممسحتش حاجة.<br>السبب: '+((bk&&bk.err)||(inf&&inf.lastErrAr)||(inf&&inf.lastErr)||'مفيش ملف نسخة جديد'),[{label:'تمام',on:close}]); return; }
-    var where=(inf&&(inf.file||''))||(bk&&bk.file)||'';
-    say('مسح كل الأصناف والأسعار','النسخة اتحفظت على الجهاز'+(where?':<br><b style="font-size:13px">'+where+'</b>':'')+'<br><br>بامسح الأصناف دلوقتي…');
-    var r=null; try{ r=await window.__abmWipeItems(); }catch(e){ r={ok:false,err:String(e&&e.message||e)}; }
-    if(r&&r.ok){ say('تم المسح','اتمسح <b>'+r.count+'</b> صنف من «الأصناف والأسعار»، واتمسحت لقطة رصيد أول المدة القديمة.<br>النسخة الاحتياطية على الجهاز'+(where?':<br><b style="font-size:13px">'+where+'</b>':'')+'<br><br>اقفل البرنامج وافتحه عشان القوائم تتحدّث.',[{label:'تمام',bg:'#0f766e',fg:'#fff',on:close}]); }
-    else { say('المسح ماحصلش','الخطوة اللي فشلت: '+((r&&r.step)||'غير معروفة')+'<br>السبب: '+((r&&r.err)||'غير معروف')+'<br><br>النسخة الاحتياطية موجودة على الجهاز'+((r&&r.itemsCleared)?'، لكن الأصناف اتمسحت واللقطة القديمة لسه — جرّب الزرار تاني.':'، والأصناف زي ما هي.'),[{label:'تمام',on:close}]); }
-  }
-  function addRow(){
-    try{
-      var p=document.querySelector('#setm .setp'); if(!p) return;
-      if(p.querySelector('#abmWipeRow')) return;
-      var row=el('div',null,'<span style="flex:0 0 auto">🗑️</span><span style="flex:1 1 auto;font-weight:900">مسح كل الأصناف والأسعار</span><span style="font-size:12px;color:#b91c1c;font-weight:900">نسخة احتياطية أولًا</span>');
-      row.id='abmWipeRow'; row.className='seti';
-      row.style.cssText='display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;color:#b91c1c;font-size:14px;border-top:1px solid #e2e8f0';
-      row.onclick=function(){ start(); };
-      p.appendChild(row);
-    }catch(e){}
-  }
-  try{ new MutationObserver(addRow).observe(document.body,{childList:true,subtree:true}); }catch(e){}
-  setInterval(addRow,1500);
-})();
-
+/* ABM 1097 (removed): زرار مسح الأصناف اتشال بالكامل */
 /* ABM 1102: الإعدادات تبقى جوه مجموعة «البرنامج» تحت الآلة الحاسبة، والشريط مابيسكرولش */
 (function(){
   function move(){
