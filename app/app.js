@@ -3198,19 +3198,40 @@ xlsx/xlsx.mjs:
       }
     }catch(e){}
   }
+  function ensureScroller(){
+    try{
+      var m=document.getElementById('opnm'); if(!m) return null;
+      var head=m.querySelector('.invrh');
+      var ol=m.querySelector('.olist');
+      if(!head||!ol) return null;
+      var s=m.querySelector('#abmOpenScroll');
+      if(!s){
+        s=document.createElement('div'); s.id='abmOpenScroll';
+        s.style.setProperty('overflow-y','auto','important');
+        s.style.setProperty('overflow-x','hidden','important');
+        s.style.setProperty('box-sizing','border-box','important');
+        s.style.setProperty('flex','1 1 auto','important');
+        s.style.setProperty('min-height','0','important');
+        if(head.parentElement) head.parentElement.insertBefore(s, head.nextSibling);
+        else return null;
+      }
+      try{ ol.style.setProperty('display','none','important'); }catch(e){}
+      var kids=[].slice.call(ol.children).filter(function(x){ return x.classList && (x.classList.contains('orow')||x.classList.contains('ogroup')); });
+      for(var k=0;k<kids.length;k++){ s.appendChild(kids[k]); }
+      return s;
+    }catch(e){ return null; }
+  }
   function fitList(){
     try{
       var m=document.getElementById('opnm'); if(!m) return;
-      var l=m.querySelector('.olist'); if(!l) return;
+      var s=ensureScroller(); if(!s) return;
       var foot=m.querySelector('.itmf');
-      var lr=l.getBoundingClientRect(), fr=foot?foot.getBoundingClientRect():null;
+      var sr=s.getBoundingClientRect(), fr=foot?foot.getBoundingClientRect():null;
       var bottom=fr?fr.top:window.innerHeight;
-      var h=Math.round(bottom-lr.top-10);
-      if(h<120) h=120;
-      l.style.setProperty('height',h+'px','important');
-      l.style.setProperty('max-height',h+'px','important');
-      l.style.setProperty('min-height','0','important');
-      l.style.setProperty('overflow-y','scroll','important');
+      var h=Math.round(bottom-sr.top-6);
+      if(h<140) h=140;
+      s.style.setProperty('height',h+'px','important');
+      s.style.setProperty('max-height',h+'px','important');
     }catch(e){}
   }
   var t1=0;
@@ -3222,7 +3243,7 @@ xlsx/xlsx.mjs:
       if(!m.__abmFit){
         m.__abmFit=1;
         var l=m.querySelector('.olist');
-        if(l){ try{ new MutationObserver(function(){ sync(); fitList(); }).observe(l,{childList:true,subtree:true}); }catch(e){} }
+        if(l){ try{ new MutationObserver(function(){ fitList(); }).observe(l,{childList:true,subtree:true}); }catch(e){} }
         m.addEventListener('input',function(){ sync(); },true);
       }
       sync(); fitList();
