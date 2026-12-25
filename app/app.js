@@ -3297,3 +3297,26 @@ xlsx/xlsx.mjs:
 })();
 
 
+
+/* ABM 1089: شيل زر التنبيهات والبحث الشامل من كل مكان (شريط علوي + القائمة الجانبية) */
+(function(){
+  if(window.__abmNoAlerts) return; window.__abmNoAlerts = true;
+  function gone(t){ t=String(t||''); return t.indexOf('التنبيهات')>=0 || t.indexOf('بحث شامل')>=0 || t.indexOf('البحث الشامل')>=0; }
+  function sweep(){
+    try{
+      var kill=['.apri','.abmb','.abmi','.abms','.aprail .apri'];
+      for(var k=0;k<kill.length;k++){
+        var els=document.querySelectorAll(kill[k]);
+        for(var i=els.length-1;i>=0;i--){ if(gone(els[i].textContent)) { try{ els[i].remove(); }catch(e){} } }
+      }
+      ['abmbad','abmedbad'].forEach(function(id){ var b=document.getElementById(id); if(b) b.remove(); });
+    }catch(e){}
+  }
+  try{
+    var st=document.createElement('style'); st.id='abmNoAlertsCss';
+    st.textContent='#apxsm,#apxal{display:none!important}';
+    document.head.appendChild(st);
+  }catch(e){}
+  [300,900,1800,3000,6000].forEach(function(ms){ setTimeout(sweep, ms); });
+  try{ new MutationObserver(sweep).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
