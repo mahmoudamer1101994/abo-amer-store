@@ -329,9 +329,10 @@ end`};e.events.push(["putFont",function(s){(function(a){var o=a.font,c=a.out,l=a
       refresh(host); return;
     }
     var rows=[].slice.call(host.querySelectorAll('.shrow'));
+    if(!rows.length) return;  /* شاشة تفاصيل وردية — مابنلمسهاش */
     var btns=[].slice.call(host.querySelectorAll('#shnew,#shcur'));
     var wrap=document.createElement('div'); wrap.className='abmShWrap';
-    css(wrap,{'display':'grid','grid-template-columns':'minmax(260px,320px) 1fr','gap':'14px','direction':'rtl','align-items':'start'});
+    css(wrap,{'display':'grid','grid-template-columns':'1fr minmax(260px,320px)','gap':'14px','direction':'rtl','align-items':'start'});
     var sum=document.createElement('div'); sum.className='abmShSum';
     css(sum,{'display':'flex','flex-direction':'column','gap':'10px'});
     var grid=document.createElement('div'); grid.className='abmShGrid';
@@ -410,9 +411,17 @@ end`};e.events.push(["putFont",function(s){(function(a){var o=a.font,c=a.out,l=a
     var wrap=host.querySelector('.abmShWrap'); if(!wrap) return;
     var grid=wrap.querySelector('.abmShGrid'); if(!grid) return;
     var rows=[].slice.call(grid.querySelectorAll('.shrow'));
-    rows.forEach(function(r,i){ r.style.setProperty('display', i<shown?'flex':'none','important'); });
+    rows.forEach(function(r){ r.style.setProperty('display','flex','important'); });
+    var grid2=wrap.querySelector('.abmShGrid');
+    if(grid2){
+      var h=Math.max(240,(window.innerHeight||768)-300);
+      grid2.style.setProperty('max-height',h+'px','important');
+      grid2.style.setProperty('overflow-y','auto','important');
+      grid2.style.setProperty('overscroll-behavior','contain','important');
+      grid2.style.setProperty('padding-left','4px','important');
+    }
     var more=wrap.querySelector('.abmShMore');
-    if(more){ more.style.setProperty('display', rows.length>shown?'block':'none','important'); }
+    if(more){ more.style.setProperty('display','none','important'); }
   }
   function tick(){ try{ build(); }catch(e){} }
   try{ new MutationObserver(tick).observe(document.body,{childList:true,subtree:true}); }catch(e){}
@@ -476,6 +485,63 @@ end`};e.events.push(["putFont",function(s){(function(a){var o=a.font,c=a.out,l=a
   }
   try{ new MutationObserver(fix).observe(document.body,{childList:true,subtree:true}); }catch(e){}
   setInterval(fix,900); setTimeout(fix,800);
+})();
+
+/* ABM 1142: أزرار القائمة الجانبية تبقى مليانة وواضحة */
+(function(){
+  function fix(){
+    try{
+      var l=document.getElementById('aprlist'); if(!l) return;
+      [].slice.call(l.querySelectorAll('.apri')).forEach(function(b){
+        if(b.classList.contains('on')) return;
+        b.style.setProperty('background-image','none','important');
+        b.style.setProperty('background-color','rgba(255,255,255,.09)','important');
+        b.style.setProperty('border','1px solid rgba(148,163,184,.22)','important');
+        b.style.setProperty('border-radius','12px','important');
+        b.style.setProperty('box-shadow','0 2px 6px rgba(2,6,23,.35), inset 0 1px 0 rgba(255,255,255,.05)','important');
+        b.style.setProperty('margin-bottom','6px','important');
+        b.style.setProperty('font-weight','900','important');
+        b.style.setProperty('color','#e8eef7','important');
+        b.style.setProperty('min-height','44px','important');
+      });
+      [].slice.call(l.querySelectorAll('.aprgh')).forEach(function(h){
+        h.style.setProperty('color','#93a4bd','important');
+        h.style.setProperty('font-weight','900','important');
+        h.style.setProperty('margin','10px 4px 4px','important');
+      });
+    }catch(e){}
+  }
+  try{ new MutationObserver(fix).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  setInterval(fix,800); setTimeout(fix,600);
+})();
+
+/* ABM 1143: مصالحة — أي فاتورة مبيعات النهاردة ليها سطر في السجل، مهما كانت شاشة الحفظ */
+(function(){
+  var busy=false, done={};
+  async function tick(){
+    if(busy) return; busy=true;
+    try{
+      var day=qe();
+      var r=await Qt(De(we,'settings','sales-'+day));
+      if(r&&r.exists()){
+        var L=Array.isArray(r.data().l)?r.data().l:[];
+        for(var i=Math.max(0,L.length-40);i<L.length;i++){
+          var inv=L[i]; if(!inv||!inv.id) continue;
+          var jid='sale-'+inv.id;
+          if(done[jid]) continue;
+          var jr=await Qt(De(we,'journal',jid)).catch(function(){return null});
+          if(jr&&jr.exists){ done[jid]=1; continue; }
+          var amt=(inv.paid!==void 0&&inv.paid!==null)?(Number(inv.paid)||0):(Number(inv.total)||0);
+          if(!(amt>0)){ done[jid]=1; continue; }
+          await Pt(De(we,'journal',jid),{id:jid,s:'sale',amount:amt,date:day,time:String(inv.tm||''),t:Number(inv.t)||Date.now(),jid:String(inv.id),src:'sale',com:!0,item:'فاتورة مبيعات · #'+String(inv.id).slice(-6)+' · '+((inv.lines||[]).length)+' صنف',upd:Date.now()});
+          done[jid]=1;
+          try{ ve('اتسجلت الفاتورة #'+String(inv.id).slice(-6)+' في السجل'); }catch(e){}
+        }
+      }
+    }catch(e){}
+    busy=false;
+  }
+  setTimeout(tick,4000); setInterval(tick,20000);
 })();
 /* ABM 1120: جيب فاتورة قديمة للتعديل أو إلغاؤها — الإلغاء بيرجّع المخزون ويشيل سطر الفاتورة من درج الفلوس وسجل العمليات ويرجّع الكاش */
 
