@@ -1,15 +1,15 @@
 {
- "version": "2.3.30",
+ "version": "2.3.31",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.3.30.asar",
- "asar_sha256": "86a04e98cecd80683c95c25dff10b7fd81fdcc93ca43506e49c7aad15c4ebf7a",
- "asar_size": 4577232,
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.3.31.asar",
+ "asar_sha256": "207d00e3bfa11f2a139b7bfb176b950db5b79221ffc18f6b6fe98d6064314eb3",
+ "asar_size": 4577840,
  "zip": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.3/ABO-AMER-STORE-Folder-2.3.19.zip",
  "zip_backup": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.3/ABO-AMER-STORE-Folder-2.3.19.zip",
  "sha256": "ca7a86cc9e3e84ae8225f5879f714a52f90c1445ad9bebe088969f5732b4aed3",
  "size": 111984202,
  "notes": "2.3.19 (rebuild): exe كامل 181,182,976 بايت (PE section end = حجم الملف) + واجهة 1074 + تحديث داخلي بدون صفحة ويب.",
- "updated": "2026-12-25T13:45:39Z",
+ "updated": "2026-12-25T13:48:20Z",
  "setup": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.3/ABO-AMER-STORE-Setup-2.3.19.exe",
  "setup_sha256": "a207bf02e2924b635fdd9691237de6970b096d28f6cfe432b3fe1a151479f075",
  "setup_size": 102636003,
@@ -20,17 +20,17 @@
  "folder_sha256": "ca7a86cc9e3e84ae8225f5879f714a52f90c1445ad9bebe088969f5732b4aed3",
  "folder_size": 111984202,
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1098,
+ "web_version": 1099,
  "web_files": [
   {
    "name": "index.html",
    "size": 612921,
-   "sha256": "6fab5c76550639dfb9c5887cc7ec0fe8c10e8ba798b5de92459a0b32aedcf8ae"
+   "sha256": "8ec8161e709a697048a2bb74b6782a7059d572cff2b3890c53b1d8f16d6e6fa7"
   },
   {
    "name": "app.js",
-   "size": 2987761,
-   "sha256": "42ab8800647f4c544064e01b2e13f94b894c1386b4fbbf5436e611df328db237"
+   "size": 2988369,
+   "sha256": "738356f7b66e37b15163ed50e26a3db17138e7ea7875457ef6c358024ea4553b"
   }
  ],
  "installer": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.3/ABO-AMER-STORE-Setup-2.3.19.exe",
