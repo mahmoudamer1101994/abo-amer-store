@@ -3088,7 +3088,7 @@ xlsx/xlsx.mjs:
   function wrap(){
     var B=window.abmBridge;
     if(!B || typeof B.checkUpdates!=='function' || B.__abmWrapped) return false;
-    var orig=B.checkUpdates;
+    var orig=B.checkUpdates; try{ window.__abmCheckRaw=orig; }catch(e){}
     B.checkUpdates=function(){
       var done=false;
       card('بنتحقق من التحديثات…');
@@ -3216,4 +3216,62 @@ xlsx/xlsx.mjs:
   }
   var iv=setInterval(sync,700);
   try{ new MutationObserver(sync).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
+
+/* ABM 1082: تحديث الواجهة لوحده عند فتح البرنامج + مفيش كارت فشل تاني */
+(function(){
+  if(window.__abmAutoUpd) return; window.__abmAutoUpd = true;
+  var MAN='https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/pc-version.json';
+  try{
+    var st=document.createElement('style'); st.id='abmNoUpdCard';
+    st.textContent='#abmupd{display:none!important}#abmupdpan{display:none!important}';
+    document.head.appendChild(st);
+  }catch(e){}
+  function hideMenus(){
+    try{
+      var els=document.querySelectorAll('.abmi');
+      for(var i=0;i<els.length;i++){
+        var t=(els[i].textContent||'');
+        if(t.indexOf('تحقق من التحديثات')>=0||t.indexOf('تحديثات البرنامج')>=0) els[i].style.setProperty('display','none','important');
+      }
+    }catch(e){}
+  }
+  function hideUpdDialogs(){
+    try{
+      var dl=document.getElementById('abmdlg');
+      if(dl){
+        var t=(dl.textContent||'');
+        if(t.indexOf('نسخة جديدة من البرنامج')>=0||t.indexOf('التحديث مشتغلش')>=0||t.indexOf('مش قادر أقرا ملف التحديث')>=0||t.indexOf('التحميل فشل')>=0){
+          dl.style.setProperty('display','none','important');
+        }
+      }
+    }catch(e){}
+  }
+  hideMenus(); hideUpdDialogs();
+  setInterval(function(){ hideMenus(); hideUpdDialogs(); },600);
+  try{ new MutationObserver(hideMenus).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  function localV(){
+    try{
+      var s=document.querySelector('script[src*="app.js"]')||document.querySelector('script[src*="app"]');
+      var m=s&&String(s.getAttribute('src')||'').match(/v=(\d+)/);
+      return m?Number(m[1]):0;
+    }catch(e){ return 0; }
+  }
+  function run(){
+    try{
+      if(!window.abmBridge) return;
+      var cur=localV(); if(!cur) return;
+      fetch(MAN+'?_='+Date.now(),{cache:'no-store'}).then(function(r){
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        return r.json();
+      }).then(function(m){
+        var want=Number((m&&m.web_version)||0);
+        if(!want||want<=cur) return;
+        try{ if(sessionStorage.getItem('abm_auto_upd')===String(want)) return; sessionStorage.setItem('abm_auto_upd',String(want)); }catch(e){}
+        var fn=window.__abmCheckRaw||(window.abmBridge&&window.abmBridge.checkUpdates);
+        if(typeof fn==='function') fn.call(window.abmBridge);
+      }).catch(function(){});
+    }catch(e){}
+  }
+  setTimeout(run,4000);
 })();
