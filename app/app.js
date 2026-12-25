@@ -3006,3 +3006,17 @@ xlsx/xlsx.mjs:
   }
   setTimeout(go,60); setTimeout(go,700); setTimeout(go,1500);
 })();
+/* ABM add-row Enter: الكتابة في خانة الصنف وEnter تضيف الصنف على طول */
+(function(){
+  if(window.__abmEnterAdd) return; window.__abmEnterAdd = true;
+  document.addEventListener('keydown', function(e){
+    try{
+      if(e.key !== 'Enter') return;
+      var t=e.target; if(!t || !t.closest || !t.closest('#opnm')) return;
+      if(t.tagName !== 'INPUT') return;
+      var card=document.getElementById('opnm'); if(!card) return;
+      var go=card.querySelector('.opgo');
+      if(go){ e.preventDefault(); e.stopPropagation(); go.click(); }
+    }catch(err){}
+  }, true);
+})();
