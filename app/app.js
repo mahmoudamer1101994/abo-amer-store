@@ -3341,3 +3341,183 @@ xlsx/xlsx.mjs:
   [300,900,1800,3000,6000].forEach(function(ms){ setTimeout(sweep, ms); });
   try{ new MutationObserver(sweep).observe(document.body,{childList:true,subtree:true}); }catch(e){}
 })();
+
+/* ABM 1091: شاشة رصيد أول المدة بتاعتنا — كونتينر وصفوف وهيدر من عندنا، مش من جدول البرنامج */
+(function(){
+  if(window.__abmOpen3) return; window.__abmOpen3 = true;
+  var P=null, data=[], DROP=[];
+
+  function appModal(){ return document.getElementById('opnm'); }
+  function appRows(){ var m=appModal(); return m?m.querySelectorAll('.olist .orow'):[]; }
+
+  function readData(){
+    var out=[], rs=appRows();
+    for(var i=0;i<rs.length;i++){
+      var r=rs[i];
+      var q=r.querySelector('.oqty');
+      out.push({
+        idx:i,
+        num:(r.querySelector('.invn')||{}).textContent||String(i+1),
+        bc:(r.querySelector('.invbc')||{}).textContent||'—',
+        nm:(r.querySelector('.onm')||{}).textContent||'',
+        qty:q?String(q.value||''):''
+      });
+    }
+    return out;
+  }
+
+  function style(el,obj){ for(var k in obj){ try{ el.style.setProperty(k,obj[k],'important'); }catch(e){} } }
+
+  function close(){ showApp(); }
+  window.__abmOpen3build=function(){ try{ buildPanel(); return 'ok'; }catch(e){ window.__abmOpen3err=String(e&&e.message||e); return 'ERR '+window.__abmOpen3err; } };
+  function buildPanel(){
+    data=readData();
+    if(P){ try{ P.remove(); }catch(e){} P=null; }
+    P=document.createElement('div'); P.id='abmOpen3';
+    style(P,{position:'fixed',top:'46px',left:'0',right:'0',bottom:'0',zIndex:'2147483500',background:'#f4f7fb',display:'flex',flexDirection:'column',direction:'rtl',fontFamily:'Cairo,system-ui,sans-serif'});
+
+    var head=document.createElement('div');
+    style(head,{flex:'0 0 auto',display:'flex',alignItems:'center',gap:'12px',padding:'10px 16px',background:'#0f766e',color:'#fff'});
+    head.innerHTML='<b style="font-size:19px;font-weight:900">رصيد أول المدة</b>'
+      +'<span id="abmOpen3cnt" style="font-size:14px;font-weight:900;background:rgba(255,255,255,.18);border-radius:999px;padding:5px 12px"></span>'
+      +'<button type="button" id="abmOpen3x" style="margin-inline-start:auto;width:40px;height:40px;border:0;border-radius:10px;background:rgba(255,255,255,.2);color:#fff;font-size:18px;font-weight:900;cursor:pointer">✕</button>';
+    P.appendChild(head);
+
+    var scan=document.createElement('div');
+    style(scan,{flex:'0 0 auto',padding:'10px 16px'});
+    scan.innerHTML='<input id="abmOpen3scan" placeholder="امسح باركود الصنف للانتقال إليه" autocomplete="off" style="width:100%;box-sizing:border-box;height:44px;border:2px solid #cbd5e1;border-radius:11px;padding:0 12px;font-size:16px;font-weight:800;font-family:inherit;background:#fff;color:#0f172a">';
+    P.appendChild(scan);
+
+    var tblHead=document.createElement('div');
+    style(tblHead,{flex:'0 0 auto',display:'grid',gridTemplateColumns:'56px 150px minmax(0,1fr) 110px 100px',gap:'6px',padding:'10px 16px',background:'#0f766e',color:'#fff',fontSize:'14px',fontWeight:'900',margin:'0 12px',borderRadius:'10px 10px 0 0'});
+    tblHead.innerHTML='<span style="text-align:center">م</span><span style="text-align:center">الكود</span><span>اسم الصنف</span><span style="text-align:center">الكمية</span><span style="text-align:center">تعديل</span>';
+    P.appendChild(tblHead);
+
+    var list=document.createElement('div'); list.id='abmOpen3list';
+    style(list,{flex:'1 1 auto',minHeight:'0',overflowY:'auto',overflowX:'hidden',background:'#fff',margin:'0 12px',border:'1px solid #dbe3ee',borderTop:'0'});
+    for(var i=0;i<data.length;i++){
+      var d=data[i];
+      var row=document.createElement('div');
+      style(row,{display:'grid',gridTemplateColumns:'56px 150px minmax(0,1fr) 110px 100px',gap:'6px',alignItems:'center',padding:'8px 10px',borderBottom:'1px solid #eef2f7',background:(i%2)?'#f8fbfb':'#fff',fontSize:'16px',fontWeight:'800',color:'#0f172a'});
+      row.setAttribute('data-bc',String(d.bc).trim());
+      row.setAttribute('data-i',String(d.idx));
+      row.innerHTML='<span style="text-align:center;color:#64748b">'+esc(d.num)+'</span>'
+        +'<span style="text-align:center;color:#334155;font-family:ui-monospace,Consolas,monospace;font-size:13px">'+esc(d.bc)+'</span>'
+        +'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:900">'+esc(d.nm)+'</span>'
+        +'<input class="abmQ" value="'+esc(d.qty)+'" inputmode="numeric" style="height:38px;width:100%;box-sizing:border-box;text-align:center;font-size:17px;font-weight:900;border:2px solid #94a3b8;border-radius:9px;background:#fff;color:#0f172a;font-family:inherit">'
+        +'<button type="button" class="abmE" style="height:34px;border:0;border-radius:9px;background:#0f766e;color:#fff;font-size:14px;font-weight:900;cursor:pointer;font-family:inherit">تعديل</button>';
+      list.appendChild(row);
+    }
+    if(!data.length){
+      var e=document.createElement('div');
+      style(e,{padding:'24px',textAlign:'center',color:'#64748b',fontWeight:'800'});
+      e.textContent='مفيش بضاعة لسه';
+      list.appendChild(e);
+    }
+    P.appendChild(list);
+
+    var foot=document.createElement('div');
+    style(foot,{flex:'0 0 auto',display:'flex',alignItems:'center',gap:'12px',padding:'10px 16px',background:'#eef3f9',borderTop:'1px solid #dbe3ee'});
+    foot.innerHTML='<span id="abmOpen3sum" style="font-size:15px;font-weight:900;color:#0f766e;flex:1 1 auto"></span>'
+      +'<button type="button" id="abmOpen3save" style="height:50px;min-width:220px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit">حفظ الرصيد</button>';
+    P.appendChild(foot);
+
+    document.body.appendChild(P);
+
+    P.querySelector('#abmOpen3x').onclick=close;
+    P.querySelector('#abmOpen3save').onclick=save;
+    P.querySelector('#abmOpen3scan').addEventListener('keydown',function(ev){
+      if(ev.key!=='Enter') return;
+      ev.preventDefault();
+      var want=String(this.value||'').trim(); if(!want) return;
+      var rows=P.querySelectorAll('#abmOpen3list [data-bc]');
+      for(var i=0;i<rows.length;i++){
+        if(String(rows[i].getAttribute('data-bc')).indexOf(want)>=0){
+          rows[i].scrollIntoView({block:'center'});
+          var q=rows[i].querySelector('.abmQ'); if(q){ q.focus(); try{q.select();}catch(e){} }
+          break;
+        }
+      }
+    });
+    list.addEventListener('input',sum);
+    list.addEventListener('click',function(ev){
+      var b=ev.target.closest?ev.target.closest('.abmE'):null;
+      if(!b) return;
+      var row=b.closest('[data-i]'); if(!row) return;
+      var idx=Number(row.getAttribute('data-i'));
+      var rs=appRows(); var target=rs[idx];
+      if(target){ var ed=target.querySelector('.oedit'); if(ed){ try{ ed.click(); }catch(e){} } }
+      showApp();
+    });
+    sum();
+    fit();
+    return P;
+  }
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+  function sum(){
+    try{
+      if(!P) return;
+      var qs=P.querySelectorAll('.abmQ'), n=0, t=0;
+      for(var i=0;i<qs.length;i++){ var v=Number(String(qs[i].value).replace(/[^0-9.]/g,'')); if(isFinite(v)&&String(qs[i].value).trim()!==''){ n++; t+=v; } }
+      var c=P.querySelector('#abmOpen3cnt'); if(c) c.textContent=qs.length+' صنف · '+t+' قطعة';
+      var s=P.querySelector('#abmOpen3sum'); if(s) s.textContent=n+' خانة مليانة · '+t+' قطعة';
+    }catch(e){}
+  }
+
+  function fit(){
+    try{
+      if(!P) return;
+      var l=P.querySelector('#abmOpen3list'); if(!l) return;
+      var foot=P.lastElementChild;
+      var lr=l.getBoundingClientRect(), fr=foot?foot.getBoundingClientRect():null;
+      var h=Math.round((fr?fr.top:window.innerHeight)-lr.top-8);
+      if(h<120) h=120;
+      l.style.setProperty('height',h+'px','important');
+    }catch(e){}
+  }
+
+  function hideApp(){ var m=appModal(); if(m) m.style.setProperty('display','none','important'); }
+  function showApp(){ if(P){ try{P.remove();}catch(e){} P=null; } var m=appModal(); if(m) m.style.setProperty('display','','important'); }
+
+  function save(){
+    try{
+      var qs=P.querySelectorAll('.abmQ'), rs=appRows();
+      for(var i=0;i<qs.length;i++){
+        var target=rs[i]; if(!target) continue;
+        var inp=target.querySelector('.oqty');
+        if(inp){ inp.value=qs[i].value; try{ inp.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){} }
+      }
+      var m=appModal(); var btn=m?m.querySelector('#ops'):null;
+      if(btn){ try{ btn.click(); }catch(e){} }
+      setTimeout(function(){ showApp(); },150);
+    }catch(e){}
+  }
+
+  function open(){
+    var m=appModal(); if(!m) return;
+    hideApp();
+    buildPanel();
+    var cnt=document.getElementById('abmOpen3cnt');
+    if(cnt){ var oc=document.getElementById('ocnt'); }
+  }
+
+  window.addEventListener('resize',function(){ setTimeout(fit,120); });
+
+  /* نمسك فتح الشاشة: بعد ما البرنامج يبنيها نعرض بتاعتنا ونخفي بتاعته */
+  var tries=0, lastN=-1;
+  (function watch(){
+    var m=appModal();
+    if(m && !m.__abmOwned){
+      m.__abmOwned=1;
+      setTimeout(open,60);
+    }
+    if(m && P){
+      var n=appRows().length;
+      if(n!==lastN){ lastN=n; if(n!==data.length){ setTimeout(function(){ if(P) buildPanel(); },80); } }
+    }
+    if(!m && P){ /* البرنامج قفلها */ }
+    if(++tries<3000) setTimeout(watch,120);
+  })();
+})();
