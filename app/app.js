@@ -3336,7 +3336,7 @@ xlsx/xlsx.mjs:
   function hook(){
     try{
       var l=document.querySelector('#opnm .olist');
-      if(l&&!l.__abmObs2){ l.__abmObs2=1; obs=new MutationObserver(function(){ fix(); }); obs.observe(l,{childList:true,subtree:true}); fix(); }
+      if(l&&!l.__abmObs2){ l.__abmObs2=1; obs=new MutationObserver(function(){ fix(); }); obs.observe(l,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']}); fix(); }
     }catch(e){}
   }
   try{ new MutationObserver(function(ms){ hook(); moveToasts(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
