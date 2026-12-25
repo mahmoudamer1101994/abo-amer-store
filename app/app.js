@@ -2871,34 +2871,8 @@ xlsx/xlsx.mjs:
   try{ new MutationObserver(function(){ if(!busy) fix(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
 })();
 
-/* ABM hub fill v2: شاشة المخزون تملأ الشاشة — ستايل inline بأولوية important عشان يغلب قواعد البرنامج */
-(function(){
-  if(window.__abmHubFill2) return; window.__abmHubFill2 = true;
-  function S(el,p,v){ try{ el.style.setProperty(p,v,'important'); }catch(e){} }
-  function paint(){
-    try{
-      if(window.innerWidth < 900) return;
-      var cv=document.getElementById('cv'); if(!cv) return;
-      var wrap=cv.querySelector('.cashwrap.inpage'); if(!wrap) return;
-      var g=cv.querySelector('.cvmainB>.cvg'); if(!g) return;
-      var r=wrap.getBoundingClientRect();
-      var avail=Math.max(200, Math.round(window.innerHeight - r.top - 14));
-      S(wrap,'display','flex'); S(wrap,'flex-direction','column'); S(wrap,'height',avail+'px'); S(wrap,'min-height',avail+'px');
-      var m=cv.querySelector('.cvmainB');
-      if(m){ S(m,'display','flex'); S(m,'flex-direction','column'); S(m,'flex','1 1 auto'); S(m,'min-height','0'); S(m,'height',(avail-20)+'px'); }
-      var n=g.children.length, cols=(n<=6?3:(n<=8?4:(n<=10?5:6)));
-      S(g,'display','grid'); S(g,'grid-template-columns','repeat('+cols+',minmax(0,1fr))'); S(g,'grid-auto-rows','1fr');
-      S(g,'gap','14px'); S(g,'align-content','stretch'); S(g,'padding','0'); S(g,'flex','1 1 auto');
-      S(g,'min-height','0'); S(g,'height',(avail-20)+'px'); S(g,'background','transparent');
-      [].slice.call(g.children).forEach(function(c){
-        S(c,'height','100%'); S(c,'max-height','none'); S(c,'min-height','0');
-      });
-    }catch(e){}
-  }
-  setInterval(paint,300);
-  try{ window.addEventListener('resize',paint); }catch(e){}
-  paint();
-})();
+/* ABM hub fill v2: اتشال — حودة طلب الكروت ترجع صغيرة زي الأول */
+(function(){ window.__abmHubFill2 = true; })();
 /* ABM list height: ارتفاع الستة محسوب من الشاشة نفسها (مش من عدد الصفوف) */
 (function(){
   if(window.__abmListH) return; window.__abmListH = true;
@@ -2997,4 +2971,38 @@ xlsx/xlsx.mjs:
   setInterval(function(){ paint(document); }, 400);
   try{ new MutationObserver(function(){ paint(document); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
   paint(document);
+})();
+
+/* ABM open-balance table: أعمدة ثابتة والاسم بياخد الباقي — مفيش فراغ في النص */
+(function(){
+  if(window.__abmTbl) return; window.__abmTbl = true;
+  try{
+    var st=document.createElement('style'); st.id='abmTblCss';
+    st.textContent=
+      '#olist .orow{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;box-sizing:border-box!important}'+
+      '#olist .orow>.invn{flex:0 0 46px!important;text-align:center!important}'+
+      '#olist .orow>.invbc{flex:0 0 140px!important;text-align:right!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}'+
+      '#olist .orow>.onm{flex:1 1 auto!important;min-width:120px!important;text-align:right!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}'+
+      '#olist .orow>.oqty{flex:0 0 88px!important;width:88px!important;text-align:center!important}'+
+      '#olist .orow>.oedit{flex:0 0 92px!important;white-space:nowrap!important}'+
+      '.invtbl>.invr.invrh{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;box-sizing:border-box!important}'+
+      '.invtbl>.invr.invrh>span{flex:0 0 auto!important;text-align:right!important;white-space:nowrap!important}'+
+      '.invtbl>.invr.invrh>span:nth-child(1){flex:0 0 46px!important;text-align:center!important}'+
+      '.invtbl>.invr.invrh>span:nth-child(2){flex:0 0 140px!important}'+
+      '.invtbl>.invr.invrh>span:nth-child(3){flex:1 1 auto!important;min-width:120px!important}'+
+      '.invtbl>.invr.invrh>span:nth-child(n+4){flex:0 0 88px!important;text-align:center!important}'+
+      '.invtbl>.invr.invrh>span:last-child{flex:0 0 92px!important}';
+    document.head.appendChild(st);
+  }catch(e){}
+})();
+/* ABM startup: welcome ثم دفتر اليومية على طول — مفيش شاشة في النص */
+(function(){
+  if(!window.abmBridge || window.__abmFastStart) return; window.__abmFastStart = true;
+  function go(){
+    try{
+      var l=document.getElementById('login'); if(l) l.style.setProperty('display','none','important');
+      if(typeof cvGo==='function') cvGo(2);
+    }catch(e){}
+  }
+  setTimeout(go,60); setTimeout(go,700); setTimeout(go,1500);
 })();
