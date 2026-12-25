@@ -543,6 +543,77 @@ end`};e.events.push(["putFont",function(s){(function(a){var o=a.font,c=a.out,l=a
   }
   setTimeout(tick,4000); setInterval(tick,20000);
 })();
+
+/* ABM 1144: شاشة تفاصيل الوردية — ليستة العمليات بسكرول جوه الليستة، والإجمالي والأزرار ثابتين */
+(function(){
+  function styleDetail(){
+    try{
+      var host=document.querySelector('#setm #shm > div'); if(!host) return;
+      if(host.querySelector('.abmShWrap')) return;
+      var cards=[].slice.call(host.querySelectorAll('.card'));
+      if(!cards.length) return;
+      var box=cards[0].parentElement;
+      if(box===host){
+        var wrap=document.createElement('div');
+        wrap.className='abmOpsList';
+        host.insertBefore(wrap, cards[0]);
+        cards.forEach(function(c){ wrap.appendChild(c); });
+        box=wrap;
+      }
+      if(!box) return;
+      var h=Math.max(220,(window.innerHeight||768)-330);
+      box.style.setProperty('max-height',h+'px','important');
+      box.style.setProperty('overflow-y','auto','important');
+      box.style.setProperty('overscroll-behavior','contain','important');
+      box.style.setProperty('padding-left','4px','important');
+      box.style.setProperty('display','block','important');
+      ['#shsum2','#shcl2'].forEach(function(sel){
+        var b=host.querySelector(sel);
+        if(b){ b.style.setProperty('margin-top','10px','important'); b.style.setProperty('position','relative','important'); b.style.setProperty('z-index','2','important'); }
+      });
+      var body=document.querySelector('#setm .setbody');
+      if(body){ body.style.setProperty('max-height','none','important'); body.style.setProperty('overflow','visible','important'); }
+    }catch(e){}
+  }
+  try{ new MutationObserver(styleDetail).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  setInterval(styleDetail,800); setTimeout(styleDetail,600);
+})();
+
+/* ABM 1145: حماية صفحة الإعدادات — لو الرسم فشل تظهر رسالة وإعادة محاولة بدل شاشة بيضا */
+(function(){
+  function guard(){
+    try{
+      if(typeof window.cvOpenSet!=='function'||window.__abmSetGuard) return;
+      window.__abmSetGuard=1;
+      var orig=window.cvOpenSet;
+      window.cvOpenSet=function(){
+        var err=null;
+        try{ orig.apply(this,arguments); }catch(e){ err=e; }
+        setTimeout(function(){
+          try{
+            var m=document.getElementById('setm');
+            var grid=m?m.querySelector('.sxgrid'):null;
+            var empty=!m||!grid||(grid.children.length===0);
+            if(empty&&!err){ try{ Ts(); }catch(e){ err=e; } }
+            setTimeout(function(){
+              var m2=document.getElementById('setm');
+              var g2=m2?m2.querySelector('.sxgrid'):null;
+              if((!m2||!g2||g2.children.length===0)&&!m2.querySelector('#abmSetErr')){
+                var box=document.createElement('div'); box.id='abmSetErr';
+                box.style.cssText='margin:16px;padding:16px;border-radius:14px;background:#fff7ed;border:1px solid #fdba74;color:#7c2d12;font-weight:800;font-size:14px;line-height:1.8;direction:rtl';
+                box.innerHTML='الإعدادات مش قادرة تترسم دلوقتي. جرّب تفتحها تاني من القايمة، ولو فضلت فاضية ابعتلي صورة الشاشة دي.'
+                  +'<div style="margin-top:10px"><button type="button" onclick="try{cvOpenSet()}catch(e){}" style="border:0;border-radius:10px;padding:9px 14px;background:#0f766e;color:#fff;font-weight:900;cursor:pointer;font-family:inherit">جرّب تاني</button></div>'
+                  +(err?('<div style="margin-top:8px;font-size:11px;color:#9a3412">'+String(err&&err.message||err).slice(0,120)+'</div>'):'');
+                (m2||document.body).appendChild(box);
+              }
+            },700);
+          }catch(e){}
+        },500);
+      };
+    }catch(e){}
+  }
+  guard(); setTimeout(guard,600); setInterval(guard,1500);
+})();
 /* ABM 1120: جيب فاتورة قديمة للتعديل أو إلغاؤها — الإلغاء بيرجّع المخزون ويشيل سطر الفاتورة من درج الفلوس وسجل العمليات ويرجّع الكاش */
 
 g.openInvView=async(q)=>{try{
