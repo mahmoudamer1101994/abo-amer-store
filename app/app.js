@@ -3635,8 +3635,10 @@ xlsx/xlsx.mjs:
     say('مسح كل الأصناف والأسعار','باخد نسخة احتياطية على الجهاز…');
     var bk=null;
     try{ bk=await bridge.backupNow(); }catch(e){ bk={ok:false,err:String(e&&e.message||e)}; }
-    if(!bk||!bk.ok){ say('مسح كل الأصناف والأسعار','النسخة الاحتياطية فشلت، فممسحتش حاجة.<br>السبب: '+((bk&&bk.err)||'غير معروف'),[{label:'تمام',on:close}]); return; }
-    var where=''; try{ var inf=await bridge.backupInfo(); where=(inf&&(inf.lastFile||inf.file||''))||''; }catch(e){}
+    var inf=null; try{ inf=await bridge.backupInfo(); }catch(e){}
+    var fresh=!!(inf && Number(inf.last||0) && (Date.now()-Number(inf.last))<180000 && !inf.lastErr);
+    if(!bk||!bk.ok||!fresh){ say('مسح كل الأصناف والأسعار','النسخة الاحتياطية ماحصلتش، فممسحتش حاجة.<br>السبب: '+((bk&&bk.err)||(inf&&inf.lastErrAr)||(inf&&inf.lastErr)||'مفيش ملف نسخة جديد'),[{label:'تمام',on:close}]); return; }
+    var where=(inf&&(inf.file||''))||(bk&&bk.file)||'';
     say('مسح كل الأصناف والأسعار','النسخة اتحفظت على الجهاز'+(where?':<br><b style="font-size:13px">'+where+'</b>':'')+'<br><br>بامسح الأصناف دلوقتي…');
     var r=null; try{ r=await window.__abmWipeItems(); }catch(e){ r={ok:false,err:String(e&&e.message||e)}; }
     if(r&&r.ok){ say('تم المسح','اتمسح <b>'+r.count+'</b> صنف من «الأصناف والأسعار».<br>النسخة الاحتياطية على الجهاز'+(where?':<br><b style="font-size:13px">'+where+'</b>':'')+'<br><br>اقفل البرنامج وافتحه عشان القوائم تتحدّث.',[{label:'تمام',bg:'#0f766e',fg:'#fff',on:close}]); }
