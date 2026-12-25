@@ -3773,3 +3773,25 @@ xlsx/xlsx.mjs:
   [200,600,1500,3000,6000].forEach(function(t){ setTimeout(fix,t); });
   setInterval(fix,700);
 })();
+
+/* ABM 1109: كارت «سداد مديونيات» في دفتر اليومية بيفتح قائمة المدينين الحقيقية من الديون */
+(function(){
+  function wire(){
+    try{
+      var c=document.querySelector('#jt .wc[data-k="g"]');
+      if(!c) return;
+      if(c.getAttribute('onclick')!=='openDL()') c.setAttribute('onclick','openDL()');
+      c.style.setProperty('cursor','pointer','important');
+      if(!c.querySelector('.abm-dlhint')){
+        var h=document.createElement('div'); h.className='abm-dlhint';
+        h.style.cssText='font-size:11px;font-weight:800;color:#475569;margin-top:3px;text-align:center';
+        h.textContent='اضغط لاختيار العميل اللي عليه فلوس';
+        c.appendChild(h);
+      }
+    }catch(e){}
+  }
+  window.__abmWireSadad=wire;
+  [200,600,1500,3000,6000].forEach(function(t){ setTimeout(wire,t); });
+  setInterval(wire,700);
+  try{ new MutationObserver(wire).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
