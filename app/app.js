@@ -2367,6 +2367,14 @@ xlsx/xlsx.mjs:
         P(wrap,'box-sizing','border-box'); P(wrap,'z-index','4'); P(wrap,'background','#fff'); P(wrap,'min-height','60px');
         P(wrap,'overscroll-behavior','contain'); P(wrap,'-webkit-overflow-scrolling','touch');
         if(olx){ P(olx,'display','block'); P(olx,'height','auto'); P(olx,'max-height','none'); P(olx,'min-height','0'); P(olx,'overflow','visible'); P(olx,'width','100%'); }
+        var hasRows=!!(olx&&olx.querySelector('.orow'));
+        [].slice.call(card.children).forEach(function(e){
+          if(!(e.classList && e.classList.contains('ccempty'))) return;
+          if(hasRows){ P(e,'display','none'); return; }
+          P(e,'display','flex'); P(e,'position','absolute'); P(e,'left','14px'); P(e,'right','14px');
+          P(e,'top','220px'); P(e,'bottom','80px'); P(e,'align-items','center'); P(e,'justify-content','center');
+          P(e,'text-align','center'); P(e,'margin','0'); P(e,'padding','0 20px'); P(e,'box-sizing','border-box'); P(e,'z-index','3'); P(e,'width','auto');
+        });
         var tblTop = null;
         [].slice.call(card.children).forEach(function(e){
           if(!(e.classList && e.classList.contains('ccempty'))) return;
