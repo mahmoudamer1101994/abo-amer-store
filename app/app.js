@@ -2502,7 +2502,18 @@ xlsx/xlsx.mjs:
       +'#setm .seti .sv{flex:0 0 auto!important;font-size:12.5px!important;white-space:nowrap!important}'
       +'#setm .seti .si{flex:0 0 auto!important}'
       +'#setm .seti .sc{flex:0 0 auto!important;margin-inline-start:auto!important}'
-      +'}';
+      +'@media (min-width:900px) and (max-width:1400px){'
+  +'#opnm .opadd5{grid-template-columns:minmax(140px,1fr) 76px 96px 96px 100px 120px!important;gap:7px!important;padding:10px 12px!important}'
+  +'#opnm .invr.invrh>span:nth-child(2){flex:0 0 112px!important}'
+  +'#opnm .invr.invrh>span:nth-child(4){flex:0 0 88px!important}'
+  +'#opnm .invr.invrh>span:nth-child(5){flex:0 0 84px!important}'
+  +'#opnm .orow .invbc{flex:0 0 112px!important;font-size:12px!important}'
+  +'#opnm .orow .oqty{flex:0 0 88px!important}'
+  +'#opnm .orow .oedit{flex:0 0 84px!important;font-size:13px!important}'
+  +'#opnm .invtbl{margin:0 12px!important;max-width:calc(100% - 24px)!important}'
+  +'#opnm .csr{padding:8px 12px!important}'
+  +'}';
+  +'}';
     document.head.appendChild(st);
   }catch(e){}
 })();
@@ -2873,25 +2884,8 @@ xlsx/xlsx.mjs:
 
 /* ABM hub fill v2: اتشال — حودة طلب الكروت ترجع صغيرة زي الأول */
 (function(){ window.__abmHubFill2 = true; })();
-/* ABM list height: ارتفاع الستة محسوب من الشاشة نفسها (مش من عدد الصفوف) */
-(function(){
-  if(window.__abmListH) return; window.__abmListH = true;
-  function fit(){
-    try{
-      var lst=document.getElementById('olist'); if(!lst) return;
-      var r=lst.getBoundingClientRect();
-      if(!r.height && !r.top) return;
-      var avail=Math.max(140, Math.round(window.innerHeight - r.top - 84));
-      var cur=parseFloat(lst.style.height)||0;
-      if(Math.abs(cur-avail)>1){ lst.style.setProperty('height',avail+'px','important'); lst.style.setProperty('max-height',avail+'px','important'); }
-      lst.style.setProperty('min-height','0','important');
-      lst.style.setProperty('overflow-y','auto','important');
-    }catch(e){}
-  }
-  setInterval(fit,250);
-  try{ window.addEventListener('resize',fit); }catch(e){}
-  fit();
-})();
+/* ABM list height: اتشال — الارتفاع بقى من الـCSS بشكل هيكلي */
+(function(){ window.__abmListH = true; })();
 /* ABM SVG icons: بدل الإيموجي في كروت الشاشات — أيقونات مرسومة */
 (function(){
   if(window.__abmSvgIcons) return; window.__abmSvgIcons = true;
@@ -3020,3 +3014,271 @@ xlsx/xlsx.mjs:
     }catch(err){}
   }, true);
 })();
+/* ABM hub v5: كروت متوسطة بأسلوب inline — أيقونة في النص العلوي والنص في شريط سفلي، مفيش تراكب */
+(function(){
+  if(window.__abmHub5) return; window.__abmHub5 = true;
+  function S(el,p,v){ try{ el.style.setProperty(p,v,'important'); }catch(e){} }
+  function paint(){
+    try{
+      if(window.innerWidth < 900) return;
+      var cv=document.getElementById('cv'); if(!cv) return;
+      var wrap=cv.querySelector('.cashwrap.inpage'); if(!wrap) return;
+      var g=cv.querySelector('.cvmainB>.cvg')||cv.querySelector('.cashwrap.inpage>.cvg'); if(!g) return;
+      var n=g.children.length; if(!n) return;
+      var cols=(n<=6?3:(n<=8?4:(n<=10?5:6)));
+      var rowH=Math.max(150, Math.min(210, Math.round(window.innerHeight*0.21)));
+      var wr=wrap.getBoundingClientRect();
+      var availH=Math.max(200, Math.round(window.innerHeight - wr.top - 8));
+      S(wrap,'display','flex'); S(wrap,'flex-direction','column'); S(wrap,'justify-content','center');
+      S(wrap,'height',availH+'px'); S(wrap,'min-height',availH+'px'); S(wrap,'padding-top','0'); S(wrap,'padding-bottom','0');
+      S(g,'display','grid'); S(g,'grid-template-columns','repeat('+cols+',minmax(0,1fr))');
+      S(g,'grid-auto-rows',rowH+'px'); S(g,'gap','16px'); S(g,'align-content','center'); S(g,'padding','0');
+      for(var i=0;i<n;i++){
+        var c=g.children[i];
+        S(c,'height',rowH+'px'); S(c,'max-height',rowH+'px'); S(c,'min-height','0');
+        S(c,'display','flex'); S(c,'flex-direction','column'); S(c,'align-items','stretch'); S(c,'justify-content','space-between');
+        S(c,'padding','0'); S(c,'overflow','hidden'); S(c,'border-radius','16px');
+        var ic=c.querySelector('i');
+        if(ic){ S(ic,'flex','1 1 auto'); S(ic,'display','flex'); S(ic,'align-items','center'); S(ic,'justify-content','center'); S(ic,'min-height','0'); S(ic,'width','100%'); S(ic,'padding','10px 0 0'); }
+        var sv=ic?ic.querySelector('svg'):null;
+        if(sv){ var px=Math.round(Math.max(38, Math.min(60, rowH*0.34))); S(sv,'width',px+'px'); S(sv,'height',px+'px'); }
+        var sp=c.querySelector('span');
+        if(sp){ S(sp,'flex','0 0 auto'); S(sp,'display','block'); S(sp,'width','100%'); S(sp,'padding','8px 6px 12px'); S(sp,'font-size','clamp(15px,2vh,20px)'); S(sp,'font-weight','900'); S(sp,'line-height','1.2'); S(sp,'text-align','center'); S(sp,'white-space','nowrap'); S(sp,'overflow','hidden'); S(sp,'text-overflow','ellipsis'); }
+      }
+    }catch(e){}
+  }
+  setInterval(paint,350);
+  try{ window.addEventListener('resize',paint); }catch(e){}
+  paint();
+})();
+
+/* ABM open-list scroll: هيكلي — العمود بارتفاع الشاشة واللستة هي اللي بتتسكرول */
+(function(){
+  if(window.__abmScl) return; window.__abmScl = true;
+  try{
+    var st=document.createElement('style'); st.id='abmSclCss';
+    st.textContent=
+      '#opnm{display:flex!important;flex-direction:column!important;height:100vh!important;max-height:100vh!important;min-height:0!important;overflow:hidden!important}'+
+      '#opnm .itmc{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:hidden!important}'+
+      '#opnm .itmc>.invtbl{position:static!important;flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;top:auto!important;bottom:auto!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}'+
+      '#opnm .invtbl>.invr.invrh{flex:0 0 35px!important;height:35px!important}'+
+      '#opnm #olist,#opnm .olist{flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;display:block!important;overflow-y:scroll!important;overflow-x:hidden!important;overscroll-behavior:contain!important;scrollbar-width:auto!important;scrollbar-color:#0f766e #d7e3e0!important}'+
+      '#opnm #olist::-webkit-scrollbar{width:14px!important}'+
+      '#opnm #olist::-webkit-scrollbar-track{background:#d7e3e0!important}'+
+      '#opnm #olist::-webkit-scrollbar-thumb{background:#0f766e!important;border-radius:7px!important;border:2px solid #d7e3e0!important}';
+    document.head.appendChild(st);
+  }catch(e){}
+})();
+
+/* ABM: زر «تحقق من التحديثات» يرد دايمًا — كارت واضح لكل ضغطة، ومفيش حالة ميتة */
+(function(){
+  if(window.__abmChkGuard) return; window.__abmChkGuard = true;
+  function busy(){ try{ return !!(document.getElementById('abmdlg')||document.getElementById('abmupd')||document.getElementById('abmupdpan')); }catch(e){ return false; } }
+  function card(msg, kind){
+    try{
+      var old=document.getElementById('abmchkcard'); if(old) old.remove();
+      var d=document.createElement('div'); d.id='abmchkcard';
+      var s=d.style;
+      s.setProperty('position','fixed','important');
+      s.setProperty('bottom','18px','important'); s.setProperty('right','18px','important');
+      s.setProperty('left','18px','important'); s.setProperty('max-width','520px','important');
+      s.setProperty('margin','0 auto','important'); s.setProperty('z-index','2147483000','important');
+      s.setProperty('direction','rtl','important');
+      s.setProperty('background', kind==='err' ? '#7f1d1d' : '#0f2a4a','important');
+      s.setProperty('color','#fff','important'); s.setProperty('padding','12px 16px','important');
+      s.setProperty('border-radius','14px','important');
+      s.setProperty('font-family','Cairo,system-ui,sans-serif','important');
+      s.setProperty('font-size','14px','important'); s.setProperty('font-weight','800','important');
+      s.setProperty('line-height','1.6','important'); s.setProperty('text-align','center','important');
+      s.setProperty('box-shadow','0 10px 28px rgba(2,8,23,.45)','important');
+      d.textContent=msg; document.body.appendChild(d);
+      setTimeout(function(){ try{ d.remove(); }catch(e){} }, kind==='err'?14000:9000);
+    }catch(e){}
+  }
+  window.abmChkCard = card;
+  function wrap(){
+    var B=window.abmBridge;
+    if(!B || typeof B.checkUpdates!=='function' || B.__abmWrapped) return false;
+    var orig=B.checkUpdates; try{ window.__abmCheckRaw=orig; }catch(e){}
+    B.checkUpdates=function(){
+      var done=false;
+      card('بنتحقق من التحديثات…');
+      var t1=setTimeout(function(){ if(!done && !busy()) card('التحقق لسه شغال… لو مفيش حاجة ظهرت بعد شوية، اقفل البرنامج وافتحه وجرب تاني.'); }, 15000);
+      var t2=setTimeout(function(){ if(!done && !busy()) card('مفيش رد من البرنامج على التحقق. اقفل البرنامج وافتحه، وبعدها اضغط «تحقق من التحديثات» تاني.','err'); }, 30000);
+      function fin(){ done=true; clearTimeout(t1); clearTimeout(t2); }
+      try{
+        var p=orig.call(B);
+        if(p && typeof p.then==='function'){
+          p.then(function(r){
+            fin();
+            if(r && r.ok===false) card('التحقق مشتغلش: '+String((r&&r.err)||'')+' — جرب تاني','err');
+          }, function(e){ fin(); card('التحقق مشتغلش: '+String((e&&e.message)||e)+' — جرب تاني','err'); });
+        } else { fin(); }
+      }catch(e){ fin(); card('التحقق مشتغلش: '+String((e&&e.message)||e)+' — جرب تاني','err'); }
+    };
+    B.__abmWrapped=1;
+    return true;
+  }
+  if(!wrap()){ var n=0, iv=setInterval(function(){ if(wrap()||++n>40) clearInterval(iv); }, 500); }
+})();
+
+/* ABM open-balance v2: تبويب رصيد أول المدة كامل الشاشة — هيدر بعدد الأصناف، تولبار، هيدر ثابت، صفوف واضحة */
+(function(){
+  if(window.__abmOpen2) return; window.__abmOpen2 = true;
+  var CSS = ''
+  +'@media (min-width:900px){'
+  +'#opnm{position:fixed!important;inset:0!important;padding:0!important;overflow:hidden!important;display:flex!important;align-items:stretch!important;justify-content:center!important;z-index:2147483200!important}'
+  +'#opnm .itmc.cashc.opwide{width:100%!important;max-width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;margin:0!important;border-radius:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;direction:rtl!important}'
+  +'#opnm .itmh{flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:12px!important;padding:10px 18px!important}'
+  +'#opnm .itmx{flex:0 0 44px!important;width:44px!important;height:44px!important}'
+  +'#opnm .abmophdr{margin-inline-start:auto!important;white-space:nowrap!important;padding:6px 14px!important}'
+  +'#opnm .repd{display:none!important}'
+  +'#opnm .opadd5{display:grid!important;grid-template-columns:minmax(200px,1fr) 96px 124px 124px 128px 150px!important;gap:10px!important;align-items:end!important;padding:10px 18px!important}'
+  +'#opnm .opadd5 .opc{display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important}'
+  +'#opnm .opadd5 input{height:46px!important;width:100%!important;box-sizing:border-box!important}'
+  +'#opnm .opgo{height:46px!important}'
+  +'#opnm .csr{padding:8px 18px!important;display:flex!important;gap:10px!important;align-items:center!important}'
+  +'#opnm .csr input{height:44px!important;width:100%!important;box-sizing:border-box!important}'
+  +'#opnm .invtbl{flex:1 1 auto!important;min-height:0!important;min-width:0!important;width:auto!important;max-width:calc(100% - 36px)!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;margin:0 18px!important;overflow:hidden!important}'
+  +'#opnm .invr.invrh{flex:0 0 auto!important;display:flex!important;align-items:center!important;min-height:40px!important;position:sticky!important;top:0!important;z-index:3!important}'
+  +'#opnm .invr.invrh>span{display:block!important;text-align:center!important}'
+  +'#opnm .invr.invrh>span:nth-child(1){flex:0 0 56px!important}'
+  +'#opnm .invr.invrh>span:nth-child(2){flex:0 0 150px!important}'
+  +'#opnm .invr.invrh>span:nth-child(3){flex:1 1 auto!important;text-align:start!important;padding-inline-start:6px!important}'
+  +'#opnm .invr.invrh>span:nth-child(4){flex:0 0 110px!important}'
+  +'#opnm .invr.invrh>span:nth-child(5){flex:0 0 100px!important}'
+  +'#opnm .olist,#opnm #olist{flex:1 1 auto!important;min-height:0!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important;overflow-y:scroll!important;overflow-x:hidden!important;overscroll-behavior:contain!important}'
+  +'#opnm .orow{display:flex!important;align-items:center!important;min-width:0!important;width:100%!important;box-sizing:border-box!important}'
+  +'#opnm .orow .invn{flex:0 0 56px!important;text-align:center!important}'
+  +'#opnm .orow .invbc{flex:0 0 150px!important;text-align:center!important}'
+  +'#opnm .orow .onm{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;padding-inline:8px!important}'
+  +'#opnm .orow .oqty{flex:0 0 110px!important;box-sizing:border-box!important;text-align:center!important}'
+  +'#opnm .orow .oedit{flex:0 0 100px!important;margin-inline-start:8px!important}'
+  +'#opnm .ogroup{position:sticky!important;top:0!important;z-index:2!important}'
+  +'#opnm .itmf.csf{flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:14px!important;padding:10px 18px!important}'
+  +'#opnm .itmf .cct{flex:1 1 auto!important;min-width:0!important}'
+  +'#opnm .itms,#opnm #ops{flex:0 0 auto!important;max-width:340px!important;height:50px!important;min-width:220px!important}'
+  +'@media (max-width:1400px){'
+  +'#opnm .opadd5{grid-template-columns:minmax(140px,1fr) 76px 96px 96px 100px 120px!important;gap:7px!important;padding:8px 12px!important}'
+  +'#opnm .invr.invrh>span:nth-child(2){flex:0 0 112px!important}'
+  +'#opnm .orow .invbc{flex:0 0 112px!important}'
+  +'#opnm .orow .oqty{flex:0 0 88px!important}'
+  +'#opnm .orow .oedit{flex:0 0 84px!important}'
+  +'#opnm .invtbl{margin:0 12px!important;max-width:calc(100% - 24px)!important}'
+  +'}'
+  +'}';
+  function inject(){
+    try{
+      if(document.getElementById('abmOpenSkin')) return;
+      var st=document.createElement('style'); st.id='abmOpenSkin'; st.textContent=CSS;
+      document.head.appendChild(st);
+    }catch(e){}
+  }
+  inject();
+  function sync(){
+    try{
+      var m=document.getElementById('opnm'); if(!m) return;
+      if(window.innerWidth<900){ m.style.removeProperty('top'); m.style.removeProperty('left'); m.style.removeProperty('right'); m.style.removeProperty('bottom'); m.style.removeProperty('height'); return; }
+      var bar=document.getElementById('abmbar');
+      var top=bar?Math.round(bar.getBoundingClientRect().bottom):0;
+      m.style.setProperty('top',(top>0?top:0)+'px','important');
+      m.style.setProperty('left','0','important');
+      m.style.setProperty('right','0','important');
+      m.style.setProperty('bottom','0','important');
+      m.style.setProperty('height','auto','important');
+      var card=(window.innerWidth>=900)?m.querySelector('.itmc'):null;
+      if(card){
+        card.style.setProperty('position','absolute','important');
+        card.style.setProperty('top','0','important');
+        card.style.setProperty('left','0','important');
+        card.style.setProperty('right','0','important');
+        card.style.setProperty('bottom','0','important');
+        card.style.setProperty('width','100%','important');
+        card.style.setProperty('height','100%','important');
+        card.style.setProperty('max-height','none','important');
+        card.style.setProperty('margin','0','important');
+        card.style.setProperty('border-radius','0','important');
+        card.style.setProperty('display','flex','important');
+        card.style.setProperty('flex-direction','column','important');
+        card.style.setProperty('overflow','hidden','important');
+      }
+      var h=m.querySelector('.itmh'); var src=document.getElementById('ocnt');
+      if(h && !h.querySelector('.abmophdr')){
+        var chip=document.createElement('span'); chip.className='abmophdr'; chip.textContent='— صنف';
+        h.insertBefore(chip, h.querySelector('.itmx')||null);
+      }
+      var chip2=h?h.querySelector('.abmophdr'):null;
+      if(chip2){
+        var txt=(src&&(src.textContent||'').trim())||'';
+        if(!txt){
+          var rows=m.querySelectorAll('.olist .orow'), q=0;
+          for(var i=0;i<rows.length;i++){var inp=rows[i].querySelector('.oqty');var v=Number(String(inp&&inp.value||'').replace(/[^0-9.]/g,''));if(isFinite(v))q+=v;}
+          txt=rows.length?(rows.length+' صنف · '+q+' قطعة'):'0 صنف';
+        }
+        chip2.textContent=txt;
+      }
+    }catch(e){}
+  }
+  var iv=setInterval(sync,1500);
+  try{ new MutationObserver(sync).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
+
+/* ABM 1082: تحديث الواجهة لوحده عند فتح البرنامج + مفيش كارت فشل تاني */
+(function(){
+  if(window.__abmAutoUpd) return; window.__abmAutoUpd = true;
+  var MAN='https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/pc-version.json';
+  try{
+    var st=document.createElement('style'); st.id='abmNoUpdCard';
+    st.textContent='#abmupd{display:none!important}#abmupdpan{display:none!important}';
+    document.head.appendChild(st);
+  }catch(e){}
+  function hideMenus(){
+    try{
+      var els=document.querySelectorAll('.abmi');
+      for(var i=0;i<els.length;i++){
+        var t=(els[i].textContent||'');
+        if(t.indexOf('تحقق من التحديثات')>=0||t.indexOf('تحديثات البرنامج')>=0) els[i].style.setProperty('display','none','important');
+      }
+    }catch(e){}
+  }
+  function hideUpdDialogs(){
+    try{
+      var dl=document.getElementById('abmdlg');
+      if(dl){
+        var t=(dl.textContent||'');
+        if(t.indexOf('نسخة جديدة من البرنامج')>=0||t.indexOf('التحديث مشتغلش')>=0||t.indexOf('مش قادر أقرا ملف التحديث')>=0||t.indexOf('التحميل فشل')>=0){
+          dl.style.setProperty('display','none','important');
+        }
+      }
+    }catch(e){}
+  }
+  hideMenus(); hideUpdDialogs();
+  setInterval(function(){ hideMenus(); hideUpdDialogs(); },600);
+  try{ new MutationObserver(hideMenus).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  function localV(){
+    try{
+      var s=document.querySelector('script[src*="app.js"]')||document.querySelector('script[src*="app"]');
+      var m=s&&String(s.getAttribute('src')||'').match(/v=(\d+)/);
+      return m?Number(m[1]):0;
+    }catch(e){ return 0; }
+  }
+  function run(){
+    try{
+      if(!window.abmBridge) return;
+      var cur=localV(); if(!cur) return;
+      fetch(MAN+'?_='+Date.now(),{cache:'no-store'}).then(function(r){
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        return r.json();
+      }).then(function(m){
+        var want=Number((m&&m.web_version)||0);
+        if(!want||want<=cur) return;
+        try{ if(sessionStorage.getItem('abm_auto_upd')===String(want)) return; sessionStorage.setItem('abm_auto_upd',String(want)); }catch(e){}
+        var fn=window.__abmCheckRaw||(window.abmBridge&&window.abmBridge.checkUpdates);
+        if(typeof fn==='function') fn.call(window.abmBridge);
+      }).catch(function(){});
+    }catch(e){}
+  }
+  setTimeout(run,4000);
+})();
+
+
