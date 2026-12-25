@@ -2898,3 +2898,22 @@ xlsx/xlsx.mjs:
   try{ window.addEventListener('resize',paint); }catch(e){}
   paint();
 })();
+/* ABM list height: ارتفاع الستة محسوب من الشاشة نفسها (مش من عدد الصفوف) */
+(function(){
+  if(window.__abmListH) return; window.__abmListH = true;
+  function fit(){
+    try{
+      var lst=document.getElementById('olist'); if(!lst) return;
+      var r=lst.getBoundingClientRect();
+      if(!r.height && !r.top) return;
+      var avail=Math.max(140, Math.round(window.innerHeight - r.top - 84));
+      var cur=parseFloat(lst.style.height)||0;
+      if(Math.abs(cur-avail)>1){ lst.style.setProperty('height',avail+'px','important'); lst.style.setProperty('max-height',avail+'px','important'); }
+      lst.style.setProperty('min-height','0','important');
+      lst.style.setProperty('overflow-y','auto','important');
+    }catch(e){}
+  }
+  setInterval(fit,250);
+  try{ window.addEventListener('resize',fit); }catch(e){}
+  fit();
+})();
