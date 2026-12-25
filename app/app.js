@@ -3528,7 +3528,7 @@ xlsx/xlsx.mjs:
       var s=P.querySelector('#abmEStat'); if(!s) return;
       if(pending){ s.style.color='#64748b'; s.textContent='بيتحفظ: '+name+'…'; return; }
       if(bc){ s.style.color='#0f766e'; s.textContent='اتحفظ: '+name+' · باركود '+bc; }
-      else { s.style.color='#b45309'; s.textContent='اتحفظ: '+name+' — الباركود لسه مش ظاهر، جرّب تحديث الشاشة'; }
+      else { s.style.color='#b45309'; s.textContent='اتحفظ في القائمة: '+name+' — بس الباركود لسه مش ظاهر، يعني ممكن يكون ماتسجلش في الأصناف. جرّب تحديث الشاشة'; }
     }catch(e){}
   }
   function clearForm(){
