@@ -588,6 +588,12 @@ end`};e.events.push(["putFont",function(s){(function(a){var o=a.font,c=a.out,l=a
       var orig=window.cvOpenSet;
       window.cvOpenSet=function(){
         var err=null;
+        try{
+          /* إعادة الفتح: نشيل أي نسخة قديمة الأول عشان مايتعملش صفحة فاضية فوقها */
+          var olds=document.querySelectorAll('#setm');
+          for(var oi=0;oi<olds.length;oi++){ try{ olds[oi].parentNode.removeChild(olds[oi]); }catch(e2){} }
+          var verr=document.getElementById('abmSetErr'); if(verr&&verr.parentNode) verr.parentNode.removeChild(verr);
+        }catch(e){}
         try{ orig.apply(this,arguments); }catch(e){ err=e; }
         setTimeout(function(){
           try{
