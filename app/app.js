@@ -3214,7 +3214,7 @@ xlsx/xlsx.mjs:
       }
     }catch(e){}
   }
-  var iv=setInterval(sync,700);
+  var iv=setInterval(sync,1500);
   try{ new MutationObserver(sync).observe(document.body,{childList:true,subtree:true}); }catch(e){}
 })();
 
@@ -3274,4 +3274,40 @@ xlsx/xlsx.mjs:
     }catch(e){}
   }
   setTimeout(run,4000);
+})();
+
+/* ABM 1083: صفوف رصيد أول المدة تتلوّن inline — ستايل البرنامج بيرجع يتحمّل بعدي وبيغطي الألوان */
+(function(){
+  if(window.__abmRowsFix) return; window.__abmRowsFix = true;
+  function skin(){ return document.getElementById('abmOpenSkin'); }
+  function fix(){
+    try{
+      var m=document.getElementById('opnm'); if(!m) return;
+      var el=skin();
+      if(el && el.parentNode){ try{ document.head.appendChild(el); }catch(e){} }
+      var rows=m.querySelectorAll('.olist .orow');
+      for(var i=0;i<rows.length;i++){
+        var r=rows[i];
+        r.style.setProperty('background',(i%2)?'#122540':'#0b1829','important');
+        r.style.setProperty('color','#e8eefc','important');
+        r.style.setProperty('border-bottom','1px solid #14273d','important');
+        var nm=r.querySelector('.onm');
+        if(nm){ nm.style.setProperty('color','#e8eefc','important'); nm.style.setProperty('font-weight','900','important'); nm.style.setProperty('font-size','17px','important'); nm.style.setProperty('opacity','1','important'); }
+        var bc=r.querySelector('.invbc');
+        if(bc){ bc.style.setProperty('color','#9fb6d4','important'); bc.style.setProperty('background','transparent','important'); bc.style.setProperty('opacity','1','important'); }
+        var nn=r.querySelector('.invn');
+        if(nn){ nn.style.setProperty('color','#8fb0d8','important'); nn.style.setProperty('opacity','1','important'); }
+        var q=r.querySelector('.oqty');
+        if(q){ q.style.setProperty('color','#fff','important'); q.style.setProperty('background','#0a1626','important'); }
+      }
+    }catch(e){}
+  }
+  function hook(){
+    try{
+      var l=document.querySelector('#opnm .olist');
+      if(l && !l.__abmObs){ l.__abmObs=1; new MutationObserver(fix).observe(l,{childList:true,subtree:true}); }
+    }catch(e){}
+  }
+  setInterval(function(){ hook(); fix(); }, 2500);
+  try{ new MutationObserver(function(){ hook(); fix(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
 })();
