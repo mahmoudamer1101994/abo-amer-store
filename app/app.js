@@ -3,6 +3,10 @@
 try {
   if (window.abmBridge) {
     location.reload = function () { try { console.warn('abm: reload blocked'); } catch (e) {} return undefined; };
+    try { location.replace = function () { try { console.warn('abm: replace blocked'); } catch (e) {} return undefined; }; } catch (e) {}
+    try {
+      window.addEventListener('beforeunload', function (ev) { try { ev.preventDefault(); ev.returnValue = ''; } catch (e) {} });
+    } catch (e) {}
     var __abmTop = function () { try { window.scrollTo(0, 0); if (document.scrollingElement) document.scrollingElement.scrollTop = 0; if (document.body) document.body.scrollTop = 0; } catch (e) {} };
     window.addEventListener('load', function () { __abmTop(); setTimeout(__abmTop, 400); setTimeout(__abmTop, 1500); });
     try {
@@ -2367,8 +2371,23 @@ xlsx/xlsx.mjs:
         /* اللستة هي حاوية الأسكرول — من غير ما نلمس الـDOM بتاع البرنامج */
         if(olx){
           P(olx,'display','block'); P(olx,'flex','1 1 auto'); P(olx,'min-height','0'); P(olx,'height','auto'); P(olx,'max-height','none');
-          P(olx,'overflow-y','auto'); P(olx,'overflow-x','hidden'); P(olx,'width','100%');
+          P(olx,'overflow-y','scroll'); P(olx,'overflow-x','hidden'); P(olx,'width','100%');
           P(olx,'overscroll-behavior','contain'); P(olx,'-webkit-overflow-scrolling','touch');
+          P(olx,'scrollbar-width','thin');
+        }
+        /* عجلة الماوس فوق أي حاجة في الشاشة بتتحرك على اللستة */
+        if(!window.__abmWheel){
+          window.__abmWheel = true;
+          document.addEventListener('wheel', function(ev){
+            try{
+              if(!document.getElementById('opnm')) return;
+              var lst=document.getElementById('olist');
+              if(!lst) return;
+              var before=lst.scrollTop;
+              lst.scrollTop = before + (ev.deltaY || 0);
+              if(lst.scrollTop !== before){ ev.preventDefault(); ev.stopPropagation(); }
+            }catch(e){}
+          }, {passive:false, capture:true});
         }
         var hasRows=!!(olx&&olx.querySelector('.orow'));
         [].slice.call(card.children).forEach(function(e){
