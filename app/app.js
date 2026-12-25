@@ -315,33 +315,167 @@ end`};e.events.push(["putFont",function(s){(function(a){var o=a.font,c=a.out,l=a
   }catch(e){}
 })();
 
-/* ABM 1131: كروت الورديات غامقة بارزة (ستايل مباشر على الصفوف) */
+
+/* ABM 1132: صفحة الورديات — ملخص شمال + شبكة كروت غامقة بارزة يمين، من غير سكرول للصفحة */
 (function(){
-  function paint(){
+  var PAGE=9, shown=PAGE;
+  function money(n){ try{ return Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0}); }catch(e){ return String(n||0); } }
+  function num(txt){ var m=String(txt||'').replace(/[^\d.]/g,''); return Number(m)||0; }
+  function css(el,o){ Object.keys(o).forEach(function(k){ try{ el.style.setProperty(k,o[k],'important'); }catch(e){} }); }
+  function build(){
+    var host=document.querySelector('#setm #shm > div'); if(!host) return;
+    if(host.querySelector('.abmShWrap')){
+      // already built: refresh visibility + summary numbers
+      refresh(host); return;
+    }
+    var rows=[].slice.call(host.querySelectorAll('.shrow'));
+    var btns=[].slice.call(host.querySelectorAll('#shnew,#shcur'));
+    var wrap=document.createElement('div'); wrap.className='abmShWrap';
+    css(wrap,{'display':'grid','grid-template-columns':'minmax(260px,320px) 1fr','gap':'14px','direction':'rtl','align-items':'start'});
+    var sum=document.createElement('div'); sum.className='abmShSum';
+    css(sum,{'display':'flex','flex-direction':'column','gap':'10px'});
+    var grid=document.createElement('div'); grid.className='abmShGrid';
+    css(grid,{'display':'grid','grid-template-columns':'repeat(auto-fill,minmax(210px,1fr))','gap':'12px','align-content':'start'});
+    // summary
+    var openRow=host.querySelector('.shrow.on');
+    var total=0; rows.forEach(function(r){ var a=r.querySelector('.shr-a'); total+=num(a?a.textContent:''); });
+    function tile(label,value,sub,color){
+      var t=document.createElement('div');
+      css(t,{'background':'linear-gradient(160deg,#0b1220,#111827)','border':'1px solid rgba(148,163,184,.22)','border-radius':'16px','padding':'12px 14px','box-shadow':'0 12px 26px rgba(2,6,23,.45), inset 0 1px 0 rgba(255,255,255,.06)','color':'#e5e7eb','text-align':'right'});
+      t.innerHTML='<div style="font-size:12px;font-weight:800;color:#94a3b8;margin-bottom:4px">'+label+'</div>'
+        +'<div style="font-size:22px;font-weight:900;color:'+(color||'#f8fafc')+';line-height:1.2">'+value+'</div>'
+        +(sub?'<div style="font-size:11.5px;color:#94a3b8;margin-top:3px">'+sub+'</div>':'');
+      return t;
+    }
+    var openTxt=openRow?(openRow.querySelector('.shr-t')||{}).textContent||'وردية مفتوحة':'مفيش وردية مفتوحة';
+    var openAmt=openRow?((openRow.querySelector('.shr-a')||{}).textContent||''):'';
+    sum.appendChild(tile('الوردية المفتوحة', openTxt, openAmt, openRow?'#34d399':'#f87171'));
+    sum.appendChild(tile('عدد الورديات', String(rows.length), 'كل الورديات المقفولة والمفتوحة'));
+    sum.appendChild(tile('إجمالي المبالغ', money(total)+' ج', 'مجموع كل الورديات', '#38bdf8'));
+    var last=rows.length?((rows[rows.length-1].querySelector('.shr-t')||{}).textContent||''):'—';
+    sum.appendChild(tile('آخر تصفية', last, 'آخر وردية في القائمة'));
+    var btnBox=document.createElement('div');
+    css(btnBox,{'display':'flex','flex-direction':'column','gap':'8px','margin-top':'2px'});
+    btns.forEach(function(b){
+      css(b,{'background':b.id==='shcur'?'linear-gradient(160deg,#0f766e,#0b5f59)':'linear-gradient(160deg,#1e293b,#0f172a)','color':'#fff','border':'1px solid rgba(148,163,184,.25)','border-radius':'14px','padding':'11px 12px','font-weight':'900','font-size':'14px','box-shadow':'0 10px 22px rgba(2,6,23,.45)','cursor':'pointer','font-family':'inherit'});
+      btnBox.appendChild(b);
+    });
+    var more=document.createElement('button'); more.type='button'; more.className='abmShMore';
+    more.textContent='المزيد'; css(more,{'background':'linear-gradient(160deg,#1e293b,#0f172a)','color':'#e5e7eb','border':'1px solid rgba(148,163,184,.25)','border-radius':'14px','padding':'10px 12px','font-weight':'900','font-size':'13px','cursor':'pointer','font-family':'inherit','display':'none'});
+    more.onclick=function(){ shown+=PAGE; refresh(host); };
+    btnBox.appendChild(more);
+    sum.appendChild(btnBox);
+    rows.forEach(function(r){
+      css(r,{'background-image':'none','background-color':'#111827','color':'#e5e7eb','border-radius':'16px','padding':'12px 13px','border':'1px solid rgba(148,163,184,.22)','box-shadow':'0 12px 26px rgba(2,6,23,.45), inset 0 1px 0 rgba(255,255,255,.06)','display':'flex','flex-direction':'column','gap':'6px','min-height':'104px','justify-content':'center'});
+      if(r.classList.contains('on')) css(r,{'background-color':'#052e2b','border-color':'rgba(16,185,129,.5)','box-shadow':'0 14px 30px rgba(16,185,129,.22), inset 0 1px 0 rgba(255,255,255,.08)'});
+      var t=r.querySelector('.shr-t'); if(t) css(t,{'color':'#f8fafc','font-size':'14px','font-weight':'900','line-height':'1.35'});
+      var a=r.querySelector('.shr-a'); if(a) css(a,{'color':'#34d399','font-size':'15px','font-weight':'900'});
+      var n=r.querySelector('.shr-n'); if(n) css(n,{'color':'#94a3b8','font-size':'11.5px'});
+      var p=r.querySelector('.shr-p'); if(p) css(p,{'color':'#38bdf8','font-size':'11.5px','font-weight':'800'});
+      grid.appendChild(r);
+    });
+    wrap.appendChild(grid); wrap.appendChild(sum);
+    host.innerHTML=''; host.appendChild(wrap);
+    var body=document.querySelector('#setm .setbody');
+    if(body) css(body,{'max-height':'none','overflow':'visible','padding':'4px 8px 10px'});
+    var page=document.querySelector('#setm .setp');
+    if(page) css(page,{'width':'100%','max-width':'none'});
     try{
-      document.querySelectorAll('#setm .shrow').forEach(function(r){
-        r.style.setProperty('background-image','none','important');
-        r.style.setProperty('background-color','#111827','important');
-        r.style.setProperty('color','#e5e7eb','important');
-        r.style.setProperty('border-radius','16px','important');
-        r.style.setProperty('padding','11px 13px','important');
-        r.style.setProperty('border','1px solid rgba(148,163,184,.22)','important');
-        r.style.setProperty('box-shadow','0 10px 22px rgba(2,6,23,.45), inset 0 1px 0 rgba(255,255,255,.06)','important');
-        if(r.classList.contains('on')){
-          r.style.setProperty('background-color','#052e2b','important');
-          r.style.setProperty('border-color','rgba(16,185,129,.5)','important');
-          r.style.setProperty('box-shadow','0 12px 26px rgba(16,185,129,.22), inset 0 1px 0 rgba(255,255,255,.08)','important');
-        }
-        r.querySelectorAll('.shr-t').forEach(function(x){x.style.setProperty('color','#f8fafc','important');x.style.setProperty('font-size','13.5px','important')});
-        r.querySelectorAll('.shr-a').forEach(function(x){x.style.setProperty('color','#34d399','important');x.style.setProperty('font-size','13.5px','important')});
-        r.querySelectorAll('.shr-n,.shr-p').forEach(function(x){x.style.setProperty('color','#94a3b8','important');x.style.setProperty('font-size','11.5px','important')});
+      var setmEl=document.querySelector('#setm');
+      if(setmEl) css(setmEl,{'width':'100%','max-width':'none','padding':'0'});
+      [].slice.call(document.querySelectorAll('#setm .setp, #setm .setbody, #setm .shwrap, #setm .shpage, #setm .sxc')).forEach(function(el){
+        css(el,{'width':'100%','max-width':'none','box-sizing':'border-box','overflow':'visible','max-height':'none'});
       });
-      var sh=document.querySelector('#setm .setbody');
-      if(sh){ sh.style.setProperty('max-height','none','important'); sh.style.setProperty('overflow','visible','important'); }
+      var sxg=document.querySelector('#setm .sxgrid');
+      if(sxg) css(sxg,{'grid-template-columns':'1fr'});
+    }catch(e){}
+    refresh(host);
+  }
+  function widen(){
+    try{
+      var setmEl=document.querySelector('#setm');
+      if(setmEl) css(setmEl,{'width':'100%','max-width':'none','padding':'0'});
+      [].slice.call(document.querySelectorAll('#setm .setp, #setm .setbody, #setm .shwrap, #setm .shpage')).forEach(function(el){
+        css(el,{'width':'100%','max-width':'none','box-sizing':'border-box','overflow':'visible','max-height':'none'});
+      });
+      var sxg=document.querySelector('#setm .sxgrid');
+      if(sxg) css(sxg,{'grid-template-columns':'1fr','width':'100%'});
+      [].slice.call(document.querySelectorAll('#setm .sxc')).forEach(function(el){
+        css(el,{'width':'100%','max-width':'none','grid-column':'1 / -1','flex':'1 1 100%'});
+      });
     }catch(e){}
   }
-  try{ new MutationObserver(paint).observe(document.body,{childList:true,subtree:true}); }catch(e){}
-  setInterval(paint,800); setTimeout(paint,700);
+  function refresh(host){
+    widen();
+    var wrap=host.querySelector('.abmShWrap'); if(!wrap) return;
+    var grid=wrap.querySelector('.abmShGrid'); if(!grid) return;
+    var rows=[].slice.call(grid.querySelectorAll('.shrow'));
+    rows.forEach(function(r,i){ r.style.setProperty('display', i<shown?'flex':'none','important'); });
+    var more=wrap.querySelector('.abmShMore');
+    if(more){ more.style.setProperty('display', rows.length>shown?'block':'none','important'); }
+  }
+  function tick(){ try{ build(); }catch(e){} }
+  try{ new MutationObserver(tick).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  setInterval(tick,900); setTimeout(tick,700);
+})();
+
+/* ABM 1140: أي حفظ لفاتورة مبيعات يكتب سطر السجل — من نقطة الكتابة نفسها، ومعاه تأكيد ظاهر */
+(function(){
+  try{
+    if(window.__abmPtSale) return; window.__abmPtSale=1;
+    if(typeof Pt!=='function') return;
+    var orig=Pt;
+    Pt=function(ref,data){
+      var out=orig.apply(this,arguments);
+      try{
+        var path=(ref&&ref.path)||'';
+        if(/\/settings\/sales-/.test(path)&&data&&Array.isArray(data.l)&&data.l.length){
+          var inv=data.l[data.l.length-1];
+          var recent=inv&&inv.id&&(!inv.t||(Date.now()-Number(inv.t))<9e5);
+          if(recent){
+            var amt=(inv.paid!==void 0&&inv.paid!==null)?(Number(inv.paid)||0):(Number(inv.total)||0);
+            var jid='sale-'+inv.id;
+            if(amt>0){
+              var doc=De(we,'journal',jid);
+              orig(doc,{id:jid,s:'sale',amount:amt,date:qe(),time:String(inv.tm||''),t:Number(inv.t)||Date.now(),jid:String(inv.id),src:'sale',com:!0,item:'فاتورة مبيعات · #'+String(inv.id).slice(-6)+' · '+((inv.lines||[]).length)+' صنف',upd:Date.now()}).then(function(){
+                return Qt(doc).then(function(s){ try{ ve(s&&s.exists?'سطر السجل: تم ✓':'سطر السجل: مش اتسجل'); }catch(e){} }).catch(function(){ try{ ve('سطر السجل: مش قادر أتأكد'); }catch(e){} });
+              }).catch(function(err){ try{ ve('سطر السجل: فشل — '+((err&&(err.code||err.message))||'خطأ')); }catch(e){} });
+            }
+          }
+        }
+      }catch(e){}
+      return out;
+    };
+  }catch(e){}
+})();
+
+/* ABM 1141: «الإعدادات» تبقى بنفس شكل باقي أزرار مجموعة «البرنامج» */
+(function(){
+  function fix(){
+    try{
+      var l=document.getElementById('aprlist'); if(!l) return;
+      var s=l.querySelector('.apri-set');
+      if(!s) return;
+      if(s.classList.contains('on')) return;
+      var ref=[].slice.call(l.querySelectorAll('.apri')).filter(function(x){return x!==s && !x.classList.contains('on')})[0];
+      s.classList.remove('apri-set');
+      s.style.setProperty('background-image','none','important');
+      s.style.setProperty('background-color','rgba(255,255,255,.055)','important');
+      s.style.setProperty('border-radius','12px','important');
+      s.style.setProperty('padding','12px','important');
+      s.style.setProperty('margin','0','important');
+      s.style.setProperty('box-sizing','border-box','important');
+      if(ref){
+        var cs=getComputedStyle(ref);
+        s.style.setProperty('color',cs.color,'important');
+        s.style.setProperty('font-size',cs.fontSize,'important');
+        s.style.setProperty('font-weight',cs.fontWeight,'important');
+        s.style.setProperty('width',Math.round(ref.getBoundingClientRect().width)+'px','important');
+      }
+    }catch(e){}
+  }
+  try{ new MutationObserver(fix).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  setInterval(fix,900); setTimeout(fix,800);
 })();
 /* ABM 1120: جيب فاتورة قديمة للتعديل أو إلغاؤها — الإلغاء بيرجّع المخزون ويشيل سطر الفاتورة من درج الفلوس وسجل العمليات ويرجّع الكاش */
 
