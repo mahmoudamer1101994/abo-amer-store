@@ -9,7 +9,7 @@
  "sha256": "ca7a86cc9e3e84ae8225f5879f714a52f90c1445ad9bebe088969f5732b4aed3",
  "size": 111984202,
  "notes": "2.3.19 (rebuild): exe كامل 181,182,976 بايت (PE section end = حجم الملف) + واجهة 1074 + تحديث داخلي بدون صفحة ويب.",
- "updated": "2026-12-25T12:15:00Z",
+ "updated": "2026-12-25T12:21:00Z",
  "setup": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.3/ABO-AMER-STORE-Setup-2.3.19.exe",
  "setup_sha256": "a207bf02e2924b635fdd9691237de6970b096d28f6cfe432b3fe1a151479f075",
  "setup_size": 102636003,
@@ -20,17 +20,17 @@
  "folder_sha256": "ca7a86cc9e3e84ae8225f5879f714a52f90c1445ad9bebe088969f5732b4aed3",
  "folder_size": 111984202,
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1084,
+ "web_version": 1085,
  "web_files": [
   {
    "name": "index.html",
    "size": 612921,
-   "sha256": "7d435b9e601f12a2a7f055db910de0dcb2c04d6008c6ec88fd6e86cb70eae7c4"
+   "sha256": "907d6c98eb2d461120b9d7cb0e936f7510e369a0757c21dcbafe2b2607f5b0b7"
   },
   {
    "name": "app.js",
-   "size": 2971385,
-   "sha256": "5a28188f40a9216e5430e36e3636b0bf472d181b8aa5baca5a447c26d8f9e924"
+   "size": 2971435,
+   "sha256": "74a8e2c0557f7890f15f5f2bd173d431e331f0056a15152048f9ab80fe027430"
   }
  ],
  "installer": "https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v2.1.3/ABO-AMER-STORE-Setup-2.3.19.exe",
