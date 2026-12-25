@@ -3058,3 +3058,55 @@ xlsx/xlsx.mjs:
     document.head.appendChild(st);
   }catch(e){}
 })();
+
+/* ABM: زر «تحقق من التحديثات» يرد دايمًا — كارت واضح لكل ضغطة، ومفيش حالة ميتة */
+(function(){
+  if(window.__abmChkGuard) return; window.__abmChkGuard = true;
+  function busy(){ try{ return !!(document.getElementById('abmdlg')||document.getElementById('abmupd')||document.getElementById('abmupdpan')); }catch(e){ return false; } }
+  function card(msg, kind){
+    try{
+      var old=document.getElementById('abmchkcard'); if(old) old.remove();
+      var d=document.createElement('div'); d.id='abmchkcard';
+      var s=d.style;
+      s.setProperty('position','fixed','important');
+      s.setProperty('bottom','18px','important'); s.setProperty('right','18px','important');
+      s.setProperty('left','18px','important'); s.setProperty('max-width','520px','important');
+      s.setProperty('margin','0 auto','important'); s.setProperty('z-index','2147483000','important');
+      s.setProperty('direction','rtl','important');
+      s.setProperty('background', kind==='err' ? '#7f1d1d' : '#0f2a4a','important');
+      s.setProperty('color','#fff','important'); s.setProperty('padding','12px 16px','important');
+      s.setProperty('border-radius','14px','important');
+      s.setProperty('font-family','Cairo,system-ui,sans-serif','important');
+      s.setProperty('font-size','14px','important'); s.setProperty('font-weight','800','important');
+      s.setProperty('line-height','1.6','important'); s.setProperty('text-align','center','important');
+      s.setProperty('box-shadow','0 10px 28px rgba(2,8,23,.45)','important');
+      d.textContent=msg; document.body.appendChild(d);
+      setTimeout(function(){ try{ d.remove(); }catch(e){} }, kind==='err'?14000:9000);
+    }catch(e){}
+  }
+  window.abmChkCard = card;
+  function wrap(){
+    var B=window.abmBridge;
+    if(!B || typeof B.checkUpdates!=='function' || B.__abmWrapped) return false;
+    var orig=B.checkUpdates;
+    B.checkUpdates=function(){
+      var done=false;
+      card('بنتحقق من التحديثات…');
+      var t1=setTimeout(function(){ if(!done && !busy()) card('التحقق لسه شغال… لو مفيش حاجة ظهرت بعد شوية، اقفل البرنامج وافتحه وجرب تاني.'); }, 15000);
+      var t2=setTimeout(function(){ if(!done && !busy()) card('مفيش رد من البرنامج على التحقق. اقفل البرنامج وافتحه، وبعدها اضغط «تحقق من التحديثات» تاني.','err'); }, 30000);
+      function fin(){ done=true; clearTimeout(t1); clearTimeout(t2); }
+      try{
+        var p=orig.call(B);
+        if(p && typeof p.then==='function'){
+          p.then(function(r){
+            fin();
+            if(r && r.ok===false) card('التحقق مشتغلش: '+String((r&&r.err)||'')+' — جرب تاني','err');
+          }, function(e){ fin(); card('التحقق مشتغلش: '+String((e&&e.message)||e)+' — جرب تاني','err'); });
+        } else { fin(); }
+      }catch(e){ fin(); card('التحقق مشتغلش: '+String((e&&e.message)||e)+' — جرب تاني','err'); }
+    };
+    B.__abmWrapped=1;
+    return true;
+  }
+  if(!wrap()){ var n=0, iv=setInterval(function(){ if(wrap()||++n>40) clearInterval(iv); }, 500); }
+})();
