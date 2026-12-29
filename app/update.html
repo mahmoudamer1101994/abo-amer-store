@@ -30,19 +30,19 @@ ol li span{display:block;color:var(--muted);font-size:13px;font-weight:700;margi
 <div class="wrap">
   <div class="card">
     <h1>تحديث برنامج ABO AMER STORE</h1>
-    <div class="sub">نزّل النسخة الجديدة وسطّبها في ٣ خطوات</div>
+    <div class="sub">البرنامج بيحدّث نفسه أونلاين وبيسألك الأول — والصفحة دي للتثبيت اليدوي عند الحاجة</div>
     <div class="ver">
       <div class="pill" id="v">النسخة: …</div>
       <div class="pill gray" id="d">التاريخ: …</div>
       <div class="pill gray" id="sz">الحجم: …</div>
     </div>
-    <a class="btn" id="dl" href="https://github.com/mahmoudamer1101994/abo-amer-store/releases/download/v1.4.7/ABO-AMER-STORE.zip">⬇️ نزّل النسخة</a>
-    <div class="small">الملف واحد دايمًا — نفس اللينك، وبينزّل آخر نسخة منشورة.</div>
-    <div class="warn">⚠️ اقفل البرنامج قبل التسطيب. لو كان مفتوح، التسطيب هيفشل ويقول لك «مش قادر أشيل النسخة القديمة».</div>
+    <a class="btn" id="dl" href="dl/app.asar">⬇️ نزّل النسخة</a>
+    <div class="small">ملف app.asar — بيتحط مكان القديم في مجلد resources جوّه مجلد البرنامج.</div>
+    <div class="warn">⚠️ اقفل البرنامج قبل ما تبدّل الملف، وخد نسخة احتياطية من app.asar القديم الأول.</div>
     <ol>
-      <li>فك ضغط الملف<span>كليك يمين على الملف اللي نزّلته ← Extract All ← افتح الفولدر اللي طلع.</span></li>
-      <li>شغّل INSTALL.bat والبرنامج مقفول<span>دبل كليك على INSTALL.bat. لو ظهر تحذير أزرق من ويندوز: More info ← Run anyway.</span></li>
-      <li>افتح البرنامج من أيقونة الديسكتوب<span>وبص على «البرنامج» ← «نسخة البرنامج» عشان تتأكد إن الرقم اتغيّر.</span></li>
+      <li>نزّل الملف<span>دوس على الزرار اللي فوق، هيتنزّل app.asar.</span></li>
+      <li>بدّله في مكانه<span>اقفل البرنامج، وسمّي resources/app.asar القديم app-backup.asar، وحط الجديد مكانه بنفس الاسم app.asar.</span></li>
+      <li>افتح البرنامج<span>وبص على نسخة البرنامج عشان تتأكد إن الرقم اتغيّر. التحديثات الجاية هتيجي أونلاين بعد ما توافق.</span></li>
     </ol>
     <div class="foot">بياناتك (الديون والفواتير) محفوظة على السحابة — التسطيب مش بيمسحها.</div>
   </div>
@@ -57,8 +57,8 @@ ol li span{display:block;color:var(--muted);font-size:13px;font-weight:700;margi
       var dt = m.updated ? new Date(m.updated) : null;
       d.textContent = 'التاريخ: ' + (dt ? (String(dt.getDate()).padStart(2,'0') + '/' + String(dt.getMonth()+1).padStart(2,'0') + '/' + dt.getFullYear()) : '—');
     } catch(e) { d.textContent = 'التاريخ: —'; }
-    if (m.size) sz.textContent = 'الحجم: ' + Math.round(Number(m.size)/1048576) + ' ميجا';
-    if (m.zip) document.getElementById('dl').setAttribute('href', m.zip);
+    if (m.asar_size) sz.textContent = 'الحجم: ' + Math.round(Number(m.asar_size)/1048576) + ' ميجا';
+    if (m.asar) document.getElementById('dl').setAttribute('href', m.asar);
   }).catch(function(){
     document.getElementById('v').textContent = 'النسخة: مش قادر أقرا المعلومة';
   });
