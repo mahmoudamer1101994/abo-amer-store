@@ -1,13 +1,13 @@
 {
- "version": "2.4.119",
+ "version": "2.4.120",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.119.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.119.asar",
- "asar_sha256": "8689cdbdb83502b6e04ac687bb40756be2f70d08e8da9dfe93a71f0d0c8c810e",
- "asar_size": 4909314,
- "notes": "2.4.119: الكروت اللي تحت في دفتر اليومية رجعت تملا الشاشة زي ما كانت، مع الاحتفاظ بوضوح الكلام وثيم النوافذ.",
- "updated": "2026-12-29T18:18:46Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.120.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.120.asar",
+ "asar_sha256": "dd4afb6782cc0baedbf80359185bb5e2e1f0982b6bf154c2a6b6449cb06f23ef",
+ "asar_size": 4912499,
+ "notes": "2.4.120: تحسين شكل الكروت اللي تحت في دفتر اليومية — زوايا أنعم وعمق وعنوان كبسولة ومبلغ بارز، مع الحفاظ على ملء الشاشة ووضوح الكلام.",
+ "updated": "2026-12-29T18:39:52Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1601,
+ "web_version": 1602,
  "web_files": []
 }
