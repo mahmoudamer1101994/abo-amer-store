@@ -1,13 +1,13 @@
 {
- "version": "2.4.116",
+ "version": "2.4.117",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.116.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.116.asar",
- "asar_sha256": "a4335facae956d6734b6b3b98b0dc99e55705109ac10a9e7dfadb7f5b188c3e0",
- "asar_size": 4894739,
- "notes": "2.4.116: كارت عميل الدين بقى شكله أحلى والكلام أوضح وأكبر.",
- "updated": "2026-12-29T17:49:15Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.117.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.117.asar",
+ "asar_sha256": "2ad43be79630acaa46dfd29491ea3436324aef075e6649ea3c0dcc421a072a93",
+ "asar_size": 4894940,
+ "notes": "2.4.117: شلنا كبسولة فودافون كاش – شريحة محمود من فلاتر سجل العمليات.",
+ "updated": "2026-12-29T17:51:38Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1598,
+ "web_version": 1599,
  "web_files": []
 }
