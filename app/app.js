@@ -4206,3 +4206,70 @@ xlsx/xlsx.mjs:
   setInterval(function(){try{var _s=document.body.innerHTML.length+'|'+document.querySelectorAll('.apri,.shrow,.card,.wc').length;if(window.__abmSig===_s)return;window.__abmSig=_s;}catch(e){}try{build();}catch(e){}},900);
   
 })();
+
+/* ABM mobile 1133: phone only (<=760px, non-Electron) — PC untouched */
+(function(){
+  try{
+    if(window.__abmMob1133) return; window.__abmMob1133=true;
+    if(/Electron/i.test(String(navigator.userAgent||''))) return;
+    if(!window.matchMedia || !matchMedia('(max-width:760px)').matches) return;
+    function addLogBtn(){
+      try{
+        if(document.getElementById('abmMobLog')) return;
+        var d=document.getElementById('jdiv'); if(!d||!d.parentNode) return;
+        var b=document.createElement('button'); b.id='abmMobLog'; b.type='button';
+        b.textContent='\uD83D\uDCCB \u0633\u062C\u0644 \u0627\u0644\u0639\u0645\u0644\u064A\u0627\u062A';
+        b.onclick=function(){ try{ if(typeof setV==='function') setV(3); }catch(e){} };
+        d.parentNode.insertBefore(b,d.nextSibling);
+      }catch(e){}
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addLogBtn); else addLogBtn();
+    setTimeout(addLogBtn,800);
+    /* in-app update: check, ask first, then update without reinstall */
+    function curV(){ try{var s=document.querySelector('script[src*="app.js"]');
+      var m=s&&String(s.getAttribute('src')||'').match(/v=(\d+)/); return m?m[1]:null;}catch(e){return null;} }
+    function doUpdate(){
+      var done=function(){ try{location.reload();}catch(e){} };
+      Promise.resolve()
+        .then(function(){ return window.caches?caches.keys().then(function(k){
+          return Promise.all(k.map(function(x){return caches.delete(x);}));}):0; })
+        .catch(function(){})
+        .then(function(){ return navigator.serviceWorker?
+          navigator.serviceWorker.getRegistrations().then(function(rs){
+            return Promise.all(rs.map(function(r){return r.update();}));}):0; })
+        .catch(function(){}).then(done,done);
+    }
+    function promptUpd(newV){
+      try{
+        if(document.getElementById('abmMobUpd')) return;
+        var d=document.createElement('div'); d.id='abmMobUpd';
+        d.innerHTML='<h3>\u0641\u064A \u062A\u062D\u062F\u064A\u062B \u062C\u062F\u064A\u062F</h3>'+
+          '<p>\u0646\u0633\u062E\u0629 \u0623\u062D\u062F\u062B \u0645\u0646 \u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062C \u062C\u0627\u0647\u0632\u0629. \u062A\u062D\u062F\u0651\u062B \u062F\u0644\u0648\u0642\u062A\u064A\u061F</p>'+
+          '<div class="row"><button id="abmMobUpdNow">\u062A\u062D\u062F\u064A\u062B \u0627\u0644\u0622\u0646</button>'+
+          '<button id="abmMobUpdLater">\u0644\u0627\u062D\u0642\u064B\u0627</button></div>';
+        document.body.appendChild(d);
+        document.getElementById('abmMobUpdNow').onclick=function(){
+          try{sessionStorage.removeItem('apx_rl');}catch(e){} doUpdate(); };
+        document.getElementById('abmMobUpdLater').onclick=function(){ d.remove(); };
+      }catch(e){}
+    }
+    function checkUpd(){
+      try{
+        fetch('version.json?_='+Date.now(),{cache:'no-store'})
+          .then(function(r){return r.json();})
+          .then(function(r){
+            var nv=r&&r.v?String(r.v):null, cv=curV();
+            if(!nv||!cv||nv===cv) return;
+            /* block the old silent auto-reload; ask first instead */
+            try{sessionStorage.setItem('apx_rl',nv);}catch(e){}
+            try{window.__apxNew=nv;}catch(e){}
+            promptUpd(nv);
+          }).catch(function(){});
+      }catch(e){}
+    }
+    window.apxChkStartup=checkUpd;
+    setTimeout(checkUpd,2500);
+    document.addEventListener('visibilitychange',function(){
+      if(!document.hidden) setTimeout(checkUpd,1200); });
+  }catch(e){}
+})();
