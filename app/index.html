@@ -69,7 +69,7 @@ var lum=(0.2126*r+0.7152*g+0.0722*b)/255;if(lum<0.55)fg='#f5f5f5';else document.
 document.documentElement.style.setProperty('--apxfg',fg);
 }catch(e){}})();
 </script>
-<link rel="apple-touch-icon" sizes="180x180" href="i-abo2-180.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="icon" href="favicon.ico"><link rel="manifest" href="app-9f3k2x7q.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="apple-touch-icon" sizes="180x180" href="i-abo2-180.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="icon" href="favicon.ico"><link rel="manifest" href="app-9f3k2x7q.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>تسجيل الدخول</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <style>
@@ -2559,24 +2559,26 @@ html body .apxov .apxc{max-height:calc(100vh - 120px)!important}
 (function(){
   function fix(){
     var bar=document.getElementById('abmbar'); if(!bar) return;
-    var bk=bar.querySelector('[data-k="bak"]'); if(bk) bk.remove();
-    var vc=bar.querySelector('[data-k="vcash"]'); if(vc) vc.remove();
-    var ord=['journal','debt','cash','rep','set','alerts','search','prog'];
-    var __rl=bar.querySelector('[data-k="reload"]'); if(__rl) __rl.remove();
-    var cur=Array.from(bar.children).map(function(e){return e.getAttribute('data-k')||'';}).filter(Boolean);
-    if(cur.join(',')!==ord.join(',')){ ord.forEach(function(k){ var el=bar.querySelector('[data-k="'+k+'"]'); if(el) bar.appendChild(el); }); }
-    if(false){
-      var d=document.createElement('div'); d.className='abmb'; d.setAttribute('data-k','reload');
-      d.innerHTML='<span>\uD83D\uDD04 \u062A\u062D\u062F\u064A\u062B \u0627\u0644\u0635\u0641\u062D\u0629</span>';
-      bar.appendChild(d);
-    }
+    /* ترتيب نهائي واحد قابل للتحقيق: 'set' و'reload' مش بيتنشأوا هنا
+       (reload بيتمسح فوق)، فمقارنة الترتيب بيهم كانت بتفشل دايمًا
+       وبتعيد appendChild لكل الأزرار كل ثانيتين = رعشة الشريط العلوي.
+       دلوقتي: لو مفيش حاجة تتغيّر، مفيش أي كتابة في الـDOM خالص. */
+    var ord=['journal','debt','cash','rep','alerts','search','prog','out'];
+    var drop=['bak','vcash','reload'];
+    var dirty=false, i, el;
+    for(i=0;i<drop.length;i++){ if(bar.querySelector('[data-k="'+drop[i]+'"]')) dirty=true; }
+    if(!bar.querySelector('[data-k="out"]')) dirty=true;
+    var cur=Array.from(bar.children).map(function(e){return e.getAttribute('data-k')||'';}).filter(function(k){return ord.indexOf(k)>=0;});
+    var want=ord.filter(function(k){return cur.indexOf(k)>=0;});
+    if(cur.join(',')!==want.join(',')) dirty=true;
+    if(!dirty) return;
+    for(i=0;i<drop.length;i++){ el=bar.querySelector('[data-k="'+drop[i]+'"]'); if(el) el.remove(); }
     if(!bar.querySelector('[data-k="out"]')){
       var q=document.createElement('div'); q.className='abmb'; q.setAttribute('data-k','out');
       q.innerHTML='<span>\uD83D\uDEAA \u062e\u0631\u0648\u062c</span>';
       bar.appendChild(q);
     }
-    var cur2=Array.from(bar.children).map(function(e){return e.getAttribute('data-k')||'';}).filter(Boolean);
-    if(cur2.join(',')!=='journal,debt,cash,rep,set,alerts,search,reload,prog,out'){ ['journal','debt','cash','rep','set','alerts','search','reload','prog','out'].forEach(function(k){ var el=bar.querySelector('[data-k="'+k+'"]'); if(el) bar.appendChild(el); }); }
+    ord.forEach(function(k){ var e2=bar.querySelector('[data-k="'+k+'"]'); if(e2) bar.appendChild(e2); });
   }
 
   var MINE=null;
@@ -2584,6 +2586,9 @@ html body .apxov .apxc{max-height:calc(100vh - 120px)!important}
   function openMenu(btn,k){
     var same = MINE && MINE.getAttribute('data-for')===k;
     closeMine();
+    /* قائمة واحدة بس في المرة: اقفل لوحة النسخ الاحتياطي (v1498) لو مفتوحة،
+       عشان ما يبقاش فيه قائمتين راكبين فوق بعض. */
+    var bk=document.getElementById('abmBkPanel'); if(bk) bk.remove();
     if(same) return;
     var B=window.abmBridge||{};
     var rows = k==='prog' ? [
@@ -2608,8 +2613,10 @@ html body .apxov .apxc{max-height:calc(100vh - 120px)!important}
       var vt=src?String(src.textContent||'').trim():'';
       if(vt){ var ve=document.createElement('div'); ve.textContent=vt; ve.style.cssText='padding:8px 12px;color:#93a4bd;font-size:12px;font-weight:800;border-bottom:1px solid #1e293b;margin-bottom:4px'; d.appendChild(ve); }
     }
-    d.style.cssText='position:fixed;top:38px;z-index:2147483001;background:#0f172a;border:1px solid #24344f;border-radius:10px;padding:6px;min-width:210px;box-shadow:0 10px 30px rgba(0,0,0,.45);direction:rtl;font-family:Cairo,system-ui,sans-serif';
+    /* الموضع من الزرار نفسه مش رقم ثابت: الشريط بقى 46px، فـtop:38px
+       كانت بتخلي القائمة راكبة فوق آخر 8px من الشريط. */
     var r=btn.getBoundingClientRect();
+    d.style.cssText='position:fixed;top:'+Math.round(r.bottom+4)+'px;z-index:2147483001;background:#0f172a;border:1px solid #24344f;border-radius:10px;padding:6px;min-width:210px;box-shadow:0 10px 30px rgba(0,0,0,.45);direction:rtl;font-family:Cairo,system-ui,sans-serif';
     d.style.right=Math.max(8,window.innerWidth-r.right)+'px';
     rows.forEach(function(it){
       var e=document.createElement('div');
@@ -2625,6 +2632,10 @@ html body .apxov .apxc{max-height:calc(100vh - 120px)!important}
   document.addEventListener('click', function(ev){
     if(MINE && !(ev.target.closest && ev.target.closest('[data-for]'))) closeMine();
   }, false);
+  /* والعكس: فتح لوحة النسخ الاحتياطي يقفل قائمتنا (capture قبل ما توقف الانتشار) */
+  document.addEventListener('click', function(ev){
+    if(ev.target && ev.target.closest && ev.target.closest('#abmTopBk')) closeMine();
+  }, true);
 
   document.addEventListener('click', function(ev){
     var t=ev.target; if(!t||!t.closest) return;
