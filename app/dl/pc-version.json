@@ -1,13 +1,13 @@
 {
- "version": "2.4.105",
+ "version": "2.4.106",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.105.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.105.asar",
- "asar_sha256": "203c3a9c0c4a01756c304f96bc48794b3ef3eef513fa01898ec0633b987e53cd",
- "asar_size": 4837892,
- "notes": "2.4.105: البرنامج أخف، ودفتر اليومية من غير سكرول خالص.",
- "updated": "2026-12-29T16:26:03Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.106.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.106.asar",
+ "asar_sha256": "ebf958d6fea84f0799695dce193445f72ba7a6eff6ecb79a303c1d90fe60c0ab",
+ "asar_size": 4840470,
+ "notes": "2.4.106: كارتا فودافون كاش كاملين، وزر سجل العمليات مكان شريط نفس العملية، وتنقل أخف.",
+ "updated": "2026-12-29T16:32:32Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1587,
+ "web_version": 1588,
  "web_files": []
 }
