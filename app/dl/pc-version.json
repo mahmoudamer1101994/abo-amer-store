@@ -1,13 +1,13 @@
 {
- "version": "2.4.101",
+ "version": "2.4.103",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.101.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.101.asar",
- "asar_sha256": "88676cc2776843ae675118a286a16c1396090afdf015ebdb5223e66384f06c1b",
- "asar_size": 4819543,
- "notes": "2.4.101: دفتر اليومية من غير سكرول — الصفحة كلها على قد الشاشة.",
- "updated": "2026-12-29T15:44:00Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.103.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.103.asar",
+ "asar_sha256": "178c31f6e65f0653082a23598b485725aaff67bbcb608f1eab83621df9addebb",
+ "asar_size": 4835312,
+ "notes": "2.4.103: تحسين شكل كارتي فودافون كاش، ودفتر اليومية من غير سكرول خالص.",
+ "updated": "2026-12-29T16:04:02Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1583,
+ "web_version": 1585,
  "web_files": []
 }
