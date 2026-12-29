@@ -1,13 +1,13 @@
 {
- "version": "2.4.108",
+ "version": "2.4.109",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.108.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.108.asar",
- "asar_sha256": "d8199fa7370f08b260995c30b34e749d8a4afc7ac6955e1d8815bef5d092ce58",
- "asar_size": 4859605,
- "notes": "2.4.108: كروت دفتر اليومية بمقاساتها الكبيرة زي زمان وتصميم أحسن لكل الكروت، وزر إضافة فلوس في كارت درج الفلوس ظاهر.",
- "updated": "2026-12-29T16:49:53Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.109.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.109.asar",
+ "asar_sha256": "d2eb667c9391ce91f1bef78483a757b84704119dd8891f56c4512ba557c80085",
+ "asar_size": 4860012,
+ "notes": "2.4.109: ترتيب الشريط العلوي — النسخ الاحتياطي بعد الطابعات وبعدها الإعدادات.",
+ "updated": "2026-12-29T16:52:20Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1590,
+ "web_version": 1591,
  "web_files": []
 }
