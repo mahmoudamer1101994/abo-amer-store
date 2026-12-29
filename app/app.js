@@ -4156,10 +4156,11 @@ xlsx/xlsx.mjs:
     t.textContent='📲 فودافون كاش – '+w.name;
     var b=document.createElement('b'); b.style.cssText='display:block;text-align:center;font-size:14px;line-height:1.1';
     b.textContent=money(w.bal)+' ج';
-    var f=document.createElement('div');
+    var f=document.createElement('div'); f.className='abm-vc-foot';
     f.style.cssText='display:flex;gap:4px;justify-content:center;font-size:9.5px;font-weight:900;line-height:1.15;margin-top:1px;color:#334155';
-    f.innerHTML='<span style="color:#0f766e">اتحول '+money(w.dep)+'</span><span style="color:#b45309">اتسحب '+money(w.wd)+'</span>';
-    c.appendChild(t); c.appendChild(b); c.appendChild(f);
+    f.innerHTML='<span class="abm-vc-dep" style="color:#0f766e">إيداع '+money(w.dep)+'</span><span class="abm-vc-wd" style="color:#b45309">سحب '+money(w.wd)+'</span>';
+    var lb=document.createElement('div'); lb.className='abm-vc-lbl'; lb.textContent='رصيد المحفظة';
+    c.appendChild(t); c.appendChild(lb); c.appendChild(b); c.appendChild(f);
     c.style.cursor='pointer';
     c.onclick=function(){ try{ showBreak(w); }catch(e){} };
     return c;
