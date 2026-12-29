@@ -4290,3 +4290,117 @@ xlsx/xlsx.mjs:
       if(!document.hidden) setTimeout(checkUpd,1200); });
   }catch(e){}
 })();
+
+/* ABM mobile 1138: sidebar like PC top bar (order + names) + menu scroll fix.
+   Phone only (<=760px, non-Electron) — PC untouched. Presentation/order only:
+   same navigation handlers. PC order (Arabic reading): دفتر اليومية،
+   فاتورة مبيعات، فاتورة مشتريات، سجل المدينين، التقارير، الآلة الحاسبة،
+   الورديات، الطابعات، النسخ الاحتياطي، الإعدادات، خروج، عن البرنامج
+   («ضبط البرنامج» is hidden in PC code, no mobile equivalent — skipped),
+   then mobile-only: سجل العمليات، أرقام الأرضي، العملاء، الخزنة والبنك،
+   شئون الموظفين، المنتجات، الموردين.
+   Scroll root cause: legacy blocks set #aprlist overflow-y:hidden inline
+   !important periodically; countered here with auto + touch-action. */
+(function(){
+  try{
+    if(window.__abmMob1138) return; window.__abmMob1138=true;
+    if(/Electron/i.test(String(navigator.userAgent||''))) return;
+    if(!window.matchMedia || !matchMedia('(max-width:760px)').matches) return;
+    var ORDER=[
+      ['cvGo(2)','📘','دفتر اليومية'],
+      ["cvGoTab('sales')",'🧾','فاتورة مبيعات'],
+      ["cvGoTab('buy')",'📦','فاتورة مشتريات'],
+      ['cvGo(0)','📒','سجل المدينين'],
+      ['__mobRep','📊','التقارير'],
+      ['openCalc','🧮','الآلة الحاسبة'],
+      ['cvOpenSh','📋','الورديات'],
+      ['prnOpen','🖨️','الطابعات'],
+      ['__mobBk','💾','النسخ الاحتياطي'],
+      ['cvOpenSet','⚙️','الإعدادات'],
+      ['__mobOut','🚪','خروج'],
+      ['__mobAbout','ℹ️','عن البرنامج'],
+      ['cvGo(3)','📋','سجل العمليات'],
+      ['openLnd','☎️','أرقام الأرضي'],
+      ["cvGoTab('cust')",'👥','العملاء'],
+      ["cvGoTab('safe')",'💰','الخزنة والبنك'],
+      ["cvGoTab('staff')",'👤','شئون الموظفين'],
+      ["cvGoTab('items')",'🏷️','المنتجات'],
+      ["cvGoTab('sup')",'🏭','الموردين']
+    ];
+    function mkBtn(key,icon,name){
+      var b=document.createElement('button');
+      b.type='button'; b.className='apri'; b.setAttribute('data-abm-mob',key);
+      b.innerHTML='<span>'+icon+'</span>'+name;
+      b.onclick=function(){
+        try{ if(typeof apNav==='function') apNav(false); }catch(e){}
+        try{
+          if(key==='__mobRep' && typeof openRep==='function') openRep();
+          else if(key==='__mobBk' && typeof bkMenu==='function') bkMenu();
+          else if(key==='__mobOut' && typeof doOut==='function') doOut();
+          else if(key==='__mobAbout'){
+            var d=document.createElement('div'); d.id='abmMobAbout';
+            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1138</p>'+
+              '<div class="row"><button type="button">تمام</button></div>';
+            d.querySelector('button').onclick=function(){ d.remove(); };
+            document.body.appendChild(d);
+          }
+        }catch(e){}
+      };
+      return b;
+    }
+    function rename(btn,icon,name){
+      try{
+        var want='<span>'+icon+'</span>'+name;
+        if(btn.getAttribute('data-abm-mob-name')!==name){
+          btn.innerHTML=want; btn.setAttribute('data-abm-mob-name',name);
+        }
+      }catch(e){}
+    }
+    function apply(){
+      try{
+        var rail=document.getElementById('aprail'); if(!rail) return;
+        var list=document.getElementById('aprlist')||rail;
+        /* scroll fix: beat legacy inline overflow:hidden */
+        [rail,list].forEach(function(el){
+          el.style.setProperty('overflow-y','auto','important');
+          el.style.setProperty('overflow-x','hidden','important');
+          el.style.setProperty('touch-action','pan-y','important');
+          el.style.setProperty('-webkit-overflow-scrolling','touch','important');
+          el.style.setProperty('overscroll-behavior','contain','important');
+          el.style.setProperty('scrollbar-width','none','important');
+        });
+        rail.style.setProperty('height','100dvh','important');
+        rail.style.setProperty('max-height','100dvh','important');
+        list.style.setProperty('flex','1 1 auto','important');
+        list.style.setProperty('min-height','0','important');
+        var items=[].slice.call(rail.querySelectorAll('.apri'));
+        if(items.length<3) return;
+        var byKey={};
+        items.forEach(function(b){
+          var oc=b.getAttribute('onclick')||'';
+          var mk=b.getAttribute('data-abm-mob');
+          if(mk) byKey[mk]=b;
+          ORDER.forEach(function(o){ if(oc.indexOf(o[0])>=0 && !byKey[o[0]]) byKey[o[0]]=b; });
+        });
+        var ordered=[];
+        ORDER.forEach(function(o){
+          var b=byKey[o[0]];
+          if(!b && o[0].indexOf('__mob')===0){ b=mkBtn(o[0],o[1],o[2]); }
+          if(b){ rename(b,o[1],o[2]); ordered.push(b); }
+        });
+        /* any other existing items keep access, appended after */
+        items.forEach(function(b){ if(ordered.indexOf(b)<0) ordered.push(b); });
+        var sig=ordered.map(function(b){return b.getAttribute('data-abm-mob-name')||b.textContent;}).join('|');
+        var cur=[].slice.call(list.children).filter(function(c){
+          return c.classList && c.classList.contains('apri');
+        }).map(function(b){return b.getAttribute('data-abm-mob-name')||b.textContent;}).join('|');
+        if(sig!==cur){
+          ordered.forEach(function(b){ list.appendChild(b); });
+        }
+      }catch(e){}
+    }
+    window.__abmMob1138Apply=apply;
+    [200,600,1200,2500,4000].forEach(function(t){ setTimeout(apply,t); });
+    setInterval(apply,700);
+  }catch(e){}
+})();

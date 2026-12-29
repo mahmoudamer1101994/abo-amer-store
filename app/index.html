@@ -2344,7 +2344,7 @@ html body #csp .cdok,html body #csp .cdclr{height:40px;font-size:14.5px;border-r
 .cqind{font-size:12px;font-weight:800;color:#0f766e;margin-right:auto}
 html body .apxov{z-index:100000!important}
 html body .apxov .apxc{box-shadow:0 18px 44px rgba(0,0,0,.55)!important}
-</style><script src="app.js?v=1137"></script>
+</style><script src="app.js?v=1138"></script>
 <script>/* v691: زر X لإغلاق قايمة سداد مديونيات على الموبايل */
 (function(){
   function want(){ try { return window.matchMedia('(max-width:760px)').matches; } catch(e){ return false; } }
@@ -5589,3 +5589,29 @@ html body #aprail .apswb{height:24px!important;font-size:10.5px!important}
  #jt .wc[data-abm-vc] .abm-vc-wd{background:linear-gradient(180deg,#dc2626,#991b1b)!important}
 }
 </style>
+<style id="abmMob1138">
+/* ABM mobile 1138: sidebar like PC + scrollable menu (phone widths only) */
+@media (max-width:760px){
+ html body.apnav #aprail#aprail{height:100dvh!important;max-height:100dvh!important;
+  overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important;
+  -webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;
+  scrollbar-width:none!important;
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)!important}
+ html body.apnav #aprail#aprail::-webkit-scrollbar{display:none!important}
+ html body.apnav #aprail#aprail #aprlist{flex:1 1 auto!important;min-height:0!important;
+  overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important;
+  -webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;
+  scrollbar-width:none!important;padding-bottom:12px!important}
+ html body.apnav #aprail#aprail #aprlist::-webkit-scrollbar{display:none!important}
+ html body.apnav #aprail#aprail .apri{flex:0 0 auto!important}
+ html body.apnav #aprail#aprail .aprgh{display:none!important}
+ #abmMobAbout{position:fixed;inset:auto 12px calc(84px + env(safe-area-inset-bottom,0px)) 12px;z-index:100002;
+  background:linear-gradient(180deg,#0b4f4a,#07332f);color:#fff;border:2px solid #d4af37;border-radius:18px;
+  padding:16px;box-shadow:0 14px 34px rgba(0,0,0,.45);font-family:inherit;text-align:center}
+ #abmMobAbout h3{margin:0 0 6px;font-size:19px;font-weight:900;color:#f3d27a}
+ #abmMobAbout p{margin:0 0 12px;font-size:15px;font-weight:800;line-height:1.7}
+ #abmMobAbout button{width:100%;padding:13px;border-radius:13px;border:0;font-family:inherit;
+  font-size:16px;font-weight:900;cursor:pointer;background:linear-gradient(180deg,#16a34a,#0f766e);color:#fff}
+}
+</style>
+
