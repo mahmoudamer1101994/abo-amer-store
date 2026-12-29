@@ -1,13 +1,13 @@
 {
- "version": "2.4.111",
+ "version": "2.4.112",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.111.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.111.asar",
- "asar_sha256": "a8221b964cca8f94025ac47fdf5a9eff94e7084c01a735124719162fd60cf411",
- "asar_size": 4867299,
- "notes": "2.4.111: التقارير بتفتح في تبويب يملأ الشاشة كلها.",
- "updated": "2026-12-29T17:36:31Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.112.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.112.asar",
+ "asar_sha256": "a2af883d2e36c5703e28fd7e3009e3803e2c889e1a399d2e2d9a6038d7610412",
+ "asar_size": 4873579,
+ "notes": "2.4.112: تظبيط وتحسين تبويب أرقام الأرضي.",
+ "updated": "2026-12-29T17:38:10Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1593,
+ "web_version": 1594,
  "web_files": []
 }
