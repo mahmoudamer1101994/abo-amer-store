@@ -1,13 +1,13 @@
 {
- "version": "2.4.122",
+ "version": "2.4.123",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.122.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.122.asar",
- "asar_sha256": "fb795d1b0f0c69f58597b85b517c0f97abf260dc824ec4d7a75abc2c3c97c7b2",
- "asar_size": 4913310,
- "notes": "2.4.122: إصلاح رصيد درج الفلوس — المرحّل بيتبني من كل سجلات التصفية، فالدرج يساوي إجمالي التصفية اللي فاتت + عمليات بعدها، والتصفية تصفّر العمليات بس.",
- "updated": "2026-12-29T19:49:21Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.123.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.123.asar",
+ "asar_sha256": "1941030fea2c76edbbf1f140c103e6851b7e7a48b901a0949553bb720a9f7653",
+ "asar_size": 4915076,
+ "notes": "2.4.123: زر تصفية الدرج في كارت درج الفلوس — بيصفّر رصيد الدرج خالص بعد التأكيد، والعمليات والتاريخ والخزنة والمحافظ والديون مش بيتلمسوا.",
+ "updated": "2026-12-29T19:57:07Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1604,
+ "web_version": 1605,
  "web_files": []
 }
