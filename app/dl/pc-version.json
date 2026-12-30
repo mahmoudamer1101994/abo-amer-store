@@ -1,13 +1,13 @@
 {
- "version": "2.4.123",
+ "version": "2.4.124",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.123.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.123.asar",
- "asar_sha256": "1941030fea2c76edbbf1f140c103e6851b7e7a48b901a0949553bb720a9f7653",
- "asar_size": 4915076,
- "notes": "2.4.123: زر تصفية الدرج في كارت درج الفلوس — بيصفّر رصيد الدرج خالص بعد التأكيد، والعمليات والتاريخ والخزنة والمحافظ والديون مش بيتلمسوا.",
- "updated": "2026-12-29T19:57:07Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.124.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.124.asar",
+ "asar_sha256": "7e45e8b4124d78497d8bf1495161b346e490e8eac848eac002a64fcc4eb43da4",
+ "asar_size": 4919109,
+ "notes": "2.4.124: كروت دفتر اليومية بيضاوية واسم الكارت أوضح، وكارتا فودافون كاش من غير مبلغ الشمال — إيداع وسحب بس، والضغط على الكارت يفتح نافذة السحب والإيداع بتاعة شريحته.",
+ "updated": "2026-12-30T15:08:20Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1605,
+ "web_version": 1606,
  "web_files": []
 }
