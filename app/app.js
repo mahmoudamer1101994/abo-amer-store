@@ -4355,7 +4355,7 @@ xlsx/xlsx.mjs:
           else if(key==='__mobOut' && typeof doOut==='function') doOut();
           else if(key==='__mobAbout'){
             var d=document.createElement('div'); d.id='abmMobAbout';
-            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1141</p>'+
+            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1142</p>'+
               '<div class="row"><button type="button">تمام</button></div>';
             d.querySelector('button').onclick=function(){ d.remove(); };
             document.body.appendChild(d);
@@ -4418,5 +4418,376 @@ xlsx/xlsx.mjs:
     window.__abmMob1138Apply=apply;
     [200,600,1200,2500,4000].forEach(function(t){ setTimeout(apply,t); });
     setInterval(apply,700);
+  }catch(e){}
+})();
+
+/* ABM mobile 1142: Android back button steps back inside the program.
+   Phone only (<=760px, non-Electron) — PC untouched.
+   Mahmoud: «زر الرجوع يعمل خطوة رجوع جوه البرنامج مش يقفله», and at the
+   root journal it closes normally («يقفله عادي»).
+   Why it closed the app before: the legacy apx back system exists in the
+   bundle, but its MutationObserver is stubbed out (observe() does nothing),
+   so opening the sidebar/a dialog never pushed a history entry, and most
+   sidebar sections (cvGoTab/cashGo/…) never pushed one either — back had
+   nothing to pop and exited. This layer maintains its own history stack:
+   - section navigation (wrapped nav functions) pushes an entry;
+   - opening a layer (sidebar, dialog, modal, update prompt, about)
+     pushes an entry via a real MutationObserver + poll;
+   - back pops one entry: layer entries close the topmost layer only,
+     section entries replay the previous section;
+   - the root entry is the initial entry (replaceState), so back at
+     دفتر اليومية with nothing open exits normally, no trap/confirm.
+   Legacy apx popstate handler coexists: our entries carry ov:1 so it only
+   helps close overlays; __apxApplying suppresses its duplicate setV push. */
+(function(){
+  try{
+    if(window.__abmMob1142) return; window.__abmMob1142=true;
+    if(/Electron/i.test(String(navigator.userAgent||''))) return;
+    if(!window.matchMedia || !matchMedia('(max-width:760px)').matches) return;
+
+    var MODAL_IDS=['lndm','setm','shm','skm','icm','pwm','ccm','apwm','apwlk',
+      'prnm','qtsm','cashm','stkm','opnm','mvm','cbm','repm','retm','bkm',
+      'accm','pom','paym','eodm','crdm','lowm','supm','fndm','trm','expm',
+      'cntm','m','stmm'];
+    var stack=[{k:'root',fn:'cvGo',args:[2]}];
+    var forward=[];
+    var applying=false, navDepth=0, suppress=0;
+    var layerEntry=null, lastLayerSig='', navGuardUntil=0, ignoreCloseUntil=0;
+
+    function vis(el){
+      try{
+        if(!el) return false;
+        var cs=getComputedStyle(el);
+        if(cs.display==='none'||cs.visibility==='hidden') return false;
+        var r=el.getBoundingClientRect();
+        return r.height>1 && r.width>1;
+      }catch(e){ return false; }
+    }
+    function curTab(){
+      for(var i=0;i<5;i++){
+        var el=document.getElementById('v'+i);
+        if(el && String(el.className).indexOf('on')>-1) return i;
+      }
+      return 2;
+    }
+    function loginVis(){ return vis(document.getElementById('login')); }
+    function clickEl(el){ try{ if(el) el.click(); }catch(e){} }
+    function removeEl(el){ try{ if(el&&el.remove) el.remove(); }catch(e){} }
+
+    /* topmost open layer, or null. Order = visual stacking. */
+    function layerInfo(){
+      var el=document.getElementById('abmMobUpd');
+      if(vis(el)) return {sig:'upd',close:function(){ removeEl(el); }};
+      el=document.getElementById('abmMobAbout');
+      if(vis(el)) return {sig:'about',close:function(){ removeEl(el); }};
+      var dlgs=document.querySelectorAll('.dlgw');
+      for(var i=dlgs.length-1;i>=0;i--){
+        if(vis(dlgs[i])){
+          (function(d){ el=d; })(dlgs[i]);
+          return {sig:'dlg',close:function(){
+            var x=el.querySelector('.dlgx'); if(x) clickEl(x); else removeEl(el);
+          }};
+        }
+      }
+      var modals=document.querySelectorAll('.modal.show');
+      for(var j=modals.length-1;j>=0;j--){
+        if(vis(modals[j])){
+          (function(m){ el=m; })(modals[j]);
+          return {sig:'modal:'+(el.id||''),close:function(){
+            var cx=el.querySelector('.cx');
+            if(cx) clickEl(cx);
+            else { try{ el.classList.remove('show'); }catch(e){} }
+          }};
+        }
+      }
+      for(var q=0;q<MODAL_IDS.length;q++){
+        var mid=MODAL_IDS[q], mel=document.getElementById(mid);
+        if(vis(mel)){
+          (function(m,id){ el=m; mid=id; })(mel,mid);
+          return {sig:'mid:'+mid,close:function(){
+            if(mid==='m'&&typeof window.closeM==='function'){ try{window.closeM();}catch(e){} return; }
+            if(mid==='pm'&&typeof window.closeP==='function'){ try{window.closeP();}catch(e){} return; }
+            var x=el.querySelector('.itmx')||el.querySelector('.cshb')||el.querySelector('.setx');
+            if(x) clickEl(x);
+            else if(el.classList&&el.classList.contains('itmw')) removeEl(el);
+            else { try{ el.classList.remove('show'); el.style.display='none'; }catch(e){} }
+          }};
+        }
+      }
+      var ovs=document.querySelectorAll('.itmw, .setpage, .apxov');
+      for(var w=ovs.length-1;w>=0;w--){
+        if(vis(ovs[w])){
+          (function(o){ el=o; })(ovs[w]);
+          return {sig:'ov:'+(el.id||el.className),close:function(){
+            var x=el.querySelector('.itmx')||el.querySelector('.setx')||el.querySelector('.cshb');
+            if(x) clickEl(x); else removeEl(el);
+          }};
+        }
+      }
+      if(document.body && document.body.classList &&
+         document.body.classList.contains('apnav')){
+        return {sig:'nav',close:function(){
+          try{ if(typeof window.apNav==='function') window.apNav(false); }catch(e){}
+          try{ document.body.classList.remove('apnav'); }catch(e){}
+        }};
+      }
+      return null;
+    }
+
+    function pushEntry(entry){
+      stack.push(entry); forward=[];
+      try{ history.pushState({abm1142:1,ov:1,tab:curTab(),i:stack.length-1},''); }catch(e){}
+    }
+    function lastSection(){
+      for(var i=stack.length-1;i>=0;i--){
+        if(stack[i].k==='section'||stack[i].k==='root') return stack[i];
+      }
+      return stack[0];
+    }
+    function sameNav(a,fn,args){
+      if(!a||a.fn!==fn) return false;
+      try{ return JSON.stringify(a.args)===JSON.stringify(args); }catch(e){ return false; }
+    }
+
+    function closeSetPage(){
+      var sv=document.getElementById('setv');
+      if(vis(sv)&&sv.innerHTML&&sv.innerHTML.trim()){
+        try{ if(typeof window.cvHideSh==='function') window.cvHideSh(); }catch(e){}
+        try{ if(typeof window.cvHideSet==='function') window.cvHideSet(); }catch(e){}
+        try{ if(typeof window.closeSet==='function') window.closeSet(); }catch(e){}
+      }
+    }
+    function applyEntry(entry){
+      if(!entry) entry=stack[0];
+      applying=true;
+      try{
+        var layer=layerInfo();
+        if(layer&&layer.sig!=='nav') layer.close();
+        if(document.body&&document.body.classList) document.body.classList.remove('apnav');
+        closeSetPage();
+        lastLayerSig=''; layerEntry=null;
+        var fn=window[entry.fn];
+        if(typeof fn==='function'){
+          var prev=window.__apxApplying; window.__apxApplying=true;
+          try{ fn.apply(null,entry.args||[]); }catch(e){}
+          window.__apxApplying=prev;
+        }
+      }catch(e){}
+      applying=false;
+      setTimeout(checkLayer,350);
+    }
+
+    /* The legacy apx popstate handler also runs on our entries (ov:1) and
+       closes overlays its way: for modal-id elements without a
+       .itmx/.cshb/.setx button it REMOVES the element. Operation dialogs
+       (#m .sheet) only have .cx (إلغاء), so give such dialogs an invisible
+       .itmx button that clicks إلغاء — legacy then cancels cleanly instead
+       of deleting the dialog node. No visible/handler change. */
+    function tagLayerClose(){
+      try{
+        var hosts=document.querySelectorAll('.modal.show');
+        for(var i=0;i<hosts.length;i++){
+          var h=hosts[i];
+          if(h.querySelector('.itmx,.cshb,.setx')) continue;
+          if(h.querySelector('[data-abm1142close]')) continue;
+          var b=document.createElement('button');
+          b.type='button'; b.className='itmx';
+          b.setAttribute('data-abm1142close','1');
+          b.style.display='none';
+          b.onclick=function(){
+            var cx=h.querySelector('.cx');
+            if(cx) clickEl(cx);
+            else { try{ h.classList.remove('show'); }catch(e){} }
+          };
+          h.insertBefore(b,h.firstChild);
+        }
+      }catch(e){}
+    }
+
+    function checkLayer(){
+      try{
+        if(applying) return;
+        tagLayerClose();
+        var layer=layerInfo();
+        var sig=layer?layer.sig:'';
+        if(sig===lastLayerSig) return;
+        if(sig){
+          /* a layer opened (or changed) */
+          if(loginVis()&&sig!=='upd'&&sig!=='about'){ lastLayerSig=sig; return; }
+          if(Date.now()<navGuardUntil&&layerEntry&&!layerEntry.dead){
+            layerEntry.sig=sig; lastLayerSig=sig; return;
+          }
+          /* reappearing layer under a just-closed one: reuse its entry */
+          for(var i=stack.length-1;i>=0;i--){
+            if(stack[i].k==='layer'&&stack[i].sig===sig&&!stack[i].dead){
+              layerEntry=stack[i]; lastLayerSig=sig; return;
+            }
+          }
+          var entry={k:'layer',sig:sig};
+          layerEntry=entry; lastLayerSig=sig;
+          pushEntry(entry);
+        }else{
+          /* layer closed without back (X / إلغاء / حفظ / لاحقًا / تمام) */
+          lastLayerSig='';
+          if(Date.now()<ignoreCloseUntil){ layerEntry=null; return; }
+          if(layerEntry){
+            if(stack[stack.length-1]===layerEntry){
+              stack.pop(); suppress++;
+              try{ history.back(); }catch(e){ suppress--; }
+            }else{
+              layerEntry.dead=true;
+            }
+            layerEntry=null;
+          }
+        }
+      }catch(e){}
+    }
+    window.__abmMob1142Check=checkLayer;
+    window.__abmMob1142Stack=function(){
+      return stack.map(function(e){ return e.k+(e.fn?':'+e.fn:'')+(e.sig?':'+e.sig:'')+(e.dead?'(dead)':''); });
+    };
+
+    /* after an in-app update reload we may land mid-stack: rewind to the
+       root entry so back at the journal still exits in one press */
+    try{
+      var st0=history.state;
+      if(st0&&st0.abm1142&&typeof st0.i==='number'&&st0.i>0){
+        history.go(-st0.i);
+        setTimeout(function(){
+          try{ history.replaceState({abm1142:1,ov:1,tab:curTab(),i:0},''); }catch(e){}
+        },350);
+      }else{
+        history.replaceState({abm1142:1,ov:1,tab:curTab(),i:0},'');
+      }
+    }catch(e){}
+
+    window.addEventListener('popstate',function(ev){
+      try{
+        var st=(ev&&ev.state)||{};
+        if(suppress>0){ suppress--; return; }
+        if(loginVis()){
+          /* back on login exits normally: keep popping our entries away */
+          if(stack.length>1) stack.pop();
+          try{ history.back(); }catch(e){}
+          return;
+        }
+        if(!st.abm1142){
+          /* foreign legacy entry above ours: skip it, keep stepping back */
+          if(stack.length>1){ try{ history.back(); }catch(e){} }
+          return;
+        }
+        var idx=st.i;
+        if(typeof idx!=='number') return;
+        if(idx>=stack.length){
+          /* forward: re-apply the entries we popped, if sections */
+          var need=idx-(stack.length-1);
+          var re=forward.splice(0,need);
+          re.forEach(function(e){ stack.push(e); });
+          var top=stack[stack.length-1];
+          if(top&&top.k==='section') applyEntry(top);
+          return;
+        }
+        if(idx===stack.length-1) return;
+        var popped=stack.splice(idx+1);
+        forward=popped.slice();
+        var topPopped=popped[popped.length-1];
+        var newTop=stack[stack.length-1];
+        if(newTop&&newTop.dead){
+          /* dead layer entry (e.g. sidebar closed by picking a section):
+             apply what's below it in the same press, then skip the entry */
+          var below=stack[stack.length-2]||stack[0];
+          if(topPopped&&topPopped.k==='section') applyEntry(below);
+          setTimeout(function(){ try{ history.back(); }catch(e){} },0);
+          return;
+        }
+        var layer=layerInfo();
+        if(topPopped.k==='layer'){
+          if(layer){ ignoreCloseUntil=Date.now()+900; layer.close(); }
+          if(layerEntry===topPopped) layerEntry=null;
+          lastLayerSig='';
+          return;
+        }
+        if(layer){
+          /* overlay was open but back popped a section entry: the press
+             belongs to the overlay; restore the section entry */
+          ignoreCloseUntil=Date.now()+900;
+          layer.close(); lastLayerSig='';
+          if(layerEntry&&layerEntry!==topPopped) layerEntry.dead=true;
+          layerEntry=null;
+          stack.push(topPopped); forward=[];
+          try{ history.pushState({abm1142:1,ov:1,tab:curTab(),i:stack.length-1},''); }catch(e){}
+          return;
+        }
+        applyEntry(newTop);
+      }catch(e){}
+    });
+
+    /* wrap navigation functions: outermost call pushes one entry */
+    var SECTION_FNS=['setV','cvGo','cvGoTab','cashGo','openCashTab'];
+    var LAYER_FNS=['openLnd','cvOpenSh','cvOpenSet','openCalc','prnOpen','openRep','bkMenu'];
+    function wrap(name,kind){
+      var orig=window[name];
+      if(typeof orig!=='function'||orig.__abm1142) return;
+      var wrapped=function(){
+        var args=[].slice.call(arguments);
+        if(applying||navDepth>0){
+          var prev0=window.__apxApplying; window.__apxApplying=true;
+          try{ return orig.apply(this,args); }
+          finally{ window.__apxApplying=prev0; }
+        }
+        navDepth++;
+        var prev=window.__apxApplying; window.__apxApplying=true;
+        var result;
+        try{ result=orig.apply(this,args); }
+        finally{ window.__apxApplying=prev; navDepth--; }
+        try{
+          if(!loginVis()){
+            if(kind==='section'){
+              if(!sameNav(lastSection(),name,args)){
+                pushEntry({k:'section',fn:name,args:args});
+              }
+            }else{
+              var entry={k:'layer',sig:'fn:'+name,fn:name,args:args};
+              layerEntry=entry;
+              navGuardUntil=Date.now()+900;
+              pushEntry(entry);
+              setTimeout(checkLayer,120);
+            }
+          }
+        }catch(e){}
+        return result;
+      };
+      wrapped.__abm1142=true;
+      window[name]=wrapped;
+    }
+    SECTION_FNS.forEach(function(n){ wrap(n,'section'); });
+    LAYER_FNS.forEach(function(n){ wrap(n,'layer'); });
+    /* logout: reset to root so back on login exits */
+    (function(){
+      var orig=window.doOut;
+      if(typeof orig!=='function'||orig.__abm1142) return;
+      var wrapped=function(){
+        var r=orig.apply(this,arguments);
+        try{
+          stack=[{k:'root',fn:'cvGo',args:[2]}];
+          forward=[]; layerEntry=null; lastLayerSig='';
+          history.replaceState({abm1142:1,ov:1,tab:curTab(),i:0},'');
+        }catch(e){}
+        return r;
+      };
+      wrapped.__abm1142=true;
+      window.doOut=wrapped;
+    })();
+
+    try{
+      var mo=new MutationObserver(function(){
+        clearTimeout(window.__abm1142T);
+        window.__abm1142T=setTimeout(checkLayer,80);
+      });
+      mo.observe(document.body,{childList:true,subtree:true,attributes:true,
+        attributeFilter:['class','style']});
+    }catch(e){}
+    setInterval(checkLayer,600);
+    setTimeout(checkLayer,700);
   }catch(e){}
 })();

@@ -2394,7 +2394,7 @@ html body #csp .cdok,html body #csp .cdclr{height:40px;font-size:14.5px;border-r
 .cqind{font-size:12px;font-weight:800;color:#0f766e;margin-right:auto}
 html body .apxov{z-index:100000!important}
 html body .apxov .apxc{box-shadow:0 18px 44px rgba(0,0,0,.55)!important}
-</style><script src="app.js?v=1141"></script>
+</style><script src="app.js?v=1142"></script>
 <script>/* v691: زر X لإغلاق قايمة سداد مديونيات على الموبايل */
 (function(){
   function want(){ try { return window.matchMedia('(max-width:760px)').matches; } catch(e){ return false; } }
@@ -5732,5 +5732,34 @@ html body #aprail .apswb{height:24px!important;font-size:10.5px!important}
  html body.apnav #aprail#aprail #aprlist{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 36px)!important;
   scroll-padding-bottom:calc(env(safe-area-inset-bottom,0px) + 36px)!important}
  html body.apnav #aprail#aprail .apri.apri-set{position:static!important;margin-top:0!important;flex:0 0 auto!important}
+}
+</style>
+<style id="abmMob1142">
+/* ABM mobile 1142: operation-entry dialogs fully visible on phones.
+   «إلغاء» was cut off behind the system nav bar and the dialog title was
+   clipped under the fixed top strip (modal z-index 10 sat below it).
+   Raise dialogs above the strip, reserve bottom safe-area + nav height,
+   cap sheet height to the visible area and let content scroll. */
+@media (max-width:760px){
+ html body .modal{z-index:100001!important;box-sizing:border-box!important;
+  align-items:flex-end!important;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) 0 calc(env(safe-area-inset-bottom,0px) + 72px)!important}
+ html body .modal .sheet,html body #jm .sheet,html body #vm .sheet{
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 92px)!important;
+  overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;
+  scroll-padding-bottom:calc(env(safe-area-inset-bottom,0px) + 72px)!important;
+  padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+ html body .modal .sheet .go,html body .modal .sheet .cx{
+  scroll-margin-bottom:calc(env(safe-area-inset-bottom,0px) + 72px)!important;flex:0 0 auto!important}
+ html body .dlgw{z-index:100003!important;box-sizing:border-box!important;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 12px calc(env(safe-area-inset-bottom,0px) + 72px)!important}
+ html body .dlgw .dlgc{
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 96px)!important;
+  overflow-y:auto!important}
+ html body .itmw:not(#cashm){box-sizing:border-box!important;
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 72px)!important}
+ html body .itmw:not(#cashm) .itmc{
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 96px)!important;
+  overflow-y:auto!important}
 }
 </style>
