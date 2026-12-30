@@ -4306,14 +4306,15 @@ xlsx/xlsx.mjs:
   }catch(e){}
 })();
 
-/* ABM mobile 1138: sidebar like PC top bar (order + names) + menu scroll fix.
+/* ABM mobile 1138 + 1141: sidebar order + menu scroll fix.
    Phone only (<=760px, non-Electron) — PC untouched. Presentation/order only:
-   same navigation handlers. PC order (Arabic reading): دفتر اليومية،
-   فاتورة مبيعات، فاتورة مشتريات، سجل المدينين، التقارير، الآلة الحاسبة،
-   الورديات، الطابعات، النسخ الاحتياطي، الإعدادات، خروج، عن البرنامج
-   («ضبط البرنامج» is hidden in PC code, no mobile equivalent — skipped),
-   then mobile-only: سجل العمليات، أرقام الأرضي، العملاء، الخزنة والبنك،
-   شئون الموظفين، المنتجات، الموردين.
+   same navigation handlers, same labels/icons, nothing dropped or renamed.
+   v1141 order (Mahmoud, 2026-12-30): دفتر اليومية، سجل العمليات،
+   أرقام الأرضي، سجل المدينين، then the remaining middle sections in their
+   existing relative order (فاتورة مبيعات، فاتورة مشتريات، التقارير،
+   الآلة الحاسبة، الورديات، العملاء، الخزنة والبنك، شئون الموظفين،
+   المنتجات، الموردين), then at the very end: الطابعات، النسخ الاحتياطي،
+   خروج، عن البرنامج، الإعدادات (very last).
    Scroll root cause: legacy blocks set #aprlist overflow-y:hidden inline
    !important periodically; countered here with auto + touch-action. */
 (function(){
@@ -4323,24 +4324,24 @@ xlsx/xlsx.mjs:
     if(!window.matchMedia || !matchMedia('(max-width:760px)').matches) return;
     var ORDER=[
       ['cvGo(2)','📘','دفتر اليومية'],
+      ['cvGo(3)','📋','سجل العمليات'],
+      ['openLnd','☎️','أرقام الأرضي'],
+      ['cvGo(0)','📒','سجل المدينين'],
       ["cvGoTab('sales')",'🧾','فاتورة مبيعات'],
       ["cvGoTab('buy')",'📦','فاتورة مشتريات'],
-      ['cvGo(0)','📒','سجل المدينين'],
       ['__mobRep','📊','التقارير'],
       ['openCalc','🧮','الآلة الحاسبة'],
       ['cvOpenSh','📋','الورديات'],
-      ['prnOpen','🖨️','الطابعات'],
-      ['__mobBk','💾','النسخ الاحتياطي'],
-      ['cvOpenSet','⚙️','الإعدادات'],
-      ['__mobOut','🚪','خروج'],
-      ['__mobAbout','ℹ️','عن البرنامج'],
-      ['cvGo(3)','📋','سجل العمليات'],
-      ['openLnd','☎️','أرقام الأرضي'],
       ["cvGoTab('cust')",'👥','العملاء'],
       ["cvGoTab('safe')",'💰','الخزنة والبنك'],
       ["cvGoTab('staff')",'👤','شئون الموظفين'],
       ["cvGoTab('items')",'🏷️','المنتجات'],
-      ["cvGoTab('sup')",'🏭','الموردين']
+      ["cvGoTab('sup')",'🏭','الموردين'],
+      ['prnOpen','🖨️','الطابعات'],
+      ['__mobBk','💾','النسخ الاحتياطي'],
+      ['__mobOut','🚪','خروج'],
+      ['__mobAbout','ℹ️','عن البرنامج'],
+      ['cvOpenSet','⚙️','الإعدادات']
     ];
     function mkBtn(key,icon,name){
       var b=document.createElement('button');
@@ -4354,7 +4355,7 @@ xlsx/xlsx.mjs:
           else if(key==='__mobOut' && typeof doOut==='function') doOut();
           else if(key==='__mobAbout'){
             var d=document.createElement('div'); d.id='abmMobAbout';
-            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1140</p>'+
+            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1141</p>'+
               '<div class="row"><button type="button">تمام</button></div>';
             d.querySelector('button').onclick=function(){ d.remove(); };
             document.body.appendChild(d);

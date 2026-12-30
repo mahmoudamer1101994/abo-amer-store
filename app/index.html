@@ -2394,7 +2394,7 @@ html body #csp .cdok,html body #csp .cdclr{height:40px;font-size:14.5px;border-r
 .cqind{font-size:12px;font-weight:800;color:#0f766e;margin-right:auto}
 html body .apxov{z-index:100000!important}
 html body .apxov .apxc{box-shadow:0 18px 44px rgba(0,0,0,.55)!important}
-</style><script src="app.js?v=1140"></script>
+</style><script src="app.js?v=1141"></script>
 <script>/* v691: زر X لإغلاق قايمة سداد مديونيات على الموبايل */
 (function(){
   function want(){ try { return window.matchMedia('(max-width:760px)').matches; } catch(e){ return false; } }
@@ -5719,5 +5719,18 @@ html body #aprail .apswb{height:24px!important;font-size:10.5px!important}
  html body #jt .wc[data-abm-vc] .abm-vc-foot span{flex:0 1 auto!important;min-width:0!important;text-align:center!important;background:none!important;box-shadow:none!important;padding:0!important;font-size:11.5px!important;font-weight:900!important;white-space:nowrap!important}
  html body #jt .wc[data-abm-vc] .abm-vc-dep{color:#a7f3d0!important}
  html body #jt .wc[data-abm-vc] .abm-vc-wd{color:#fdba74!important}
+}
+</style>
+
+<style id="abmMob1141">
+/* ABM mobile 1141: sidebar reorder bottom reachability (phone widths only,
+   PC untouched). «الإعدادات» is now the very last sidebar item: keep it in
+   normal flow (no legacy sticky pinning) and give the scrollable list enough
+   bottom padding/safe-area so it ends fully above the phone system nav bar. */
+@media (max-width:760px){
+ html body.apnav #aprail#aprail{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px)!important}
+ html body.apnav #aprail#aprail #aprlist{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 36px)!important;
+  scroll-padding-bottom:calc(env(safe-area-inset-bottom,0px) + 36px)!important}
+ html body.apnav #aprail#aprail .apri.apri-set{position:static!important;margin-top:0!important;flex:0 0 auto!important}
 }
 </style>
