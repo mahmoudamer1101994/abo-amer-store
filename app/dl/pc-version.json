@@ -1,13 +1,13 @@
 {
- "version": "2.4.127",
+ "version": "2.4.128",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.127.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.127.asar",
- "asar_sha256": "9434ec6f644fead4a0bc111841600f045696d7d78ed7be72efdcffa41fdf952f",
- "asar_size": 4953797,
- "notes": "2.4.127: الأصناف والمخزون أوضح (ملخص وقيمة مخزون وتنبيه نواقص بحد افتراضي 3 وتأكيد قبل حذف صنف)، بحث سريع ظاهر واختصارات (Ctrl+K وF2-F9)، وتقرير آخر اليوم أشمل (أقسام وفودافون لكل شريحة وديون ودرج) مع طباعة ونسخ وواتساب.",
- "updated": "2026-12-30T15:43:55Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.128.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.128.asar",
+ "asar_sha256": "610fd5e6c1951e9b58d0f80709c667eb3a09f57ed9b9720e94f40a92b41cf35d",
+ "asar_size": 4964494,
+ "notes": "2.4.128: كروت المبيعات والمشتريات والمنتجات والموردين بيضاوية واسمها أوضح ومتناسقة، وإصلاح رعشة بسيطة كانت بتحصل في أول فتح البرنامج.",
+ "updated": "2026-12-30T15:48:34Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1609,
+ "web_version": 1610,
  "web_files": []
 }
