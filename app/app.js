@@ -4355,7 +4355,7 @@ xlsx/xlsx.mjs:
           else if(key==='__mobOut' && typeof doOut==='function') doOut();
           else if(key==='__mobAbout'){
             var d=document.createElement('div'); d.id='abmMobAbout';
-            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1147</p>'+
+            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1148</p>'+
               '<div class="row"><button type="button">تمام</button></div>';
             d.querySelector('button').onclick=function(){ d.remove(); };
             document.body.appendChild(d);
@@ -5160,23 +5160,48 @@ xlsx/xlsx.mjs:
   }catch(e){}
 })();
 
-/* ABM mobile 1147: Vodafone «إلغاء» guarantee. Event-driven only (one
-   capture click listener, no intervals/observers): tapping إلغاء in the
-   Vodafone dialog always closes it without saving, in سحب and إيداع and
-   after tab switches, even if the inline handler is ever shadowed.
-   Phone only, PC untouched. */
+/* ABM mobile 1148: Vodafone «إلغاء» must CLOSE the dialog (Mahmoud:
+   «أهم حاجة زر إلغاء... لما أضغط عليه يقفل النافذة»). v1147's listener
+   was registered only if matchMedia('(max-width:760px)') matched AT LOAD
+   and matched only '#vm .cx'; on his phone إلغاء still did not close.
+   Now: registered unconditionally (Electron excluded only, same lesson as
+   __abmBack), document capture click, matches إلغاء inside #vm by class
+   OR by visible text (survives re-render/tab switches), stops the event,
+   closes dialog without saving and drops the keyboard. Event-driven
+   only — no intervals/observers (v1145 crash lesson). PC untouched. */
 (function(){
   try{
-    if(window.__abmMob1147) return; window.__abmMob1147=true;
+    if(window.__abmMob1148) return; window.__abmMob1148=true;
     if(/Electron/i.test(String(navigator.userAgent||''))) return;
-    if(!window.matchMedia || !matchMedia('(max-width:760px)').matches) return;
+    function isCancel(t){
+      try{
+        if(!t||!t.closest) return null;
+        var vm=document.getElementById('vm');
+        if(!vm) return null;
+        var btn=t.closest('#vm .cx');
+        if(btn) return btn;
+        btn=t.closest('#vm button');
+        if(btn && String(btn.textContent||'').replace(/\s+/g,'')==='إلغاء')
+          return btn;
+        return null;
+      }catch(e){ return null; }
+    }
     document.addEventListener('click',function(ev){
       try{
-        var t=ev&&ev.target;
-        var btn=(t&&t.closest)?t.closest('#vm .cx'):null;
-        if(!btn) return;
+        if(!isCancel(ev&&ev.target)) return;
+        try{ ev.preventDefault(); }catch(e){}
+        try{ ev.stopPropagation(); }catch(e){}
+        try{ ev.stopImmediatePropagation(); }catch(e){}
         var vm=document.getElementById('vm');
-        if(vm) vm.className='modal';
+        if(vm){
+          vm.className='modal';
+          try{ vm.classList.remove('show'); }catch(e){}
+          try{ vm.style.display=''; }catch(e){}
+        }
+        try{
+          var ae=document.activeElement;
+          if(ae&&ae.blur&&vm&&vm.contains(ae)) ae.blur();
+        }catch(e){}
       }catch(e){}
     },true);
   }catch(e){}

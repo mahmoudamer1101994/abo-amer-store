@@ -2394,7 +2394,7 @@ html body #csp .cdok,html body #csp .cdclr{height:40px;font-size:14.5px;border-r
 .cqind{font-size:12px;font-weight:800;color:#0f766e;margin-right:auto}
 html body .apxov{z-index:100000!important}
 html body .apxov .apxc{box-shadow:0 18px 44px rgba(0,0,0,.55)!important}
-</style><script src="app.js?v=1147"></script>
+</style><script src="app.js?v=1148"></script>
 <script>/* v691: زر X لإغلاق قايمة سداد مديونيات على الموبايل */
 (function(){
   function want(){ try { return window.matchMedia('(max-width:760px)').matches; } catch(e){ return false; } }
@@ -5925,5 +5925,28 @@ html body #aprail .apswb{height:24px!important;font-size:10.5px!important}
   box-shadow:0 4px 12px rgba(220,38,38,.3)!important}
  html body #vm.dep .abm-foot .go{background:linear-gradient(180deg,#22c55e,#15803d)!important;
   box-shadow:0 4px 12px rgba(22,163,74,.3)!important}
+}
+</style>
+
+<style id="abmMob1148">
+/* ABM mobile 1148: keep Vodafone حفظ/إلغاء truly tappable. The injected
+   «⚡ سريع» quick bar (#vqbar, added by vqBar() on open) was NOT in the
+   v1147 height budget: on phones it wrapped to two rows (~96px), pushing
+   the footer down/clipped under overflow:hidden so إلغاء could not be
+   tapped reliably. Compact it to one slim row and pin the footer above
+   sheet content with pointer events on. Static CSS only. PC untouched. */
+@media (max-width:760px){
+ html body #vm #vqbar{display:grid!important;
+  grid-template-columns:minmax(0,1fr) 104px auto!important;gap:6px!important;
+  align-items:center!important;padding:6px 8px!important;margin:0!important;
+  border-radius:12px!important}
+ html body #vm #vqbar .vqh{display:none!important}
+ html body #vm #vqbar #vqa,html body #vm #vqbar #vqw,
+ html body #vm #vqbar #vqgo{height:38px!important;min-height:38px!important;
+  font-size:15px!important;padding:0 8px!important;border-radius:10px!important}
+ html body #vm .abm-foot{position:relative!important;z-index:7!important}
+ html body #vm .abm-foot .go,html body #vm .abm-foot .cx{
+  pointer-events:auto!important;touch-action:manipulation!important;
+  -webkit-tap-highlight-color:transparent!important}
 }
 </style>
