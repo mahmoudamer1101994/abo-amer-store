@@ -1,13 +1,13 @@
 {
- "version": "2.4.132",
+ "version": "2.4.133",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.132.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.132.asar",
- "asar_sha256": "273b4af5b321428d6e6b953f23e4960d25a68a61cebf07585ad360817d2445a8",
- "asar_size": 4988157,
- "notes": "2.4.132: طباعة ملصقات الباركود من مستند منفصل فيه الملصقات بس وبالعدد المطلوب بالحرف، من غير تصغير ولا ملصق زيادة.",
- "updated": "2026-12-30T16:31:11Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.133.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.133.asar",
+ "asar_sha256": "c5fa267389d69eb6f14572d0eb195c2c9964283ba8af74a5a2dd155a1060e21e",
+ "asar_size": 4993266,
+ "notes": "2.4.133: كروت الأقسام (المنتجات/المبيعات/المشتريات/الموردين) بتظهر مظبوطة من أول لحظة من غير قص ولا فراغ، وشاشة الأصناف منسقة من غير سعر الجملة والضمان والحد الأدنى (القيم المحفوظة زي ما هي).",
+ "updated": "2026-12-30T16:44:26Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1614,
+ "web_version": 1615,
  "web_files": []
 }
