@@ -4355,7 +4355,7 @@ xlsx/xlsx.mjs:
           else if(key==='__mobOut' && typeof doOut==='function') doOut();
           else if(key==='__mobAbout'){
             var d=document.createElement('div'); d.id='abmMobAbout';
-            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1144</p>'+
+            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1145</p>'+
               '<div class="row"><button type="button">تمام</button></div>';
             d.querySelector('button').onclick=function(){ d.remove(); };
             document.body.appendChild(d);
@@ -5157,5 +5157,298 @@ xlsx/xlsx.mjs:
     setInterval(tidy,400);
     setTimeout(tidy,300);
     diag('init1144');
+  }catch(e){}
+})();
+
+/* ABM mobile 1145: (1) Vodafone Cash dialog إلغاء always works in both
+   tabs (سحب/إيداع) — capture-phase delegation closes #vm without saving,
+   and the button is kept visible/tappable in the footer row; (2) robust
+   window.__abmBack fail-safe (never throws, broader layer detection,
+   defined without the <=760px guard so the APK native delegation always
+   finds it; Electron/PC excluded); (3) «عن البرنامج» diagnostics: web
+   version, APK version via ABMNative, last back result.
+   Root cause of back failing on APK 5.0: targetSdk 36 + Android 16
+   predictive back — Activity.onBackPressed is never called, so the
+   native delegation never ran. APK 5.1 registers an
+   OnBackInvokedCallback that calls the same JS entry point. */
+(function(){
+  try{
+    if(window.__abmMob1145) return; window.__abmMob1145=true;
+    if(/Electron/i.test(String(navigator.userAgent||''))) return;
+
+    function diag(k,last){
+      try{
+        var d=JSON.parse(localStorage.getItem('abmBackDiag')||'{}');
+        if(k) d[k]=(d[k]||0)+1;
+        if(last) d.last=last;
+        d.at=Date.now();
+        localStorage.setItem('abmBackDiag',JSON.stringify(d));
+      }catch(e){}
+    }
+    function vis(el){
+      try{
+        if(!el) return false;
+        var cs=getComputedStyle(el);
+        if(cs.display==='none'||cs.visibility==='hidden') return false;
+        var r=el.getBoundingClientRect();
+        return r.height>1 && r.width>1;
+      }catch(e){ return false; }
+    }
+    function clickEl(el){ try{ if(el) el.click(); }catch(e){} }
+    function removeEl(el){ try{ if(el&&el.remove) el.remove(); }catch(e){} }
+    function forceClose(el){
+      try{ el.classList.remove('show'); }catch(e){}
+      try{ if(el.classList&&el.classList.contains('modal')) el.className='modal'; }catch(e){}
+    }
+
+    /* ---------- Vodafone dialog: إلغاء in both tabs ---------- */
+    function closeVm(){
+      var vm=document.getElementById('vm');
+      if(!vm) return false;
+      vm.className='modal';
+      diag('cancel1145','cancel-vm');
+      return true;
+    }
+    window.__abmCloseVm=closeVm;
+    document.addEventListener('click',function(ev){
+      try{
+        var t=ev.target;
+        var cx=t&&t.closest?t.closest('#vm .cx'):null;
+        if(cx){
+          ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
+          closeVm();
+        }
+      }catch(e){}
+    },true);
+    /* keep حفظ/إلغاء present, visible and tappable in the footer row */
+    function tidyVm(){
+      try{
+        var vm=document.getElementById('vm'); if(!vm) return;
+        var sh=vm.querySelector('.sheet'); if(!sh) return;
+        var go=sh.querySelector('.go'), cx=sh.querySelector('.cx');
+        if(!go||!cx) return;
+        var f=sh.querySelector(':scope > .abm-foot');
+        if(!f){
+          f=document.createElement('div'); f.className='abm-foot';
+          sh.insertBefore(f,go);
+        }
+        if(go.parentNode!==f) f.appendChild(go);
+        if(cx.parentNode!==f) f.appendChild(cx);
+        [go,cx].forEach(function(b){
+          b.style.removeProperty('display');
+          b.style.removeProperty('visibility');
+          b.style.setProperty('pointer-events','auto','important');
+        });
+        cx.textContent='إلغاء';
+      }catch(e){}
+    }
+    document.addEventListener('click',function(){
+      setTimeout(tidyVm,60); setTimeout(tidyVm,300);
+    },true);
+    setInterval(tidyVm,600);
+    setTimeout(tidyVm,300);
+
+    /* ---------- own navigation stack ---------- */
+    var ROOT={fn:'cvGo',args:[2]};
+    var navStack=[ROOT], applying=false;
+    function isRoot(e){
+      return e && (e.fn==='cvGo'||e.fn==='setV') && Number(e.args[0])===2;
+    }
+    function sameEntry(a,b){
+      if(!a||!b||a.fn!==b.fn) return false;
+      try{ return JSON.stringify(a.args)===JSON.stringify(b.args); }
+      catch(e){ return false; }
+    }
+    function loginVis(){ return vis(document.getElementById('login')); }
+    function recordNav(fn,args){
+      try{
+        if(applying||loginVis()) return;
+        var e={fn:fn,args:args};
+        if(isRoot(e)){ navStack=[ROOT]; return; }
+        if(sameEntry(navStack[navStack.length-1],e)) return;
+        navStack.push(e);
+        if(navStack.length>30) navStack.splice(1,navStack.length-30);
+      }catch(e){}
+    }
+    function applyNav(e){
+      applying=true;
+      try{
+        var fn=window[e.fn];
+        if(typeof fn==='function') fn.apply(null,e.args||[]);
+        else if(typeof window.cvGo==='function') window.cvGo(2);
+      }catch(err){}
+      applying=false;
+    }
+    ['cvGo','cvGoTab','cashGo','setV','openCashTab'].forEach(function(name){
+      var orig=window[name];
+      if(typeof orig!=='function'||orig.__abm1145) return;
+      var wrapped=function(){
+        var args=[].slice.call(arguments);
+        recordNav(name,args);
+        return orig.apply(this,args);
+      };
+      wrapped.__abm1145=true;
+      window[name]=wrapped;
+    });
+    function curTab(){
+      for(var i=0;i<5;i++){
+        var el=document.getElementById('v'+i);
+        if(el && String(el.className).indexOf('on')>-1) return i;
+      }
+      return 2;
+    }
+
+    /* ---------- close topmost open layer (broad, fail-safe) ---------- */
+    var MODAL_IDS=['vm','jm','sm','pm','b','m','lndm','setm','shm','skm',
+      'icm','pwm','ccm','apwm','apwlk','prnm','qtsm','cashm','stkm','opnm',
+      'mvm','cbm','repm','retm','bkm','accm','pom','paym','eodm','crdm',
+      'lowm','supm','fndm','trm','expm','cntm','stmm'];
+    function closeLayer(){
+      var el=document.getElementById('abmMobUpd');
+      if(vis(el)){ removeEl(el); return 'update'; }
+      el=document.getElementById('abmMobAbout');
+      if(vis(el)){ removeEl(el); return 'about'; }
+      var i,x,list;
+      list=document.querySelectorAll('.dlgw');
+      for(i=list.length-1;i>=0;i--){
+        if(vis(list[i])){
+          x=list[i].querySelector('.dlgx');
+          if(x) clickEl(x); else removeEl(list[i]);
+          return 'dlg';
+        }
+      }
+      list=document.querySelectorAll('.modal.show');
+      for(i=list.length-1;i>=0;i--){
+        if(vis(list[i])){
+          if(list[i].id==='vm'){ closeVm(); return 'vm'; }
+          x=list[i].querySelector('.cx');
+          if(x) clickEl(x);
+          if(vis(list[i])) forceClose(list[i]);
+          return 'modal:'+(list[i].id||'');
+        }
+      }
+      for(i=0;i<MODAL_IDS.length;i++){
+        var mel=document.getElementById(MODAL_IDS[i]);
+        if(vis(mel)){
+          if(MODAL_IDS[i]==='vm'){ closeVm(); return 'vm'; }
+          if(MODAL_IDS[i]==='m'&&typeof window.closeM==='function'){
+            try{ window.closeM(); }catch(e){}
+            if(vis(mel)) forceClose(mel);
+            return 'm';
+          }
+          x=mel.querySelector('.cx')||mel.querySelector('.itmx')||
+            mel.querySelector('.cshb')||mel.querySelector('.setx');
+          if(x) clickEl(x);
+          if(vis(mel)){
+            if(mel.classList&&mel.classList.contains('itmw')) removeEl(mel);
+            else { forceClose(mel); try{ mel.style.display='none'; }catch(e){} }
+          }
+          return 'layer:'+MODAL_IDS[i];
+        }
+      }
+      list=document.querySelectorAll('.itmw, .setpage, .apxov');
+      for(i=list.length-1;i>=0;i--){
+        if(vis(list[i])){
+          x=list[i].querySelector('.itmx')||list[i].querySelector('.setx')||
+            list[i].querySelector('.cshb')||list[i].querySelector('.cx');
+          if(x) clickEl(x);
+          if(vis(list[i])) removeEl(list[i]);
+          return 'overlay';
+        }
+      }
+      var sv=document.getElementById('setv');
+      if(vis(sv)&&sv.innerHTML&&sv.innerHTML.trim()){
+        var done=false;
+        ['cvHideSh','cvHideSet','closeSet'].forEach(function(n){
+          try{ if(typeof window[n]==='function'){ window[n](); done=true; } }catch(e){}
+        });
+        if(done) return 'setv';
+      }
+      if(document.body&&document.body.classList&&
+         document.body.classList.contains('apnav')){
+        try{ if(typeof window.apNav==='function') window.apNav(false); }catch(e){}
+        try{ document.body.classList.remove('apnav'); }catch(e){}
+        return 'sidebar';
+      }
+      return null;
+    }
+
+    /* ---------- native back entry point (APK 5.1 callback) ---------- */
+    window.__abmBack=function(){
+      try{
+        var layer=closeLayer();
+        if(layer){ diag('back1145','layer:'+layer); return true; }
+        if(loginVis()){ diag('back1145','login-exit'); return false; }
+        if(navStack.length>1){
+          navStack.pop();
+          applyNav(navStack[navStack.length-1]||ROOT);
+          diag('back1145','section');
+          return true;
+        }
+        if(curTab()!==2){
+          applyNav(ROOT);
+          navStack=[ROOT];
+          diag('back1145','root');
+          return true;
+        }
+        diag('back1145','exit');
+        return false;
+      }catch(e){
+        try{
+          var m=document.querySelector('.modal.show');
+          if(m){ forceClose(m); diag('back1145','emergency-modal'); return true; }
+          if(document.body.classList.contains('apnav')){
+            document.body.classList.remove('apnav');
+            diag('back1145','emergency-sidebar'); return true;
+          }
+        }catch(e2){}
+        diag('back1145','error-exit');
+        return false;
+      }
+    };
+    window.__abmMob1145Stack=function(){
+      return navStack.map(function(e){ return e.fn+'('+e.args.join(',')+')'; });
+    };
+
+    /* ---------- عن البرنامج diagnostics ---------- */
+    function apkVer(){
+      try{
+        if(window.ABMNative){
+          if(typeof ABMNative.versionName==='function'){
+            var n=ABMNative.versionName();
+            if(n) return String(n);
+          }
+          if(typeof ABMNative.version==='function'){
+            var c=String(ABMNative.version());
+            var map={'39':'4.9','40':'5.0','41':'5.1'};
+            return map[c]||('code '+c);
+          }
+        }
+      }catch(e){}
+      return null;
+    }
+    function aboutDiag(){
+      try{
+        var d=document.getElementById('abmMobAbout');
+        if(!d||d.querySelector('.abm-diag')) return;
+        var back='-';
+        try{
+          var j=JSON.parse(localStorage.getItem('abmBackDiag')||'{}');
+          back=(j.last||'-')+' ('+(j.back1145||0)+')';
+        }catch(e){}
+        var av=apkVer();
+        var p=document.createElement('p');
+        p.className='abm-diag';
+        p.style.cssText='font-size:12px;color:#64748b;margin:6px 0 0;line-height:1.7';
+        p.textContent='نسخة الموبايل v1145'+(av?' • نسخة التطبيق '+av:'')+
+          ' • الرجوع: '+back+' • العرض '+window.innerWidth;
+        var row=d.querySelector('.row');
+        if(row) d.insertBefore(p,row); else d.appendChild(p);
+      }catch(e){}
+    }
+    document.addEventListener('click',function(){
+      setTimeout(aboutDiag,80); setTimeout(aboutDiag,350);
+    },true);
+    diag('init1145','init');
   }catch(e){}
 })();
