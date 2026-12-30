@@ -1,13 +1,13 @@
 {
- "version": "2.4.128",
+ "version": "2.4.129",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.128.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.128.asar",
- "asar_sha256": "610fd5e6c1951e9b58d0f80709c667eb3a09f57ed9b9720e94f40a92b41cf35d",
- "asar_size": 4964494,
- "notes": "2.4.128: كروت المبيعات والمشتريات والمنتجات والموردين بيضاوية واسمها أوضح ومتناسقة، وإصلاح رعشة بسيطة كانت بتحصل في أول فتح البرنامج.",
- "updated": "2026-12-30T15:48:34Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.129.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.129.asar",
+ "asar_sha256": "559753f1c8578f59e28ad49e2d5c4d672b12c44e003d13b155b36bbe127ab639",
+ "asar_size": 4971835,
+ "notes": "2.4.129: إصلاح أول ظهور لأقسام الكروت — مفيش كروت مقصوصة ولا فراغ أسود قبل الشكل الصح.",
+ "updated": "2026-12-30T15:58:29Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1610,
+ "web_version": 1611,
  "web_files": []
 }
