@@ -4355,7 +4355,7 @@ xlsx/xlsx.mjs:
           else if(key==='__mobOut' && typeof doOut==='function') doOut();
           else if(key==='__mobAbout'){
             var d=document.createElement('div'); d.id='abmMobAbout';
-            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1143</p>'+
+            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1144</p>'+
               '<div class="row"><button type="button">تمام</button></div>';
             d.querySelector('button').onclick=function(){ d.remove(); };
             document.body.appendChild(d);
@@ -4880,5 +4880,282 @@ xlsx/xlsx.mjs:
     setInterval(heal,300);
     setTimeout(heal,500);
     setTimeout(checkLayer,700);
+  }catch(e){}
+})();
+
+/* ABM mobile 1144: (1) operation dialogs fit one screen with NO scroll —
+   الوقت/التاريخ side by side, حفظ/إلغاء equal-halves row, zoom-fit safety
+   net instead of scrolling; (2) deterministic window.__abmBack for the
+   APK 5.0 native back delegation (Mahmoud: «زر الرجوع مشتغلش ف أي حاجه»
+   on v1142/v1143 — web-history pushes never produced a usable entry on his
+   phone, so native onBackPressed now asks JS synchronously and JS decides
+   from the real visible state, with its own navigation stack; no reliance
+   on history entries). Phone only (<=760px, non-Electron) — PC untouched. */
+(function(){
+  try{
+    if(window.__abmMob1144) return; window.__abmMob1144=true;
+    if(/Electron/i.test(String(navigator.userAgent||''))) return;
+    if(!window.matchMedia || !matchMedia('(max-width:760px)').matches) return;
+
+    var MODAL_IDS=['lndm','setm','shm','skm','icm','pwm','ccm','apwm','apwlk',
+      'prnm','qtsm','cashm','stkm','opnm','mvm','cbm','repm','retm','bkm',
+      'accm','pom','paym','eodm','crdm','lowm','supm','fndm','trm','expm',
+      'cntm','m','stmm'];
+    function vis(el){
+      try{
+        if(!el) return false;
+        var cs=getComputedStyle(el);
+        if(cs.display==='none'||cs.visibility==='hidden') return false;
+        var r=el.getBoundingClientRect();
+        return r.height>1 && r.width>1;
+      }catch(e){ return false; }
+    }
+    function clickEl(el){ try{ if(el) el.click(); }catch(e){} }
+    function removeEl(el){ try{ if(el&&el.remove) el.remove(); }catch(e){} }
+    function curTab(){
+      for(var i=0;i<5;i++){
+        var el=document.getElementById('v'+i);
+        if(el && String(el.className).indexOf('on')>-1) return i;
+      }
+      return 2;
+    }
+    function loginVis(){ return vis(document.getElementById('login')); }
+    function diag(k){
+      try{
+        var d=JSON.parse(localStorage.getItem('abmBackDiag')||'{}');
+        d[k]=(d[k]||0)+1; d.at=Date.now();
+        localStorage.setItem('abmBackDiag',JSON.stringify(d));
+      }catch(e){}
+    }
+
+    /* ---------- own navigation stack (no history entries) ---------- */
+    var ROOT={fn:'cvGo',args:[2]};
+    var navStack=[ROOT], applying=false;
+    function isRoot(e){
+      return e && (e.fn==='cvGo'||e.fn==='setV') && Number(e.args[0])===2;
+    }
+    function sameEntry(a,b){
+      if(!a||!b||a.fn!==b.fn) return false;
+      try{ return JSON.stringify(a.args)===JSON.stringify(b.args); }
+      catch(e){ return false; }
+    }
+    function recordNav(fn,args){
+      try{
+        if(applying||loginVis()) return;
+        var e={fn:fn,args:args};
+        if(isRoot(e)){ navStack=[ROOT]; return; }
+        if(sameEntry(navStack[navStack.length-1],e)) return;
+        navStack.push(e);
+        if(navStack.length>30) navStack.splice(1,navStack.length-30);
+      }catch(e){}
+    }
+    function applyNav(e){
+      applying=true;
+      try{
+        var fn=window[e.fn];
+        if(typeof fn==='function') fn.apply(null,e.args||[]);
+      }catch(err){}
+      applying=false;
+    }
+    ['cvGo','cvGoTab','cashGo','setV','openCashTab'].forEach(function(name){
+      var orig=window[name];
+      if(typeof orig!=='function'||orig.__abm1144) return;
+      var wrapped=function(){
+        var args=[].slice.call(arguments);
+        recordNav(name,args);
+        return orig.apply(this,args);
+      };
+      wrapped.__abm1144=true;
+      window[name]=wrapped;
+    });
+    /* logout resets the stack so back on login exits normally */
+    (function(){
+      var orig=window.doOut;
+      if(typeof orig!=='function'||orig.__abm1144) return;
+      var wrapped=function(){
+        var r=orig.apply(this,arguments);
+        navStack=[ROOT];
+        return r;
+      };
+      wrapped.__abm1144=true;
+      window.doOut=wrapped;
+    })();
+
+    /* ---------- close topmost open layer; true if something closed ---- */
+    function closeLayer(){
+      var el=document.getElementById('abmMobUpd');
+      if(vis(el)){ removeEl(el); return true; }            /* update prompt = لاحقًا */
+      el=document.getElementById('abmMobAbout');
+      if(vis(el)){ removeEl(el); return true; }            /* عن البرنامج */
+      var dlgs=document.querySelectorAll('.dlgw'), i, x;
+      for(i=dlgs.length-1;i>=0;i--){
+        if(vis(dlgs[i])){
+          x=dlgs[i].querySelector('.dlgx');
+          if(x) clickEl(x); else removeEl(dlgs[i]);
+          return true;
+        }
+      }
+      var modals=document.querySelectorAll('.modal.show');
+      for(i=modals.length-1;i>=0;i--){
+        if(vis(modals[i])){
+          x=modals[i].querySelector('.cx');               /* إلغاء, no save */
+          if(x) clickEl(x);
+          else { try{ modals[i].classList.remove('show'); }catch(e){} }
+          return true;
+        }
+      }
+      for(i=0;i<MODAL_IDS.length;i++){
+        var mid=MODAL_IDS[i], mel=document.getElementById(mid);
+        if(vis(mel)){
+          if(mid==='m'&&typeof window.closeM==='function'){
+            try{ window.closeM(); }catch(e){} return true;
+          }
+          x=mel.querySelector('.cx')||mel.querySelector('.itmx')||
+            mel.querySelector('.cshb')||mel.querySelector('.setx');
+          if(x) clickEl(x);
+          else if(mel.classList&&mel.classList.contains('itmw')) removeEl(mel);
+          else { try{ mel.classList.remove('show'); mel.style.display='none'; }catch(e){} }
+          return true;
+        }
+      }
+      var ovs=document.querySelectorAll('.itmw, .setpage, .apxov');
+      for(i=ovs.length-1;i>=0;i--){
+        if(vis(ovs[i])){
+          x=ovs[i].querySelector('.itmx')||ovs[i].querySelector('.setx')||
+            ovs[i].querySelector('.cshb')||ovs[i].querySelector('.cx');
+          if(x) clickEl(x); else removeEl(ovs[i]);
+          return true;
+        }
+      }
+      var sv=document.getElementById('setv');
+      if(vis(sv)&&sv.innerHTML&&sv.innerHTML.trim()){
+        var done=false;
+        ['cvHideSh','cvHideSet','closeSet'].forEach(function(n){
+          try{ if(typeof window[n]==='function'){ window[n](); done=true; } }catch(e){}
+        });
+        if(done) return true;
+      }
+      if(document.body&&document.body.classList&&
+         document.body.classList.contains('apnav')){
+        try{ if(typeof window.apNav==='function') window.apNav(false); }catch(e){}
+        try{ document.body.classList.remove('apnav'); }catch(e){}
+        return true;                                       /* القائمة */
+      }
+      return false;
+    }
+
+    /* ---------- native back entry point (APK 5.0) ---------- */
+    window.__abmBack=function(){
+      try{
+        diag('back1144');
+        if(loginVis()) return false;
+        if(closeLayer()){ diag('backLayer'); return true; }
+        if(navStack.length>1){
+          navStack.pop();
+          applyNav(navStack[navStack.length-1]||ROOT);
+          diag('backSection');
+          return true;
+        }
+        if(curTab()!==2){
+          applyNav(ROOT);
+          navStack=[ROOT];
+          diag('backRoot');
+          return true;
+        }
+        return false;   /* دفتر اليومية, nothing open: native closes («يقفله عادي») */
+      }catch(e){ return false; }
+    };
+    window.__abmMob1144Stack=function(){
+      return navStack.map(function(e){ return e.fn+'('+e.args.join(',')+')'; });
+    };
+
+    /* ---------- dialog restructure: footer row + time/date row -------- */
+    function footWrap(sh){
+      try{
+        if(sh.querySelector(':scope > .abm-foot')) return;
+        var go=null,cx=null;
+        for(var j=0;j<sh.children.length;j++){
+          var c=sh.children[j];
+          if(c.classList&&c.classList.contains('go')) go=c;
+          if(c.classList&&c.classList.contains('cx')) cx=c;
+        }
+        if(!go||!cx) return;
+        var f=document.createElement('div');
+        f.className='abm-foot';
+        sh.insertBefore(f,go);
+        f.appendChild(go); f.appendChild(cx);   /* same elements/handlers */
+      }catch(e){}
+    }
+    function dtWrap(sh){
+      try{
+        if(sh.querySelector(':scope > .abm-dtrow')) return;
+        var kids=[].slice.call(sh.children), ti=-1, di=-1, i, c;
+        for(i=0;i<kids.length;i++){
+          c=kids[i];
+          if(c.id==='jtw'||(c.tagName==='INPUT'&&c.type==='time')) ti=i;
+          if(c.id==='jdt'||(c.tagName==='INPUT'&&c.type==='date')) di=i;
+        }
+        if(ti<0||di<0||di<ti) return;
+        function labelBefore(idx){
+          var p=kids[idx-1];
+          return (p&&p.tagName==='LABEL')?p:null;
+        }
+        var tLab=labelBefore(ti), dLab=labelBefore(di);
+        var row=document.createElement('div'); row.className='abm-dtrow';
+        var colT=document.createElement('div'); colT.className='abm-dtcol';
+        var colD=document.createElement('div'); colD.className='abm-dtcol';
+        sh.insertBefore(row,tLab||kids[ti]);
+        if(tLab) colT.appendChild(tLab);
+        colT.appendChild(kids[ti]);
+        if(dLab) colD.appendChild(dLab);
+        colD.appendChild(kids[di]);
+        var extra=kids[di+1];
+        if(extra&&(extra.id==='jdts'||(extra.className&&
+           String(extra.className).indexOf('dts')>-1))) colD.appendChild(extra);
+        row.appendChild(colT); row.appendChild(colD);
+      }catch(e){}
+    }
+    /* zoom-fit safety net: scale a taller dialog to the visible height
+       instead of scrolling (normal compact dialogs need no scaling) */
+    function fit(sh){
+      try{
+        if(!vis(sh)) return;
+        var avail=((window.visualViewport&&visualViewport.height)||
+                   window.innerHeight||850)-18;
+        var cur=parseFloat(sh.getAttribute('data-abm-zoom')||'1')||1;
+        var rectH=sh.getBoundingClientRect().height;
+        var natural=rectH/cur;
+        var want=natural>avail?Math.max(0.68,avail/natural):1;
+        if(Math.abs(want-cur)>0.01){
+          sh.style.zoom=want<1?String(want):'';
+          sh.setAttribute('data-abm-zoom',String(want));
+        }
+      }catch(e){}
+    }
+    function tidy(){
+      try{
+        var sheets=document.querySelectorAll(
+          '.modal .sheet, .dlgw .dlgc, .itmw .itmc');
+        for(var i=0;i<sheets.length;i++){
+          footWrap(sheets[i]);
+          dtWrap(sheets[i]);
+          fit(sheets[i]);
+        }
+      }catch(e){}
+    }
+    try{
+      document.addEventListener('click',function(){
+        setTimeout(tidy,60); setTimeout(tidy,300);
+      },true);
+      document.addEventListener('focusin',function(){
+        setTimeout(tidy,120); setTimeout(tidy,350);
+      });
+      if(window.visualViewport){
+        visualViewport.addEventListener('resize',function(){ setTimeout(tidy,60); });
+      }
+    }catch(e){}
+    setInterval(tidy,400);
+    setTimeout(tidy,300);
+    diag('init1144');
   }catch(e){}
 })();
