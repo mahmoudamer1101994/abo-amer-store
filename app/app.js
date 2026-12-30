@@ -4166,7 +4166,10 @@ xlsx/xlsx.mjs:
     b.textContent=money(w.bal)+' ج';
     var f=document.createElement('div'); f.className='abm-vc-foot';
     f.style.cssText='display:flex;gap:4px;justify-content:center;font-size:9.5px;font-weight:900;line-height:1.15;margin-top:1px;color:#334155';
-    f.innerHTML='<span class="abm-vc-dep" style="color:#0f766e">إيداع '+money(w.dep)+'</span><span class="abm-vc-wd" style="color:#b45309">سحب '+money(w.wd)+'</span>';
+    var mob1140=false; try{ mob1140=! /Electron/i.test(String(navigator.userAgent||'')) && window.matchMedia && matchMedia('(max-width:760px)').matches; }catch(e){}
+    f.innerHTML=mob1140
+      ? '<span class="abm-vc-dep">اتحول '+money(w.dep)+'</span><span class="abm-vc-wd">اتسحب '+money(w.wd)+'</span>'
+      : '<span class="abm-vc-dep" style="color:#0f766e">إيداع '+money(w.dep)+'</span><span class="abm-vc-wd" style="color:#b45309">سحب '+money(w.wd)+'</span>';
     var lb=document.createElement('div'); lb.className='abm-vc-lbl'; lb.textContent='رصيد المحفظة';
     c.appendChild(t); c.appendChild(lb); c.appendChild(b); c.appendChild(f);
     c.style.cursor='pointer';
@@ -4204,12 +4207,24 @@ xlsx/xlsx.mjs:
       if(!dCard) return;
       var ws=(typeof window.__abmVcWallets==='function')?window.__abmVcWallets():[];
       if(!ws.length) return;
+      /* v1140 mobile only: SIM cards side by side at the top of the totals
+         (under سجل العمليات), Mahmoud first (right in RTL). PC/Electron and
+         wide screens keep the exact previous behaviour. */
+      var mob1140=false; try{ mob1140=! /Electron/i.test(String(navigator.userAgent||'')) && window.matchMedia && matchMedia('(max-width:760px)').matches; }catch(e){}
+      if(mob1140) ws=ws.slice().sort(function(x,y){ return (/محمود/.test(String(y.name||''))?1:0)-(/محمود/.test(String(x.name||''))?1:0); });
       var mine=[].slice.call(jt.querySelectorAll('[data-abm-vc]'));
       var same=mine.length===ws.length && mine.every(function(c,i){ return c.getAttribute('data-w')===String(ws[i].n); });
       if(!same){
         mine.forEach(function(c){ try{ c.remove(); }catch(e){} });
-        var ref=dCard;
-        ws.forEach(function(w){ ref.parentNode.insertBefore(card(w), ref); });
+        if(mob1140){
+          var anchor=jt.firstChild;
+          ws.forEach(function(w){ jt.insertBefore(card(w), anchor); });
+        }else{
+          var ref=dCard;
+          ws.forEach(function(w){ ref.parentNode.insertBefore(card(w), ref); });
+        }
+        dCard.remove();
+      }else if(mob1140 && dCard){
         dCard.remove();
       }
       [].slice.call(jt.querySelectorAll('.wc')).forEach(function(c){
@@ -4339,7 +4354,7 @@ xlsx/xlsx.mjs:
           else if(key==='__mobOut' && typeof doOut==='function') doOut();
           else if(key==='__mobAbout'){
             var d=document.createElement('div'); d.id='abmMobAbout';
-            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1139</p>'+
+            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1140</p>'+
               '<div class="row"><button type="button">تمام</button></div>';
             d.querySelector('button').onclick=function(){ d.remove(); };
             document.body.appendChild(d);
