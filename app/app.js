@@ -4205,6 +4205,13 @@ xlsx/xlsx.mjs:
       var jt=document.getElementById('jt'); if(!jt) return;
       var dCard=jt.querySelector('.wc[data-k="d"]');
       if(!dCard) return;
+      /* v1150 mobile: remove legacy Vodafone totals nodes outright (the red
+         #cvvc card + the no-data-k V card) so they cannot flash between
+         base renders; CSS in index.html hides them from first paint too. */
+      var mob1150=false; try{ mob1150=! /Electron/i.test(String(navigator.userAgent||'')) && window.matchMedia && matchMedia('(max-width:760px)').matches; }catch(e){}
+      if(mob1150){
+        [].slice.call(jt.querySelectorAll('#cvvc,.wc:not([data-k]):not([data-abm-vc])')).forEach(function(c){ try{ c.remove(); }catch(e){} });
+      }
       var ws=(typeof window.__abmVcWallets==='function')?window.__abmVcWallets():[];
       if(!ws.length) return;
       /* v1140 mobile only: SIM cards side by side at the top of the totals
@@ -4261,7 +4268,7 @@ xlsx/xlsx.mjs:
     function curV(){ try{var s=document.querySelector('script[src*="app.js"]');
       var m=s&&String(s.getAttribute('src')||'').match(/v=(\d+)/); return m?m[1]:null;}catch(e){return null;} }
     function doUpdate(){
-      var done=function(){ try{location.reload();}catch(e){} };
+      var done=function(){ try{location.replace(location.pathname+'?src=app&u='+Date.now());}catch(e){ try{location.reload();}catch(e2){} } };
       Promise.resolve()
         .then(function(){ return window.caches?caches.keys().then(function(k){
           return Promise.all(k.map(function(x){return caches.delete(x);}));}):0; })
@@ -4355,7 +4362,7 @@ xlsx/xlsx.mjs:
           else if(key==='__mobOut' && typeof doOut==='function') doOut();
           else if(key==='__mobAbout'){
             var d=document.createElement('div'); d.id='abmMobAbout';
-            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1149</p>'+
+            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1150</p>'+
               '<div class="row"><button type="button">تمام</button></div>';
             d.querySelector('button').onclick=function(){ d.remove(); };
             document.body.appendChild(d);
