@@ -4355,7 +4355,7 @@ xlsx/xlsx.mjs:
           else if(key==='__mobOut' && typeof doOut==='function') doOut();
           else if(key==='__mobAbout'){
             var d=document.createElement('div'); d.id='abmMobAbout';
-            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1146</p>'+
+            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1147</p>'+
               '<div class="row"><button type="button">تمام</button></div>';
             d.querySelector('button').onclick=function(){ d.remove(); };
             document.body.appendChild(d);
@@ -5157,5 +5157,27 @@ xlsx/xlsx.mjs:
     setInterval(tidy,400);
     setTimeout(tidy,300);
     diag('init1144');
+  }catch(e){}
+})();
+
+/* ABM mobile 1147: Vodafone «إلغاء» guarantee. Event-driven only (one
+   capture click listener, no intervals/observers): tapping إلغاء in the
+   Vodafone dialog always closes it without saving, in سحب and إيداع and
+   after tab switches, even if the inline handler is ever shadowed.
+   Phone only, PC untouched. */
+(function(){
+  try{
+    if(window.__abmMob1147) return; window.__abmMob1147=true;
+    if(/Electron/i.test(String(navigator.userAgent||''))) return;
+    if(!window.matchMedia || !matchMedia('(max-width:760px)').matches) return;
+    document.addEventListener('click',function(ev){
+      try{
+        var t=ev&&ev.target;
+        var btn=(t&&t.closest)?t.closest('#vm .cx'):null;
+        if(!btn) return;
+        var vm=document.getElementById('vm');
+        if(vm) vm.className='modal';
+      }catch(e){}
+    },true);
   }catch(e){}
 })();
