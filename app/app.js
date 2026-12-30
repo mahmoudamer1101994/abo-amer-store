@@ -4355,7 +4355,7 @@ xlsx/xlsx.mjs:
           else if(key==='__mobOut' && typeof doOut==='function') doOut();
           else if(key==='__mobAbout'){
             var d=document.createElement('div'); d.id='abmMobAbout';
-            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1142</p>'+
+            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1143</p>'+
               '<div class="row"><button type="button">تمام</button></div>';
             d.querySelector('button').onclick=function(){ d.remove(); };
             document.body.appendChild(d);
@@ -4534,9 +4534,17 @@ xlsx/xlsx.mjs:
       return null;
     }
 
+    function diag(k){
+      try{
+        var d=JSON.parse(localStorage.getItem('abmBackDiag')||'{}');
+        d[k]=(d[k]||0)+1; d.at=Date.now();
+        localStorage.setItem('abmBackDiag',JSON.stringify(d));
+      }catch(e){}
+    }
     function pushEntry(entry){
       stack.push(entry); forward=[];
-      try{ history.pushState({abm1142:1,ov:1,tab:curTab(),i:stack.length-1},''); }catch(e){}
+      try{ history.pushState({abm1142:1,ov:1,tab:curTab(),i:stack.length-1},''); diag('push'); }
+      catch(e){ diag('pushErr'); }
     }
     function lastSection(){
       for(var i=stack.length-1;i>=0;i--){
@@ -4662,6 +4670,7 @@ xlsx/xlsx.mjs:
     }catch(e){}
 
     window.addEventListener('popstate',function(ev){
+      diag('pop');
       try{
         var st=(ev&&ev.state)||{};
         if(suppress>0){ suppress--; return; }
@@ -4787,7 +4796,89 @@ xlsx/xlsx.mjs:
       mo.observe(document.body,{childList:true,subtree:true,attributes:true,
         attributeFilter:['class','style']});
     }catch(e){}
-    setInterval(checkLayer,600);
+    /* v1143 self-healing watcher. On Mahmoud's phone (v1142) back closed
+       the app from both a dialog and a tab: no usable history entry existed
+       at press time, although wrapped-nav + observer pushes passed stub
+       tests. Whatever path he actually took (unwrapped handler, observer
+       miss, entry popped by a flicker), this poll + click capture re-checks
+       the real visible state every 300ms and pushes an entry if a layer is
+       open or a non-root section is showing while the stack top is root.
+       Root journal with nothing open still exits normally (no guard trap). */
+    function heal(){
+      try{
+        footWrap();
+        if(applying||loginVis()) return;
+        checkLayer();
+        var layer=layerInfo();
+        var top=stack[stack.length-1];
+        if(!layer&&top&&top.k==='root'){
+          var t=curTab();
+          if(t!==2) pushEntry({k:'section',fn:'cvGo',args:[t],heal:1});
+        }
+      }catch(e){}
+    }
+    /* compact dialogs: wrap حفظ/إلغاء into a sticky footer (same elements,
+       handlers untouched) so both stay visible above the nav bar */
+    function footWrap(){
+      try{
+        var sheets=document.querySelectorAll('.modal .sheet, .dlgw .dlgc, .itmw .itmc');
+        for(var i=0;i<sheets.length;i++){
+          var sh=sheets[i];
+          if(sh.querySelector(':scope > .abm-foot')) continue;
+          var go=null,cx=null;
+          for(var j=0;j<sh.children.length;j++){
+            var c=sh.children[j];
+            if(c.classList&&c.classList.contains('go')) go=c;
+            if(c.classList&&c.classList.contains('cx')) cx=c;
+          }
+          if(!go||!cx) continue;
+          var f=document.createElement('div');
+          f.className='abm-foot';
+          sh.insertBefore(f,go);
+          f.appendChild(go); f.appendChild(cx);
+        }
+      }catch(e){}
+    }
+    /* keyboard: track visual viewport height for dialog max-height */
+    function vvH(){
+      try{
+        var h=(window.visualViewport&&visualViewport.height)||window.innerHeight;
+        if(h) document.documentElement.style.setProperty('--abm-vvh',h+'px');
+      }catch(e){}
+    }
+    try{
+      if(window.visualViewport){
+        visualViewport.addEventListener('resize',vvH);
+        visualViewport.addEventListener('scroll',vvH);
+      }
+      vvH();
+      document.addEventListener('focusin',function(ev){
+        try{
+          var t=ev.target;
+          if(t&&t.closest&&t.closest('.modal')){
+            setTimeout(function(){
+              try{ t.scrollIntoView({block:'center'}); }catch(e){}
+            },280);
+          }
+        }catch(e){}
+      });
+      document.addEventListener('click',function(){
+        setTimeout(heal,140); setTimeout(heal,480);
+      },true);
+    }catch(e){}
+    /* exposed for a future APK native-back delegation */
+    window.__abmBack=function(){
+      try{
+        var layer=layerInfo();
+        if(layer){ ignoreCloseUntil=Date.now()+900; layer.close(); lastLayerSig=''; return true; }
+        if(stack.length>1){ history.back(); return true; }
+      }catch(e){}
+      return false;
+    };
+    window.__abmMob1143=true;
+    diag('init');
+    setInterval(heal,300);
+    setTimeout(heal,500);
     setTimeout(checkLayer,700);
   }catch(e){}
 })();
