@@ -4234,7 +4234,7 @@ xlsx/xlsx.mjs:
     }catch(e){}
   }
   window.__abmVcCards=build;
-  [300,800,1600,3000,6000].forEach(function(t){ setTimeout(build,t); });
+  [0,80,200,400,800,1600,3000,6000].forEach(function(t){ setTimeout(build,t); });
   setInterval(function(){try{var _s=document.body.innerHTML.length+'|'+document.querySelectorAll('.apri,.shrow,.card,.wc').length;if(window.__abmSig===_s)return;window.__abmSig=_s;}catch(e){}try{build();}catch(e){}},900);
   
 })();
@@ -4355,7 +4355,7 @@ xlsx/xlsx.mjs:
           else if(key==='__mobOut' && typeof doOut==='function') doOut();
           else if(key==='__mobAbout'){
             var d=document.createElement('div'); d.id='abmMobAbout';
-            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1148</p>'+
+            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1149</p>'+
               '<div class="row"><button type="button">تمام</button></div>';
             d.querySelector('button').onclick=function(){ d.remove(); };
             document.body.appendChild(d);

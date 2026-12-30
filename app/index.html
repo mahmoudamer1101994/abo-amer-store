@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="theme-color" content="#0b4f4a">
+<style id="abmMob1149">
+/* ABM mobile 1149: no legacy Vodafone flash (phone widths only, PC untouched).
+   The base render paints legacy totals cards first (#cvvc red «شريحة حسن»
+   card + data-k="d" «شريحة محمود» card at the bottom); the correct green
+   side-by-side SIM pair is built later by __abmVcCards once wallet data is
+   ready (~2s on Mahmoud's phone), so the old layout flashed on every open.
+   Hide the legacy cards from the very first paint; the pair replaces them.
+   Note: #cvvc sums ALL wallets but is titled «شريحة حسن» (legacy mislabel),
+   which is why its سحب total differed from the per-SIM pair. */
+@media (max-width:760px){
+ html body #jt #cvvc,html body #jt .wc[data-k="d"],
+ html body #jt .wc:not([data-k]):not([data-abm-vc]){display:none!important}
+}
+</style>
 <style id="apxearly">
 html,body{background:var(--apxbg,#0a1a3f)!important}
 #login{display:none}
@@ -2394,7 +2408,7 @@ html body #csp .cdok,html body #csp .cdclr{height:40px;font-size:14.5px;border-r
 .cqind{font-size:12px;font-weight:800;color:#0f766e;margin-right:auto}
 html body .apxov{z-index:100000!important}
 html body .apxov .apxc{box-shadow:0 18px 44px rgba(0,0,0,.55)!important}
-</style><script src="app.js?v=1148"></script>
+</style><script src="app.js?v=1149"></script>
 <script>/* v691: زر X لإغلاق قايمة سداد مديونيات على الموبايل */
 (function(){
   function want(){ try { return window.matchMedia('(max-width:760px)').matches; } catch(e){ return false; } }
