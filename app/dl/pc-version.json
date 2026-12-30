@@ -1,13 +1,13 @@
 {
- "version": "2.4.130",
+ "version": "2.4.131",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.130.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.130.asar",
- "asar_sha256": "3db0e192b0d8ab88c73e4a92585c4d4051984ccfe4573d8a7bbfe2a98843883b",
- "asar_size": 4979483,
- "notes": "2.4.130: طباعة ملصقات الباركود مظبوطة — العدد المطلوب بالحرف من غير ملصق فاضي ولا زيادة في الآخر، والسطر اللي تحت مش مقصوص، ومعايرة إزاحة من إعدادات الطباعة.",
- "updated": "2026-12-30T16:13:51Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.131.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.131.asar",
+ "asar_sha256": "802ef5a3cfd2837ed696348393abb4c38690f2da3aff8a361d73dcc917c204a2",
+ "asar_size": 4985025,
+ "notes": "2.4.131: ملصقات الباركود بالعدد المطلوب بالحرف — مفيش ملصق زيادة في الآخر فيه خط.",
+ "updated": "2026-12-30T16:25:00Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1612,
+ "web_version": 1613,
  "web_files": []
 }
