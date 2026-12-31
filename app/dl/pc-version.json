@@ -1,13 +1,13 @@
 {
- "version": "2.4.147",
+ "version": "2.4.148",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.147.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.147.asar",
- "asar_sha256": "e6c9c36b8f7da418bf9b4118d4b3a3f18ee106d541a47ac4746a3c5b08e86c6b",
- "asar_size": 5238465,
- "notes": "2.4.147: دفتر اليومية اتحذف شكله القديم واتبنى من جديد زي المقترح بالظبط وبنفس ترتيبه — كروت الملخص الخمسة، أزرار العمليات، وإجماليات اليوم بكرتي فودافون كاش سحب/إيداع الغامقين. نفس البيانات والضغطات ومنطق الحسابات من غير تغيير، وتصميم خفيف من غير لاج.",
- "updated": "2026-12-31T16:20:53Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.148.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.148.asar",
+ "asar_sha256": "66db176ceb5d3d1b8bee09f36f33b6499b27a21e54c191a4dd2e83b7b2269a24",
+ "asar_size": 5242477,
+ "notes": "2.4.148: إصلاح أرصدة المحافظ وأرقام العمليات في دفتر اليومية — البيانات بتتحدث أول ما توصل ولو اتأخرت بيظهر جاري التحميل بدل أصفار، وإجمالي فودافون كاش بيتحسب من الشريحتين، والأيقونات بقت زي المقترح بالظبط.",
+ "updated": "2026-12-31T16:36:16Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1629,
+ "web_version": 1630,
  "web_files": []
 }
