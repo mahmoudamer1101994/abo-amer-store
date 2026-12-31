@@ -1,13 +1,13 @@
 {
- "version": "2.4.146",
+ "version": "2.4.147",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.146.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.146.asar",
- "asar_sha256": "84aeb38b96ef9f7fcc8fbf63c3cbbdbdccb77063d97cd705a60d79a042b8fccc",
- "asar_size": 5220140,
- "notes": "2.4.146: دفتر اليومية زي المقترح بالظبط — كروت ملخص بيضا بدايرة أيقونة زمردية كبيرة وأرقام كبيرة، أزرار عمليات ببلاطة أيقونة ووصف وسهم، إجماليات اليوم بنفس الشكل، والشريط اللي فوق أسماؤه كاملة من غير قصّ. تصميم خفيف من غير لاج، ونفس منطق الحسابات والبيانات من غير تغيير.",
- "updated": "2026-12-31T16:09:04Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.147.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.147.asar",
+ "asar_sha256": "e6c9c36b8f7da418bf9b4118d4b3a3f18ee106d541a47ac4746a3c5b08e86c6b",
+ "asar_size": 5238465,
+ "notes": "2.4.147: دفتر اليومية اتحذف شكله القديم واتبنى من جديد زي المقترح بالظبط وبنفس ترتيبه — كروت الملخص الخمسة، أزرار العمليات، وإجماليات اليوم بكرتي فودافون كاش سحب/إيداع الغامقين. نفس البيانات والضغطات ومنطق الحسابات من غير تغيير، وتصميم خفيف من غير لاج.",
+ "updated": "2026-12-31T16:20:53Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1628,
+ "web_version": 1629,
  "web_files": []
 }
