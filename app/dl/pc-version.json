@@ -1,13 +1,13 @@
 {
- "version": "2.4.144",
+ "version": "2.4.145",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.144.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.144.asar",
- "asar_sha256": "5c76d58355bb0d53c89a75edcb476f0b8b6970ae132d5d69e73ffc0e06925eb3",
- "asar_size": 5191291,
- "notes": "2.4.144: البحث السريع اتنقل من تحت الشريط الجانبي للشريط اللي فوق قبل الإعدادات على طول (بين النسخ الاحتياطي والإعدادات)، ونسخة واحدة بس. شاشة الترحيب بتفضل لحد ما الشريط اللي فوق يكمل بالبحث السريع والإعدادات والبيانات توصل. نفس منطق الحسابات من غير تغيير.",
- "updated": "2026-12-31T15:34:03Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.145.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.145.asar",
+ "asar_sha256": "69961ff4a06a6665a26420f4ac43689e22e1fcb74084a1892dfcb51bc5afd887",
+ "asar_size": 5208231,
+ "notes": "2.4.145: شكل جديد أخضر غامق ودهبي للبرنامج كله — الشريط اللي فوق مدمج (مش كبير) قبل الإعدادات البحث السريع، الهيدر، دفتر اليومية فاتح بكروت بيضا، وكل النوافذ والتبويبات بنفس الشكل. تصميم خفيف من غير لاج. نفس منطق الحسابات والبيانات من غير تغيير.",
+ "updated": "2026-12-31T15:57:42Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1626,
+ "web_version": 1627,
  "web_files": []
 }
