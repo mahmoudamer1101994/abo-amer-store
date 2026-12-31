@@ -1,13 +1,13 @@
 {
- "version": "2.4.151",
+ "version": "2.4.152",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.151.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.151.asar",
- "asar_sha256": "31adca26bcc79a154629dbe6665d5191e9c34c37a3ee181fa90e04b2d7091508",
- "asar_size": 5070208,
- "notes": "2.4.151: رصيد أول المدة بتاع البضاعة زي المقترح، كل نوافذ دفتر اليومية بالثيم الأخضر والدهبي من أول لحظة من غير وميض، واللوجو الجديد في الهيدر والترحيب والدخول والطباعة والأيقونة.",
- "updated": "2026-12-31T17:11:02Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.152.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.152.asar",
+ "asar_sha256": "3a29ee7d0b7a6c81925f4bc98074bfa8dc2755ff87b2b8616a9aecb56a5c9565",
+ "asar_size": 5267041,
+ "notes": "2.4.152: اللوجو المعتمد في الهيدر والترحيب والدخول بدون قص، تفاصيل الإجماليات فاتحة بنص واضح، الشريحة المختارة مميزة بدون رعشة، سجل المدينين والإعدادات زي المقترحات المعتمدة بدون رعشة.",
+ "updated": "2026-12-31T17:36:47Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1633,
+ "web_version": 1634,
  "web_files": []
 }
