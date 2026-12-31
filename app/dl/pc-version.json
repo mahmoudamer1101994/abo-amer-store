@@ -1,13 +1,13 @@
 {
- "version": "2.4.150",
+ "version": "2.4.151",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.150.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.150.asar",
- "asar_sha256": "56b78f16dccd624ad1786a62135af5f9d3c795fb90d75afdb4c796ad1dec7f6f",
- "asar_size": 5305626,
- "notes": "2.4.150: أرقام الأرضي زي ما هي بلمسة ألوان أخضر/دهبي، وسجل المدينين والإعدادات والورديات بالشكل الأخضر الفاتح المعتمد. رصيد أول المدة زي ما هو.",
- "updated": "2026-12-31T17:04:46Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.151.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.151.asar",
+ "asar_sha256": "31adca26bcc79a154629dbe6665d5191e9c34c37a3ee181fa90e04b2d7091508",
+ "asar_size": 5070208,
+ "notes": "2.4.151: رصيد أول المدة بتاع البضاعة زي المقترح، كل نوافذ دفتر اليومية بالثيم الأخضر والدهبي من أول لحظة من غير وميض، واللوجو الجديد في الهيدر والترحيب والدخول والطباعة والأيقونة.",
+ "updated": "2026-12-31T17:11:02Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1632,
+ "web_version": 1633,
  "web_files": []
 }
