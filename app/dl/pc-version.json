@@ -1,13 +1,13 @@
 {
- "version": "2.4.139",
+ "version": "2.4.140",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.139.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.139.asar",
- "asar_sha256": "382aed5acc7e4ab36792d318497fd932e4496b0f41f374358fa348b08694ee80",
- "asar_size": 5166849,
- "notes": "2.4.139: فاتورة المشتريات بشكل التصميم الجديد (عنوان فاتورة المشتريات فوق واضح، اختيار المورد ورقم فاتورة المورد وتاريخ الفاتورة ورقم فاتورة الشراء التلقائي ومسودة جديدة، جدول بالكمية وسعر الشراء وسعر البيع والمخزون الحالي، لوحة بيانات المورد برصيده وآخر عمليات الشراء، إجماليات بالمتبقي للمورد الذهبي وطريقة الدفع للمورد) مالية النافذة ومن غير الأكثر مبيعًا، وعنوان فاتورة المبيعات فوق شاشتها والساعة 12 ساعة بص/م. نفس منطق الحسابات والمخزون من غير تغيير.",
- "updated": "2026-12-31T14:38:48Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.140.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.140.asar",
+ "asar_sha256": "f12c612609dee195ad4ec513bc62ff8be872b7731e222efd20af2cbf7986bcd0",
+ "asar_size": 5169673,
+ "notes": "2.4.140: قفل فاتورة المبيعات أو المشتريات أو القوائم أو المرتجعات يرجعك على دفتر اليومية على طول من غير الشاشة اللي كانت بتظهر بكروت مقصوصة وفراغ، والتاريخ في شريط فاتورة المبيعات بقى ظاهر بوضوح بخط أخضر غامق كبير على أبيض والساعة 12 ساعة. نفس منطق الحسابات والمخزون من غير تغيير.",
+ "updated": "2026-12-31T14:48:24Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1621,
+ "web_version": 1622,
  "web_files": []
 }
