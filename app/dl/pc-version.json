@@ -1,13 +1,13 @@
 {
- "version": "2.4.142",
+ "version": "2.4.143",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.142.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.142.asar",
- "asar_sha256": "29c1e5f844f414880ece8f2e7f8c038364a5824cb041a975ca605cf1903d0899",
- "asar_size": 5187618,
- "notes": "2.4.142: شاشة الترحيب بتفضل لحد ما البيانات الحقيقية توصل والشكل يثبت، فدفتر اليومية يظهر جاهز مرة واحدة من غير أصفار ولا وميض، وبحد أقصى للانتظار لو النت بطيء. البحث السريع بقى في الشريط اللي فوق قبل الإعدادات، وتقرير آخر اليوم بقى جوه التقارير (F9 شغال زي ما هو). نفس منطق الحسابات من غير تغيير.",
- "updated": "2026-12-31T15:19:53Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.143.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.143.asar",
+ "asar_sha256": "9cbba8401d0fdbfaf4a9138fee717cf1704c5a3ce89c8e4623828cffafdc78c5",
+ "asar_size": 5190800,
+ "notes": "2.4.143: البحث السريع بقى في الشريط اللي فوق قبل الإعدادات على طول (مش زر لوحده في الهيدر)، وشاشة الترحيب بتفضل لحد ما الشريط اللي فوق يكمل ويثبت والبيانات توصل، فيظهر البرنامج جاهز مرة واحدة من غير ما الشريط يتكوّن حتة حتة. تقرير آخر اليوم جوه التقارير زي ما هو. نفس منطق الحسابات من غير تغيير.",
+ "updated": "2026-12-31T15:27:07Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1624,
+ "web_version": 1625,
  "web_files": []
 }
