@@ -1,13 +1,13 @@
 {
- "version": "2.4.133",
+ "version": "2.4.134",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.133.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.133.asar",
- "asar_sha256": "c5fa267389d69eb6f14572d0eb195c2c9964283ba8af74a5a2dd155a1060e21e",
- "asar_size": 4993266,
- "notes": "2.4.133: كروت الأقسام (المنتجات/المبيعات/المشتريات/الموردين) بتظهر مظبوطة من أول لحظة من غير قص ولا فراغ، وشاشة الأصناف منسقة من غير سعر الجملة والضمان والحد الأدنى (القيم المحفوظة زي ما هي).",
- "updated": "2026-12-30T16:44:26Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.134.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.134.asar",
+ "asar_sha256": "89a8fd09402e47181a1ea9334e8a36535d65759257c1a7348a13de92008582a1",
+ "asar_size": 5056250,
+ "notes": "2.4.134: شاشات جديدة بأخضر ودهبي — فاتورة مبيعات (بحث وباركود، الأكثر مبيعًا، إجمالي ومدفوع ومتبقي، دفع نقدًا/فودافون كاش/آجل، حفظ وطباعة وتعليق)، قائمة فواتير المبيعات، فاتورة مشتريات (بيانات المورد ورصيده، حفظ يضيف للمخزون)، وقائمة فواتير المشتريات. نفس منطق الحسابات والمخزون من غير تغيير.",
+ "updated": "2026-12-31T05:17:30Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1615,
+ "web_version": 1616,
  "web_files": []
 }
