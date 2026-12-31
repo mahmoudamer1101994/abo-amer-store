@@ -1,13 +1,13 @@
 {
- "version": "2.4.148",
+ "version": "2.4.149",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.148.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.148.asar",
- "asar_sha256": "66db176ceb5d3d1b8bee09f36f33b6499b27a21e54c191a4dd2e83b7b2269a24",
- "asar_size": 5242477,
- "notes": "2.4.148: إصلاح أرصدة المحافظ وأرقام العمليات في دفتر اليومية — البيانات بتتحدث أول ما توصل ولو اتأخرت بيظهر جاري التحميل بدل أصفار، وإجمالي فودافون كاش بيتحسب من الشريحتين، والأيقونات بقت زي المقترح بالظبط.",
- "updated": "2026-12-31T16:36:16Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.149.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.149.asar",
+ "asar_sha256": "ba171fa43155fa92611eea193fcf841a01e3166ca6d2a6780fa25a5fa108ef1b",
+ "asar_size": 5289910,
+ "notes": "2.4.149: سجل العمليات والأصناف والأسعار زي المقترحات المعتمدة بالظبط، نوافذ عمليات دفتر اليومية بالشكل الفاتح الأخضر/الدهبي، وأرقام دفتر اليومية بتتقرا من حالة البرنامج مباشرة مع رجوع للعرض الأصلي لو اتأخرت.",
+ "updated": "2026-12-31T16:51:09Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1630,
+ "web_version": 1631,
  "web_files": []
 }
