@@ -2474,7 +2474,7 @@ html body #jv#jv#jv .wc.wc.wc button *,html body #jv#jv#jv .wc.wc.wc .wn *{color
 }
 
 </style>
-<script src="app.js?v=1156"></script>
+<script src="app.js?v=1157"></script>
 <script>/* v691: زر X لإغلاق قايمة سداد مديونيات على الموبايل */
 (function(){
   function want(){ try { return window.matchMedia('(max-width:760px)').matches; } catch(e){ return false; } }
@@ -6066,5 +6066,11 @@ html body #aprail#aprail#aprail#aprail#aprail#aprail .apri.apri.apri.apri.apri.o
 html body #ics#ics#ics::before,html body #ics#ics#ics::after,html body #grp#grp#grp::before{content:none!important;display:none!important}
 html body #jwi#jwi#jwi#jwi .wc.wc.wc .wsi.wsi,html body #jwi#jwi#jwi#jwi .wc.wc.wc .wso.wso,html body #jwi#jwi#jwi#jwi .wc.wc.wc .wsi.wsi i,html body #jwi#jwi#jwi#jwi .wc.wc.wc .wso.wso i,html body #jtc#jtc#jtc#jtc .wc.wc.wc .wnote.wnote{color:#04382a!important}
 html body #jdbox#jdbox#jdbox label{color:#04382a!important}
+}
+</style>
+<style id="abm1157css">
+/* ABM mobile v1157: summary balances white on emerald. Root cause: wallet balance is a plain <b> inside .wbr (class ph only when unset) and vault balance a plain <b> in #sf, so v1155 b.ph missed them and v1154 darkened every <b>; total/drawer stayed white via inline style. Scope: summary strip #jwl only - totals grid #jt white cards untouched. Phone only. */
+@media(max-width:760px){
+html body #jwl#jwl#jwl#jwl#jwl .wc.wc.wc.wc.wc b,html body #wl#wl#wl#wl#wl .wc.wc.wc.wc.wc .wbr.wbr b{color:#fff!important;text-shadow:none!important}
 }
 </style>
