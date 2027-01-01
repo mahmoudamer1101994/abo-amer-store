@@ -1,13 +1,13 @@
 {
- "version": "2.4.177",
+ "version": "2.4.178",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.177.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.177.asar",
- "asar_sha256": "b78042fd41bf86a47a547898078313893529adfb6bb2ab3c52c7779cf8f3ed6e",
- "asar_size": 5374705,
- "notes": "2.4.177: تخفيف حمل الفتح — مؤقتات الطبقات أهدى وفحوص التوقيع تستنى بعد ظهور الدفتر.",
- "updated": "2027-01-01T09:23:40Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.178.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.178.asar",
+ "asar_sha256": "c5039154859c2571eb93d91a1b7e8d2bf8f76aa82166a868064e93c078a959e7",
+ "asar_size": 5378364,
+ "notes": "2.4.178: إصلاح تداخل أقسام دفتر اليومية والشريط الجانبي — كل التبويبات ظاهرة ومتساوية من غير قص.",
+ "updated": "2027-01-01T09:40:32Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1659,
+ "web_version": 1660,
  "web_files": []
 }
