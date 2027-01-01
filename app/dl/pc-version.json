@@ -1,13 +1,13 @@
 {
- "version": "2.4.183",
+ "version": "2.4.184",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.183.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.183.asar",
- "asar_sha256": "d27953fa8bf962aa750143af4bf013223d0b719c2070b5e9f3386c32aee883d1",
- "asar_size": 4913916,
- "notes": "2.4.183: دفتر اليومية يظهر مكتمل فورًا من صورة محفوظة والبناء الحقيقي يكمل وراها.",
- "updated": "2027-01-01T11:38:20Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.184.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.184.asar",
+ "asar_sha256": "a7e18d9f6b6c1967557747c1b94753f488cf0f5dfab00da523bc2a774838d87c",
+ "asar_size": 4915381,
+ "notes": "2.4.184: كروت الأقسام تظهر كلها من غير قص، وشئون الموظفين اتشالت من الشريط الجانبي.",
+ "updated": "2027-01-01T11:45:42Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1665,
+ "web_version": 1666,
  "web_files": []
 }
