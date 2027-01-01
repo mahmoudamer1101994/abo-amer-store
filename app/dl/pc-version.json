@@ -1,13 +1,13 @@
 {
- "version": "2.4.191",
+ "version": "2.4.192",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.191.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.191.asar",
- "asar_sha256": "a75a9c5b57905d8b697b0254da2d8afa5681e3a4d4b7b2f70d7af97a9c930dff",
- "asar_size": 5003526,
- "notes": "2.4.191: إصلاح فتح الدفتر من غير تكوين ظاهر، هيدر إجماليات الكهرباء زمردي، سداد مديونيات بالمقترح، نوافذ العمليات كاملة في شاشة واحدة، شعار عن البرنامج وتسجيل الخروج، وكل تبويبات الشريط الجانبي ظاهرة ومتساوية.",
- "updated": "2027-01-01T12:44:34Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.192.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.192.asar",
+ "asar_sha256": "272b0fe054a92a7ce01a63457425b2ee37e6207ef4a7cf32ce3c957995f932f9",
+ "asar_size": 5011399,
+ "notes": "2.4.192: كروت دفتر اليومية زي المقترحات المعتمدة بالظبط — ملخص غامق وعمليات وإجماليات بيضاء، الإجماليات ظاهرة فوق الشريط الرفيع، من غير وميض، وأرقام المحل رقمين بس من غير تكرار أو قص.",
+ "updated": "2027-01-01T12:46:13Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1673,
+ "web_version": 1674,
  "web_files": []
 }
