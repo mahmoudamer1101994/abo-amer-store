@@ -2474,7 +2474,7 @@ html body #jv#jv#jv .wc.wc.wc button *,html body #jv#jv#jv .wc.wc.wc .wn *{color
 }
 
 </style>
-<script src="app.js?v=1160"></script>
+<script src="app.js?v=1161"></script>
 <script>/* v691: زر X لإغلاق قايمة سداد مديونيات على الموبايل */
 (function(){
   function want(){ try { return window.matchMedia('(max-width:760px)').matches; } catch(e){ return false; } }
@@ -6264,5 +6264,22 @@ html body #repm#repm#repm .rpg{display:grid!important;grid-template-columns:1fr 
 html body #repm#repm#repm .jbtn{background:#fff!important;background-image:none!important;border:1.5px solid #e0d0a0!important;border-radius:17px!important;color:#04382a!important;min-height:104px!important;box-shadow:0 3px 0 #e3d3a1!important;font-weight:900!important}
 html body #repm#repm#repm .jbtn span{color:#04382a!important;font-size:15px!important}
 html body #repm#repm#repm .jbi{background:#e7f2ea!important;border:1.5px solid #c9a227!important;border-radius:14px!important;font-size:26px!important;padding:9px!important}
+}
+</style>
+<style id="abm1161css">
+/* ABM mobile v1161: contrast root fix. v1160 whitened ops-log card bg but inner text stayed white from saturated-card layer. Phone only. */
+@media(max-width:760px){
+html body #ov#ov#ov#ov #jl .card .name,html body #ov#ov#ov#ov #sl .card .name{color:#04382a!important;text-shadow:none!important}
+html body #ov#ov#ov#ov #jl .card .name span,html body #ov#ov#ov#ov #sl .card .name span{color:#0a5c40!important;text-shadow:none!important}
+html body #ov#ov#ov#ov #jl .card .note,html body #ov#ov#ov#ov #jl .card .pay,html body #ov#ov#ov#ov #jl .card small,html body #ov#ov#ov#ov #jl .card .row>div,html body #ov#ov#ov#ov #sl .card .note,html body #ov#ov#ov#ov #sl .card .pay,html body #ov#ov#ov#ov #sl .card small,html body #ov#ov#ov#ov #sl .card .row>div{color:#33544a!important;text-shadow:none!important}
+html body #ov#ov#ov#ov #jl .card .date,html body #ov#ov#ov#ov #sl .card .date{background:#e7f2ea!important;color:#04382a!important;border:1px solid #c9a227!important;text-shadow:none!important}
+html body #ov#ov#ov#ov #jl .card .acts button,html body #ov#ov#ov#ov #sl .card .acts button{background:#fff!important;color:#04382a!important;border:1.5px solid #c9a227!important;text-shadow:none!important}
+html body #ov#ov#ov#ov #jl .card .acts .b3,html body #ov#ov#ov#ov #sl .card .acts .b3{color:#b91c1c!important;border-color:#f0c4c4!important}
+html body #ov#ov#ov#ov #jl .card .acts .b2:before,html body #ov#ov#ov#ov #jl .card .acts .b3:before,html body #ov#ov#ov#ov #sl .card .acts .b2:before,html body #ov#ov#ov#ov #sl .card .acts .b3:before{color:inherit!important}
+html body #ov#ov#ov#ov #jl .card .row>.amt,html body #ov#ov#ov#ov #sl .card .row>.amt,html body #ov#ov#ov#ov #jl .card .amt,html body #ov#ov#ov#ov #sl .card .amt{color:#fff!important;text-shadow:none!important}
+/* other v1160-whitened lists: inner text dark too */
+html body #dv#dv#dv#dv #list>div .name,html body #dv#dv#dv#dv #list>div span,html body #dv#dv#dv#dv #list>div b,html body #dv#dv#dv#dv #list>div small{color:#04382a!important;text-shadow:none!important}
+html body #itm#itm#itm#itm .itmb>div span,html body #itm#itm#itm#itm .itmb>div b,html body #itm#itm#itm#itm .itmb>div small{color:#04382a!important;text-shadow:none!important}
+html body .lndpage.lndpage.lndpage #lndb>div span,html body .lndpage.lndpage.lndpage #lndb>div b,html body .lndpage.lndpage.lndpage .lnde span,html body .lndpage.lndpage.lndpage .lnde b{color:#04382a!important;text-shadow:none!important}
 }
 </style>
