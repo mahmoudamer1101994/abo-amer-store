@@ -1,13 +1,13 @@
 {
- "version": "2.4.194",
+ "version": "2.4.195",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.194.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.194.asar",
- "asar_sha256": "89d7fff8cf3d699ae0da279c9c38bc4882aa63694daf1dd86b1ca4668bf34f93",
- "asar_size": 5009608,
- "notes": "2.4.194: نوافذ العمليات زي المقترح: هيدر ظاهر وكروت مضغوطة وحفظ وإلغاء باينين في شاشة واحدة، وأزرار الإعدادات ثابتة ظاهرة.",
- "updated": "2027-01-01T12:53:19Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.195.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.195.asar",
+ "asar_sha256": "f4d04db439d14b3d5ea7ef3fa7d98126feae876da35e278485c07893363deefe",
+ "asar_size": 5013695,
+ "notes": "2.4.195: شريط الوردية واحد واضح من غير تكرار، ونافذة الطابعات من غير نص مكرر متداخل.",
+ "updated": "2027-01-01T12:55:02Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1676,
+ "web_version": 1677,
  "web_files": []
 }
