@@ -1,13 +1,13 @@
 {
- "version": "2.4.189",
+ "version": "2.4.190",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.189.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.189.asar",
- "asar_sha256": "23f887e6e854e7104f2b6434e01cf561ed7107857ad21fbd23f7bdd6599577eb",
- "asar_size": 5004446,
- "notes": "2.4.189: إصلاح عيوب الفيديو — كشف الدفتر النهائي فقط، نوافذ العمليات وفودافون وسداد المديونيات في شاشة واحدة، ثبات نص الطابعات والتقارير، شعار واحد بأرقام المحل، فوتر أصغر، خروج واحد، وشعار عن البرنامج الصحيح.",
- "updated": "2027-01-01T12:32:26Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.190.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.190.asar",
+ "asar_sha256": "608290a8786301e516f305b51bde001d2f6a2f0435ff49fdb80b4fa965b4e143",
+ "asar_size": 4996345,
+ "notes": "2.4.190: إلغاء الفوتر نهائيًا بوظائفه من نسخة الكمبيوتر، وإجماليات دفتر اليومية ظاهرة بالكامل من غير فراغ تحتها.",
+ "updated": "2027-01-01T12:39:07Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1671,
+ "web_version": 1672,
  "web_files": []
 }
