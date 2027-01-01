@@ -1,13 +1,13 @@
 {
- "version": "2.4.160",
+ "version": "2.4.161",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.160.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.160.asar",
- "asar_sha256": "f12e39b2741bbbf93e21b0e1540ade204400bd0dd6562a8bd75aa1ddf49368c5",
- "asar_size": 5351050,
- "notes": "2.4.160: الوردية الجديدة اليدوية تصفّر درج الفلوس، ووردية الصبح التلقائية ترحّل رصيد نهاية اليوم.",
- "updated": "2027-01-01T07:10:13Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.161.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.161.asar",
+ "asar_sha256": "6d3606215b20b2bd10293905579be875f4eaa45a0b6657751c0d515fb5ab1cf7",
+ "asar_size": 5361725,
+ "notes": "2.4.161: شريط علوي نضيف من غير تداخل أو قص، وكروت ملخص غامقة أخضر ودهبي زي المقترح التاني من غير فراغات بيضا.",
+ "updated": "2027-01-01T07:22:58Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1642,
+ "web_version": 1643,
  "web_files": []
 }
