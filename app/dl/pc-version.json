@@ -1,13 +1,13 @@
 {
- "version": "2.4.202",
+ "version": "2.4.203",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.202.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.202.asar",
- "asar_sha256": "2fa2b7c9373df4a1319f6fbbc520ed6f22c68646d66c42f647abbf156f0a6a59",
- "asar_size": 5056994,
- "notes": "2.4.202: إصلاح وميض كروت عمليات دفتر اليومية الـ12 من جذره — تحديث الأقسام المتغيرة فقط دون إعادة بناء الكروت.",
- "updated": "2027-01-01T16:21:51Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.203.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.203.asar",
+ "asar_sha256": "336e004caf70ce0be25cb5408ffa614a40077dd6b9382c4485cc9451999eadcd",
+ "asar_size": 5057755,
+ "notes": "2.4.203: علامة إغلاق فاتورة المبيعات والمشتريات بقت ✕ وتقفل وترجع لدفتر اليومية، وإزالة مراقبين قدام على الصفحة كلها وتقليل تكرار المؤقتات للسرعة.",
+ "updated": "2027-01-01T16:25:00Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1684,
+ "web_version": 1685,
  "web_files": []
 }
