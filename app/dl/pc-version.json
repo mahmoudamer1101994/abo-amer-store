@@ -1,13 +1,13 @@
 {
- "version": "2.4.203",
+ "version": "2.4.204",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.203.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.203.asar",
- "asar_sha256": "336e004caf70ce0be25cb5408ffa614a40077dd6b9382c4485cc9451999eadcd",
- "asar_size": 5057755,
- "notes": "2.4.203: علامة إغلاق فاتورة المبيعات والمشتريات بقت ✕ وتقفل وترجع لدفتر اليومية، وإزالة مراقبين قدام على الصفحة كلها وتقليل تكرار المؤقتات للسرعة.",
- "updated": "2027-01-01T16:25:00Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.204.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.204.asar",
+ "asar_sha256": "5ed56716362e95f5ab5b8d8ef415bd5c8c35214f1fe833fb3a10fe9a2b66ac3a",
+ "asar_size": 5058438,
+ "notes": "2.4.204: إزالة وميض فتح النوافذ والإطار الأزرق في الإجماليات من أول فريم بإيقاف رسامين قدام على الكمبيوتر.",
+ "updated": "2027-01-01T16:35:41Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1685,
+ "web_version": 1686,
  "web_files": []
 }
