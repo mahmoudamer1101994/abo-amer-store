@@ -1,13 +1,13 @@
 {
- "version": "2.4.192",
+ "version": "2.4.193",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.192.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.192.asar",
- "asar_sha256": "272b0fe054a92a7ce01a63457425b2ee37e6207ef4a7cf32ce3c957995f932f9",
- "asar_size": 5011399,
- "notes": "2.4.192: كروت دفتر اليومية زي المقترحات المعتمدة بالظبط — ملخص غامق وعمليات وإجماليات بيضاء، الإجماليات ظاهرة فوق الشريط الرفيع، من غير وميض، وأرقام المحل رقمين بس من غير تكرار أو قص.",
- "updated": "2027-01-01T12:46:13Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.193.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.193.asar",
+ "asar_sha256": "0336a6ba3bdc38fe68e534e8f6df6d1d10e156bc7c5be4080eb39b14dd41bb99",
+ "asar_size": 5004816,
+ "notes": "2.4.193: شيل زرار تشخيص من تحت خالص من جذوره، الشريط الأخضر الرفيع بس والإجماليات ظاهرة.",
+ "updated": "2027-01-01T12:47:23Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1674,
+ "web_version": 1675,
  "web_files": []
 }
