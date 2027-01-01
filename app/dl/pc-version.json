@@ -1,13 +1,13 @@
 {
- "version": "2.4.185",
+ "version": "2.4.186",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.185.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.185.asar",
- "asar_sha256": "39c581062a6dc973661d7806d60ad5f48b522a2b60e58969a7e8c82dc760d37e",
- "asar_size": 4915070,
- "notes": "2.4.185: شئون الموظفين اتشالت من مصدر الشريط الجانبي، والشريط ثابت من غير رعشة ولا حاجة تحت الشريط السفلي.",
- "updated": "2027-01-01T11:51:18Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.186.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.186.asar",
+ "asar_sha256": "f8ab4755704164598050b2c5912fb0a247f8e602d3c51b6a4ea0c5d138df6c64",
+ "asar_size": 4917333,
+ "notes": "2.4.186: كلام الحوارات بقى واضح — نسيت الباسورد وإلغاء وكل أزرار ونصوص الحوارات بتباين عالي.",
+ "updated": "2027-01-01T11:56:15Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1667,
+ "web_version": 1668,
  "web_files": []
 }
