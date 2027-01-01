@@ -1,13 +1,13 @@
 {
- "version": "2.4.188",
+ "version": "2.4.189",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.188.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.188.asar",
- "asar_sha256": "63d33730f8cc117d1519ab964d801b64e24499fd780455eb4049fc1749e8123c",
- "asar_size": 4990934,
- "notes": "2.4.188: تفاصيل إجماليات الفئات (باقات ونت وأرضي وغاز وغيرها) بشكل المقترح المعتمد، وحبة التاريخ بالمقترح التاني الدهبي بنفس المقاس.",
- "updated": "2027-01-01T12:16:32Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.189.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.189.asar",
+ "asar_sha256": "23f887e6e854e7104f2b6434e01cf561ed7107857ad21fbd23f7bdd6599577eb",
+ "asar_size": 5004446,
+ "notes": "2.4.189: إصلاح عيوب الفيديو — كشف الدفتر النهائي فقط، نوافذ العمليات وفودافون وسداد المديونيات في شاشة واحدة، ثبات نص الطابعات والتقارير، شعار واحد بأرقام المحل، فوتر أصغر، خروج واحد، وشعار عن البرنامج الصحيح.",
+ "updated": "2027-01-01T12:32:26Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1670,
+ "web_version": 1671,
  "web_files": []
 }
