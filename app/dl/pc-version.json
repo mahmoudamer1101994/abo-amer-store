@@ -1,13 +1,13 @@
 {
- "version": "2.4.176",
+ "version": "2.4.177",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.176.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.176.asar",
- "asar_sha256": "b2ea3da38ba1065afc89661f52fb7175b4ee122fb9577287c4adc1dd8173aba1",
- "asar_size": 5425690,
- "notes": "2.4.176: إزالة الإطار الأزرق وظهور كل تبويبات الشريط الجانبي.",
- "updated": "2027-01-01T09:19:00Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.177.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.177.asar",
+ "asar_sha256": "b78042fd41bf86a47a547898078313893529adfb6bb2ab3c52c7779cf8f3ed6e",
+ "asar_size": 5374705,
+ "notes": "2.4.177: تخفيف حمل الفتح — مؤقتات الطبقات أهدى وفحوص التوقيع تستنى بعد ظهور الدفتر.",
+ "updated": "2027-01-01T09:23:40Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1658,
+ "web_version": 1659,
  "web_files": []
 }
