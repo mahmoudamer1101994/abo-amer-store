@@ -1,13 +1,13 @@
 {
- "version": "2.4.205",
+ "version": "2.4.206",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.205.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.205.asar",
- "asar_sha256": "23b0cefff6d480f45d1efabef85f06c4f8437fb4daa8cc32caf53dc8cbab88a0",
- "asar_size": 5071001,
- "notes": "2.4.205: كروت فودافون كاش سحب وإيداع زي المقترحات بالظبط بدون وميض أو هزة، ومراجعة البرنامج كله.",
- "updated": "2027-01-01T16:46:04Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.206.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.206.asar",
+ "asar_sha256": "bd319c757ed718fb45fba1c8a635f1f4e83acd8c180d967f3ea397dd6529c5e6",
+ "asar_size": 5086249,
+ "notes": "2.4.206: نافذة فودافون كاش سحب وإيداع كاملة في شاشة واحدة زي المقترحات، بدون قص أو فراغ.",
+ "updated": "2027-01-01T16:53:17Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1687,
+ "web_version": 1688,
  "web_files": []
 }
