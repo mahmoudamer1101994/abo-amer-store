@@ -1,13 +1,13 @@
 {
- "version": "2.4.178",
+ "version": "2.4.180",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.178.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.178.asar",
- "asar_sha256": "c5039154859c2571eb93d91a1b7e8d2bf8f76aa82166a868064e93c078a959e7",
- "asar_size": 5378364,
- "notes": "2.4.178: إصلاح تداخل أقسام دفتر اليومية والشريط الجانبي — كل التبويبات ظاهرة ومتساوية من غير قص.",
- "updated": "2027-01-01T09:40:32Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.180.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.180.asar",
+ "asar_sha256": "f8d3e20738d52d1b18294d255e23a38ddc3a70cea584da22335d0c290d7ffb5e",
+ "asar_size": 4932460,
+ "notes": "2.4.180: مراجعة سرعة تانية — تصغير app.js وmain.js، دمج وسوم الستايل، تحميل مسبق لCSS الحوارات والخط، ضغط صور الشعار.",
+ "updated": "2027-01-01T09:52:12Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1660,
+ "web_version": 1662,
  "web_files": []
 }
