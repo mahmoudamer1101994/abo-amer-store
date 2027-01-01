@@ -1,13 +1,13 @@
 {
- "version": "2.4.175",
+ "version": "2.4.176",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.175.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.175.asar",
- "asar_sha256": "7aef420118872847e51040089ddaf3325d1fe399380ad0c975e9bcfc932b94a3",
- "asar_size": 5424793,
- "notes": "2.4.175: إزالة الإطار الأزرق حول منطقة المحتوى الرئيسية.",
- "updated": "2027-01-01T09:05:39Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.176.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.176.asar",
+ "asar_sha256": "b2ea3da38ba1065afc89661f52fb7175b4ee122fb9577287c4adc1dd8173aba1",
+ "asar_size": 5425690,
+ "notes": "2.4.176: إزالة الإطار الأزرق وظهور كل تبويبات الشريط الجانبي.",
+ "updated": "2027-01-01T09:19:00Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1657,
+ "web_version": 1658,
  "web_files": []
 }
