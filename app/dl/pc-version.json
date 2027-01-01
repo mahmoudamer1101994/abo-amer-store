@@ -1,13 +1,13 @@
 {
- "version": "2.4.168",
+ "version": "2.4.169",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.168.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.168.asar",
- "asar_sha256": "0ed2c37d9f773db0bf6774a0888cc01fbb2edf0938bf04891264ca57111e4708",
- "asar_size": 5399201,
- "notes": "2.4.168: شاشة الترحيب بتغطي لحد ما دفتر اليومية يجهز فعلًا (مفيش دفتر فاضي ولا مدينين قديمة في النص)، شعار واحد بس في الهيدر، وسجل العمليات من غير فريم مختلط.",
- "updated": "2027-01-01T08:14:04Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.169.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.169.asar",
+ "asar_sha256": "e824465e2be431481222d32638fd4f86e53c3e624af718406e22cf41bdc9cfd8",
+ "asar_size": 5406249,
+ "notes": "2.4.169: تنسيق الهيدر من غير كلام مقصوص (التاريخ كامل)، الشعار ABO AMER STORE بس، وشريط الوردية تحت الهيدر دهبي واضح وبيفضل ظاهر لما ترجع لدفتر اليومية.",
+ "updated": "2027-01-01T08:24:35Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1650,
+ "web_version": 1651,
  "web_files": []
 }
