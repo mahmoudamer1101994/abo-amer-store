@@ -1,13 +1,13 @@
 {
- "version": "2.4.196",
+ "version": "2.4.197",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.196.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.196.asar",
- "asar_sha256": "11ed6bdf69d02ca7695ba3aa741a333bec98f825f9ca14a71cf7934e14f26aed",
- "asar_size": 5015017,
- "notes": "2.4.196: رعشة رقمين المحل اتشالت، هيدر كهرباء زمردي، عناوين نوافذ العمليات ظاهرة والحقول مش مقصوصة.",
- "updated": "2027-01-01T13:00:14Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.197.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.197.asar",
+ "asar_sha256": "9e9d9add0b2d536b378b21fb52290f82404942bd604f20986af270f6c0c3e7cf",
+ "asar_size": 5035159,
+ "notes": "2.4.197: مراجعة شاملة لكل كروت العمليات وفودافون والإجماليات زي الصور المعتمدة، أزرار الإعدادات ظاهرة دايمًا، شريط اتسجلت/تراجع اتشال، الشريط الرفيع زمردي/ذهبي.",
+ "updated": "2027-01-01T13:11:30Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1678,
+ "web_version": 1679,
  "web_files": []
 }
