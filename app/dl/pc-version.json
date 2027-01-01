@@ -1,13 +1,13 @@
 {
- "version": "2.4.204",
+ "version": "2.4.205",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.204.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.204.asar",
- "asar_sha256": "5ed56716362e95f5ab5b8d8ef415bd5c8c35214f1fe833fb3a10fe9a2b66ac3a",
- "asar_size": 5058438,
- "notes": "2.4.204: إزالة وميض فتح النوافذ والإطار الأزرق في الإجماليات من أول فريم بإيقاف رسامين قدام على الكمبيوتر.",
- "updated": "2027-01-01T16:35:41Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.205.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.205.asar",
+ "asar_sha256": "23b0cefff6d480f45d1efabef85f06c4f8437fb4daa8cc32caf53dc8cbab88a0",
+ "asar_size": 5071001,
+ "notes": "2.4.205: كروت فودافون كاش سحب وإيداع زي المقترحات بالظبط بدون وميض أو هزة، ومراجعة البرنامج كله.",
+ "updated": "2027-01-01T16:46:04Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1686,
+ "web_version": 1687,
  "web_files": []
 }
