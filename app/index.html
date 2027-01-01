@@ -2474,7 +2474,7 @@ html body #jv#jv#jv .wc.wc.wc button *,html body #jv#jv#jv .wc.wc.wc .wn *{color
 }
 
 </style>
-<script src="app.js?v=1163"></script>
+<script src="app.js?v=1164"></script>
 <script>/* v691: زر X لإغلاق قايمة سداد مديونيات على الموبايل */
 (function(){
   function want(){ try { return window.matchMedia('(max-width:760px)').matches; } catch(e){ return false; } }
@@ -6292,7 +6292,7 @@ html body #cashm#cashm#cashm#cashm #ccb{background:#f7ead0!important;border:1.5p
 html body #cashm#cashm#cashm#cashm #cprint{order:4;background:#fffdf6!important;border:1.5px solid #e0d0a0!important}
 /* debtors like mockup: cream, emerald header summary gold total, white cards gold border, gold سداد + emerald كشف حساب */
 html body #dv#dv#dv#dv{background:#f6f1e3!important;padding:10px!important}
-html body #dv#dv#dv#dv #fab{background:linear-gradient(180deg,#0a5c40,#04382a)!important;border-bottom:3px solid #c9a227!important;border-radius:0 0 28px 28px!important;min-height:58px!important}
+html body #fab#fab#fab{background:linear-gradient(180deg,#0a5c40,#04382a)!important;border-bottom:3px solid #c9a227!important;border-radius:0 0 28px 28px!important;min-height:58px!important}
 html body #dv#dv#dv#dv #q{background:#fff!important;border:1.5px solid #c9a227!important;border-radius:14px!important;min-height:50px!important}
 html body #dv#dv#dv#dv .tabs button{border-radius:999px!important;background:#fff!important;border:1.5px solid #e0d0a0!important;color:#04382a!important}
 html body #dv#dv#dv#dv .tabs button.on{background:linear-gradient(180deg,#0a5c40,#04382a)!important;color:#fff!important;border-color:#04382a!important}
@@ -6335,5 +6335,59 @@ html body #cvbody#cvbody #cv#cv .cvst .tt{color:#33544a!important;font-weight:90
 html body #cvbody#cvbody #cv#cv .cvst .vv{color:#04382a!important;font-weight:900!important}
 html body #cvbody#cvbody #cv#cv .cvst i{color:#0a5c40!important;background:#e7f2ea!important;border:1.5px solid #e0d0a0!important;border-radius:50%!important;width:46px!important;height:46px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-style:normal!important}
 html body #cvbody#cvbody #cv#cv .cvst i svg{width:26px!important;height:26px!important;color:#0a5c40!important}
+}
+</style>
+<style id="abm1164css">
+/* ABM mobile v1164: debtors EXACTLY like approved mockup (header/search/summary/cards), sections confirmed. Phone only. */
+@media(max-width:760px){
+html body #dv#dv#dv#dv{background:#f6f1e3!important;padding:0 10px 90px!important;position:relative!important}
+/* mockup curved emerald header with title (fab = إضافة دين becomes round + like mockup) */
+html body #dv#dv#dv#dv::before{content:"سجل المدينين";display:block;background:linear-gradient(180deg,#0a5c40,#04382a);color:#fff;font-size:23px;font-weight:900;text-align:center;padding:20px 10px 26px;margin:0 -10px 12px;border-bottom:3px solid #c9a227;border-radius:0 0 36px 36px;box-shadow:0 6px 16px rgba(4,56,42,.25)}
+html body #dv#dv#dv#dv .bar{margin:0!important;display:flex!important;flex-direction:column!important;gap:10px!important}
+html body #dv#dv#dv#dv #q{background:#fff!important;border:1.5px solid #e0d0a0!important;border-radius:14px!important;min-height:52px!important;color:#04382a!important;font-size:15px!important;padding:0 16px!important;width:100%!important;box-sizing:border-box!important}
+html body #dv#dv#dv#dv .tabs{display:flex!important;gap:7px!important}
+html body #dv#dv#dv#dv .tabs button{flex:1!important;border-radius:999px!important;background:#fff!important;border:1.5px solid #e0d0a0!important;color:#04382a!important;min-height:44px!important;font-weight:900!important;font-size:14px!important}
+html body #dv#dv#dv#dv .tabs button.on{background:linear-gradient(180deg,#0a5c40,#04382a)!important;color:#fff!important;border-color:#04382a!important}
+/* summary like mockup: emerald, gold huge total, white sub */
+html body #dv#dv#dv#dv #qsum{background:linear-gradient(180deg,#0a5c40,#04382a)!important;border:2px solid #c9a227!important;border-radius:20px!important;padding:18px!important;margin:12px 0!important;color:#fff!important;box-shadow:0 8px 20px rgba(4,56,42,.3)!important}
+html body #dv#dv#dv#dv #qsum .qsr{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+html body #dv#dv#dv#dv #qsum .qsr span{color:#fff!important;font-size:14px!important;font-weight:800!important;opacity:.92!important}
+html body #dv#dv#dv#dv #qsum .qsr b{color:#e8c766!important;font-size:42px!important;font-weight:900!important;line-height:1.05!important}
+html body #dv#dv#dv#dv #qsum .qss{color:#fff!important;font-size:13px!important;font-weight:700!important;margin-top:8px!important;opacity:.9!important}
+html body #dv#dv#dv#dv #agebar{padding:0!important;margin:0 0 12px!important}
+html body #dv#dv#dv#dv #agebar button{background:linear-gradient(180deg,#e8c766,#c9a227)!important;color:#04382a!important;border:0!important;border-radius:14px!important;min-height:50px!important;font-size:15px!important;font-weight:900!important;width:100%!important}
+/* debtor cards like mockup */
+html body #dv#dv#dv#dv #list{display:block!important}
+html body #dv#dv#dv#dv #list .card{background:#fffdf6!important;border:1.5px solid #e0d0a0!important;border-radius:18px!important;padding:14px!important;margin:0 0 12px!important;box-shadow:0 3px 0 #e3d3a1!important;min-height:0!important;display:flex!important;flex-direction:column!important;gap:9px!important}
+html body #dv#dv#dv#dv #list .card .row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+html body #dv#dv#dv#dv #list .card .name{color:#04382a!important;font-size:19px!important;font-weight:900!important;opacity:1!important;display:flex!important;align-items:center!important;gap:9px!important}
+html body #dv#dv#dv#dv #list .card .name::before{content:"👤";width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:linear-gradient(180deg,#0a5c40,#04382a);border:2px solid #c9a227;color:#e8c766;display:flex;align-items:center;justify-content:center;font-size:21px}
+html body #dv#dv#dv#dv #list .card .amt{background:#f7ead0!important;border:1.5px solid #e0d0a0!important;border-radius:12px!important;color:#04382a!important;font-size:21px!important;font-weight:900!important;padding:8px 12px!important;text-align:center!important;min-width:104px!important}
+html body #dv#dv#dv#dv #list .card .amt small{display:block;color:#b91c1c!important;font-size:11px!important;font-weight:900!important}
+html body #dv#dv#dv#dv #list .card .note{background:#fbf8ef!important;border:1px solid #e3d3a1!important;border-radius:11px!important;color:#33544a!important;font-size:13.5px!important;font-weight:700!important;padding:9px 11px!important}
+html body #dv#dv#dv#dv #list .card .date{color:#33544a!important;font-size:13px!important;font-weight:800!important}
+html body #dv#dv#dv#dv #list .card .pay{color:#0a5c40!important;font-weight:800!important;font-size:13.5px!important}
+html body #dv#dv#dv#dv #list .card .pfx{background:#fff!important;border:1.5px solid #c9a227!important;color:#0a5c40!important;border-radius:10px!important;min-height:38px!important;font-weight:900!important;padding:0 12px!important}
+html body #dv#dv#dv#dv #list .card .acts{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:2px!important}
+html body #dv#dv#dv#dv #list .card .acts button{min-height:50px!important;border-radius:12px!important;font-size:15px!important;font-weight:900!important;border:0!important;width:100%!important}
+html body #dv#dv#dv#dv #list .card .acts .b5{background:linear-gradient(180deg,#0a5c40,#04382a)!important;color:#fff!important;order:2!important}
+html body #dv#dv#dv#dv #list .card .acts .b1{background:linear-gradient(180deg,#e8c766,#c9a227)!important;color:#04382a!important;order:1!important}
+html body #dv#dv#dv#dv #list .card .acts .b4{background:#fff!important;border:1.5px solid #c9a227!important;color:#04382a!important;order:3!important}
+html body #dv#dv#dv#dv #list .card .acts .b2{background:#fff!important;border:1.5px solid #e0d0a0!important;color:#04382a!important;order:4!important}
+html body #dv#dv#dv#dv #list .card .acts .b3{background:#fef2f2!important;border:1.5px solid #fecaca!important;color:#b91c1c!important;order:5!important}
+html body #fab#fab#fab{display:flex!important;align-items:center!important;justify-content:center!important;position:fixed!important;left:16px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 84px)!important;width:62px!important;height:62px!important;border-radius:50%!important;background:linear-gradient(180deg,#0a5c40,#04382a)!important;border:2.5px solid #c9a227!important;color:transparent!important;font-size:0!important;z-index:60!important;box-shadow:0 8px 20px rgba(4,56,42,.4)!important}
+html body #fab#fab#fab::after{content:"+";color:#fff;font-size:34px;font-weight:900;line-height:1}
+
+/* shifts like mockup: cream, gold new-shift, emerald open card, white closed cards (no navy) */
+html body #setv#setv#setv#setv #shm{background:#f6f1e3!important}
+html body #setv#setv#setv#setv .shrow{background:#fffdf6!important;background-image:none!important;border:1.5px solid #e0d0a0!important;border-radius:16px!important;padding:13px!important;margin:9px 0!important;color:#04382a!important;box-shadow:0 3px 0 #e3d3a1!important}
+html body #setv#setv#setv#setv .shrow b,html body #setv#setv#setv#setv .shrow span,html body #setv#setv#setv#setv .shrow div{color:#04382a!important}
+html body #setv#setv#setv#setv .shrow .shr-a{color:#0a5c40!important;font-weight:900!important}
+html body #setv#setv#setv#setv .shrow.on{background:linear-gradient(180deg,#0a5c40,#04382a)!important;background-image:linear-gradient(180deg,#0a5c40,#04382a)!important;border:2px solid #c9a227!important;color:#fff!important}
+html body #setv#setv#setv#setv .shrow.on b,html body #setv#setv#setv#setv .shrow.on span,html body #setv#setv#setv#setv .shrow.on div{color:#fff!important}
+html body #setv#setv#setv#setv .shrow.on .shr-a{color:#e8c766!important}
+html body #setv#setv#setv#setv #shnew{background:linear-gradient(180deg,#e8c766,#c9a227)!important;background-image:linear-gradient(180deg,#e8c766,#c9a227)!important;color:#04382a!important;border:0!important;border-radius:15px!important;min-height:56px!important;font-size:18px!important;font-weight:900!important;width:100%!important}
+html body #setv#setv#setv#setv #shcur{background:#fff!important;background-image:none!important;color:#b91c1c!important;border:1.5px solid #e5b4b4!important;border-radius:14px!important;min-height:52px!important;font-weight:900!important;width:100%!important}
+html body #setv#setv#setv#setv .abmShWrap,html body #setv#setv#setv#setv .abmShGrid,html body #setv#setv#setv#setv .abmShSum{display:block!important}
 }
 </style>

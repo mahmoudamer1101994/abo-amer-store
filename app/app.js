@@ -339,6 +339,7 @@ return base+flow(from,0,x=>d(x)<t||(b&&d(x)===t&&ts(x)<=b))}function hA(t){let e
   function num(txt){ var m=String(txt||'').replace(/[^\d.]/g,''); return Number(m)||0; }
   function css(el,o){ Object.keys(o).forEach(function(k){ try{ el.style.setProperty(k,o[k],'important'); }catch(e){} }); }
   function build(){
+    if(window.innerWidth<=760) return; /* ABM1164 mobile: shifts like mockup, no dark navy cards */
     var host=document.querySelector('#setm #shm > div'); if(!host) return;
     if(host.querySelector('.abmShWrap')){
       // already built: refresh visibility + summary numbers
@@ -4398,7 +4399,7 @@ xlsx/xlsx.mjs:
           else if(key==='__mobOut' && typeof doOut==='function') doOut();
           else if(key==='__mobAbout'){
             var d=document.createElement('div'); d.id='abmMobAbout';
-            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1163</p>'+
+            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1164</p>'+
               '<div class="row"><button type="button">تمام</button></div>';
             d.querySelector('button').onclick=function(){ d.remove(); };
             document.body.appendChild(d);
