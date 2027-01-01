@@ -1,13 +1,13 @@
 {
- "version": "2.4.171",
+ "version": "2.4.172",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.171.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.171.asar",
- "asar_sha256": "d52c3dd8f9af613d949093ebb9cae68c299dc096636764e8020b9b603f120c6e",
- "asar_size": 5409705,
- "notes": "2.4.171: قائمة المدينين القديمة اتشالت من جذورها — العرض الجديد بس اللي يظهر في كل المداخل، وحذف لوحة الأكثر مبيعًا والتنبيهات والبحث الشامل من مصدرهم.",
- "updated": "2027-01-01T08:40:33Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.172.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.172.asar",
+ "asar_sha256": "b0e1d481daa8f3d4ce8932d9a401c1e374eab9ca2694a9fb4da95d0ebeca74ee",
+ "asar_size": 5413376,
+ "notes": "2.4.172: قائمة المدينين ما بتظهرش خالص إلا لما تفتح سجل المدينين بنفسك — لا في الفتح ولا الأرضي ولا الرجوع للتبويبات. وتوسيط كتلة التحية في الهيدر.",
+ "updated": "2027-01-01T08:46:42Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1653,
+ "web_version": 1654,
  "web_files": []
 }
