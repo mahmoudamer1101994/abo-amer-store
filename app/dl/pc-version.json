@@ -1,13 +1,13 @@
 {
- "version": "2.4.155",
+ "version": "2.4.156",
  "runtime": "2.1.0",
- "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.155.asar",
- "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.155.asar",
- "asar_sha256": "d7736e0a7fc38cf6ccd21e942ba77ce0412e2cf638774dd78a33b8135de80c2c",
- "asar_size": 5284353,
- "notes": "2.4.155: إصلاح رصيد شريحة حسن ومحمود — الإيداع بينقص والسحب بيزود من الكارت الصح فورًا.",
- "updated": "2026-12-31T18:32:15Z",
+ "asar": "https://mahmoudamer1101994.github.io/abo-amer-store/app/dl/app-2.4.156.asar",
+ "asar_backup": "https://raw.githubusercontent.com/mahmoudamer1101994/abo-amer-store/main/app/dl/app-2.4.156.asar",
+ "asar_sha256": "7c09e7304bd10509ecfdcd63b11341e024b1ba6368e67cb4ba8a67785239a871",
+ "asar_size": 5301553,
+ "notes": "2.4.156: الورديات والإعدادات زي المقترحات المعتمدة بالتفاصيل، بدون وميض.",
+ "updated": "2027-01-01T06:36:17Z",
  "web_base": "https://mahmoudamer1101994.github.io/abo-amer-store/app/",
- "web_version": 1637,
+ "web_version": 1638,
  "web_files": []
 }
