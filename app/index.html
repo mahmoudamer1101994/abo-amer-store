@@ -2474,7 +2474,7 @@ html body #jv#jv#jv .wc.wc.wc button *,html body #jv#jv#jv .wc.wc.wc .wn *{color
 }
 
 </style>
-<script src="app.js?v=1166"></script>
+<script src="app.js?v=1167"></script>
 <script>/* v691: زر X لإغلاق قايمة سداد مديونيات على الموبايل */
 (function(){
   function want(){ try { return window.matchMedia('(max-width:760px)').matches; } catch(e){ return false; } }
@@ -6509,5 +6509,33 @@ html body #setv#setv#setv#setv .abm1166foot .note{color:#7a9186!important;font-s
 html body #setv#setv#setv#setv .abm1166footbtns{display:flex!important;gap:12px!important;width:100%!important}
 html body #setv#setv#setv#setv .abm1166save{flex:1!important;background:linear-gradient(180deg,#0a6b4f,#063d2e)!important;color:#fff!important;border:1.5px solid #c9a227!important;border-radius:16px!important;padding:14px 10px!important;font-family:inherit!important;font-size:18px!important;font-weight:900!important;cursor:pointer!important;min-height:56px!important}
 html body #setv#setv#setv#setv .abm1166back{background:#fff!important;color:#123528!important;border:1.5px solid #dfe5d8!important;border-radius:16px!important;padding:14px 28px!important;font-family:inherit!important;font-size:17px!important;font-weight:900!important;cursor:pointer!important;min-height:56px!important}
+}
+</style>
+<style id="abm1167css">
+/* ABM mobile v1167: contrast root fix for detail lists. Emerald layers forced
+   light card backgrounds, but dark-theme text var(--tx) stayed white inside
+   #dlm (category/debt detail list: شحن غاز/قرض/عمولة) — invisible on device.
+   Force light bg AND dark text together on every whitened list. Phone only. */
+@media(max-width:760px){
+html body #dlm#dlm#dlm#dlm .dls{background:#f6f1e3!important;background-image:none!important;color:#04382a!important;border:1.5px solid #e0d0a0!important}
+html body #dlm#dlm#dlm#dlm .dls>div{color:#04382a!important;text-shadow:none!important}
+html body #dlm#dlm#dlm#dlm .dls>div b{color:#04382a!important}
+html body #dlm#dlm#dlm#dlm .dlr{background:#fffdf6!important;background-image:none!important;border:1.5px solid #e0d0a0!important;border-radius:16px!important;color:#04382a!important;box-shadow:0 3px 0 #e3d3a1!important}
+html body #dlm#dlm#dlm#dlm .dln{color:#04382a!important;text-shadow:none!important}
+html body #dlm#dlm#dlm#dlm .dln small{color:#b45309!important}
+html body #dlm#dlm#dlm#dlm .dlt{color:#33544a!important;text-shadow:none!important}
+html body #dlm#dlm#dlm#dlm .dlr .note,html body #dlm#dlm#dlm#dlm .dlr .pay,html body #dlm#dlm#dlm#dlm .dlr small,html body #dlm#dlm#dlm#dlm .dlr span:not(.dla){color:#04382a!important;text-shadow:none!important}
+html body #dlm#dlm#dlm#dlm .dlb button{background:#fff!important;color:#04382a!important;border:1.5px solid #c9a227!important;border-radius:12px!important;min-height:46px!important;font-weight:900!important;text-shadow:none!important}
+html body #dlm#dlm#dlm#dlm .dx{color:#fff!important;text-shadow:none!important}
+/* reinforce other whitened lists under dark theme too */
+html body.dk #ov#ov#ov#ov #jl>div,html body.dk #ov#ov#ov#ov #sl>div{background:#fff!important;background-image:none!important;color:#04382a!important}
+html body.dk #ov#ov#ov#ov #jl .card .name,html body.dk #ov#ov#ov#ov #sl .card .name{color:#04382a!important;text-shadow:none!important}
+html body.dk #dv#dv#dv#dv #list>div{background:#fffdf6!important;background-image:none!important;color:#04382a!important}
+html body.dk #dv#dv#dv#dv #list>div .name,html body.dk #dv#dv#dv#dv #list>div span,html body.dk #dv#dv#dv#dv #list>div b,html body.dk #dv#dv#dv#dv #list>div small{color:#04382a!important;text-shadow:none!important}
+html body.dk .invl.invl.invl{background:#fffdf6!important;background-image:none!important;color:#04382a!important}
+html body.dk .invl.invl.invl b{color:#04382a!important}
+html body.dk .invl.invl.invl span{color:#33544a!important}
+html body.dk #itm#itm#itm#itm .itmb>div{background:#fff!important;background-image:none!important;color:#04382a!important}
+html body.dk .lndpage.lndpage.lndpage #lndb>div,html body.dk .lndpage.lndpage.lndpage .lnde{background:#fff!important;background-image:none!important;color:#04382a!important}
 }
 </style>
