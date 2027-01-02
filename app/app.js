@@ -556,16 +556,23 @@ return base+flow(from,0,x=>d(x)<t||(b&&d(x)===t&&ts(x)<=b))}function hA(t){let e
           var verr=document.getElementById('abmSetErr'); if(verr&&verr.parentNode) verr.parentNode.removeChild(verr);
         }catch(e){}
         try{ orig.apply(this,arguments); }catch(e){ err=e; }
+        /* ABM 1165: الإعدادات زي الكمبيوتر على الموبايل — نبني أقسام sxgrid عند الفتح (المراقب القديم معطّل) */
+        try{ if(window.innerWidth<=760&&typeof window.sxRestyle==='function'){ window.sxRestyle(); setTimeout(function(){try{window.sxRestyle()}catch(e){}},120); } }catch(e){}
+        function rendered(m){
+          if(!m) return false;
+          var grid=m.querySelector('.sxgrid');
+          if(grid&&grid.children.length>0) return true;
+          var body=m.querySelector('.setbody');
+          return !!(body&&body.querySelector('.seti,.sxf,.setg'));
+        }
         setTimeout(function(){
           try{
             var m=document.getElementById('setm');
-            var grid=m?m.querySelector('.sxgrid'):null;
-            var empty=!m||!grid||(grid.children.length===0);
-            if(empty&&!err){ try{ Ts(); }catch(e){ err=e; } }
+            var empty=!rendered(m);
+            if(empty&&!err){ try{ Ts(); }catch(e){ err=e; } try{ if(window.innerWidth<=760&&typeof window.sxRestyle==='function') window.sxRestyle(); }catch(e){} }
             setTimeout(function(){
               var m2=document.getElementById('setm');
-              var g2=m2?m2.querySelector('.sxgrid'):null;
-              if((!m2||!g2||g2.children.length===0)&&!m2.querySelector('#abmSetErr')){
+              if(!rendered(m2)&&!(m2&&m2.querySelector('#abmSetErr'))){
                 var box=document.createElement('div'); box.id='abmSetErr';
                 box.style.cssText='margin:16px;padding:16px;border-radius:14px;background:#fff7ed;border:1px solid #fdba74;color:#7c2d12;font-weight:800;font-size:14px;line-height:1.8;direction:rtl';
                 box.innerHTML='الإعدادات مش قادرة تترسم دلوقتي. جرّب تفتحها تاني من القايمة، ولو فضلت فاضية ابعتلي صورة الشاشة دي.'
@@ -4399,7 +4406,7 @@ xlsx/xlsx.mjs:
           else if(key==='__mobOut' && typeof doOut==='function') doOut();
           else if(key==='__mobAbout'){
             var d=document.createElement('div'); d.id='abmMobAbout';
-            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1164</p>'+
+            d.innerHTML='<h3>ABO AMER STORE</h3><p>برنامج حسابات المحل<br>نسخة الموبايل v1165</p>'+
               '<div class="row"><button type="button">تمام</button></div>';
             d.querySelector('button').onclick=function(){ d.remove(); };
             document.body.appendChild(d);
